@@ -75,7 +75,6 @@
 @font-face{font-family:Inter;src:url(assets/fonts/inter-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url(assets/fonts/jbmono-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url(assets/fonts/jbmono-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'JetBrains Mono';src:url(assets/fonts/jbmono-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
 :root{
   color-scheme:dark;
@@ -83,9 +82,13 @@
   --line:rgba(193,209,207,.10); --line2:rgba(193,209,207,.18);
   --text:#e8efee; --muted:#b9c6c6; --dim:#93a2a4;
   --eye:#c1d1cf; --add:#8fd8a0; --warn:#f2b84b; --rec:#ff7a70; --slate:#8ba1a7;
+  /* Page-only tokens. The app is dark throughout and has no light surface, so the
+     primary button needs one. --mint-wash is --add at 10%, used wherever a surface
+     has to read as "live" without a second accent colour. */
+  --btn:#e8efee; --btn-hi:#f5faf9; --mint-wash:rgba(143,216,160,.10); --mint-line:rgba(143,216,160,.34);
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --pad:clamp(20px,5vw,48px);
+  --pad:clamp(24px,5vw,48px);
   --r:12px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -112,9 +115,9 @@ a{color:var(--text);text-decoration:none}
    Display is set in JetBrains Mono on purpose: inside the app mono is reserved for machine
    data, but on this page it is the one thing that is ownable, and setting every headline in
    Inter would make the page look like every other AI tool's. Inter does all the reading. */
-h1{font:500 clamp(38px,5.2vw,49px)/1.08 var(--mono);letter-spacing:-.025em;text-wrap:balance}
-h2{font:500 clamp(25px,3.2vw,39px)/1.14 var(--mono);letter-spacing:-.02em;text-wrap:balance}
-h3{font:600 20px/1.3 var(--font);letter-spacing:-.005em}
+h1{font:500 clamp(40px,6vw,61px)/1.05 var(--mono);letter-spacing:-.025em;text-wrap:balance}
+h2{font:500 clamp(29px,3.2vw,39px)/1.14 var(--mono);letter-spacing:-.02em;text-wrap:balance}
+h3{font:600 20px/1.3 var(--font);letter-spacing:-.005em;text-wrap:balance}
 p{color:var(--muted);text-wrap:pretty}
 .lede{font-size:20px;line-height:1.55;max-width:30em}
 
@@ -137,10 +140,9 @@ nav a:hover{color:var(--text)}
   border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s
 }
 .btn-main{
-  background:linear-gradient(180deg,#eef4f3,#cfdcda);color:#171f22;font-weight:600;
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 22px -12px rgba(0,0,0,.9)
+  background:var(--btn);color:var(--frame);font-weight:600
 }
-.btn-main:hover{background:linear-gradient(180deg,#fff,#dde8e6)}
+.btn-main:hover{background:var(--btn-hi)}
 .btn-ghost{background:var(--raised);border-color:var(--line2);color:var(--text)}
 .btn-ghost:hover{background:var(--hover)}
 .btn-sm{height:38px;padding:0 16px;font-size:16px}
@@ -148,7 +150,7 @@ header .btn{margin-left:4px}
 
 /* ---- hero ---- */
 .hero{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(48px,6vw,80px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
 .lede b{color:var(--text);font-weight:500}
 .hero p.lede{margin-top:24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -174,7 +176,7 @@ header .btn{margin-left:4px}
 .p-body{padding:20px 18px 16px;display:grid;gap:16px}
 .said{
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
-  font-size:15px;line-height:1.5;color:var(--text)
+  font-size:16px;line-height:1.5;color:var(--text)
 }
 .said span{display:block;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
 .steps{display:grid;gap:11px;padding:2px 2px 0}
@@ -191,9 +193,10 @@ header .btn{margin-left:4px}
   background:var(--raised);border:1px solid var(--line2);font:400 13px/1 var(--mono);color:var(--muted)
 }
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none}
-.chip.on{color:var(--text);background:#3a4a48;border-color:rgba(143,216,160,.34)}
+.chip.on{color:var(--text);background:var(--mint-wash);border-color:var(--mint-line)}
 .chip.on i{background:var(--add);box-shadow:0 0 10px 1px rgba(143,216,160,.55)}
-.chip.off i{background:#6c7b7f}
+.chip.off i{background:var(--dim)}
+.lcard .chip.on i{box-shadow:none}
 
 /* ---- sections ---- */
 section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
@@ -207,11 +210,10 @@ section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
 /* the two that make it different lead the section */
 .lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin-bottom:clamp(14px,1.6vw,20px)}
 .lcard{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(24px,2.6vw,32px);
-  display:flex;flex-direction:column;
-  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 40px -30px rgba(0,0,0,.95)}
-.lcard .cmd{margin-bottom:18px;font:500 16px/1.5 var(--mono);color:var(--eye)}
-.lcard .cmd b{display:block;font:400 13px/1.45 var(--font);color:var(--muted);margin-top:6px}
-.lcard h3{font-size:20px;margin-bottom:10px;max-width:16em}
+  display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.lcard h3 .nm{font:500 20px/1.3 var(--mono);color:var(--eye);letter-spacing:-.01em}
+.lcard h3 .nm::after{content:"  ";white-space:pre}
+.lcard h3{font-size:20px;margin-bottom:12px;max-width:17em}
 .lcard p{font-size:16px}
 .lfoot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
 .lnote{font-size:13px;color:var(--dim)}
@@ -232,24 +234,23 @@ th,td{padding:15px 14px;text-align:left;border-bottom:1px solid var(--line);vert
 thead th{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
 tbody th{font-weight:400;color:var(--text);width:52%}
 td{width:24%}
-.yes,.no{display:inline-flex;align-items:center;gap:9px;font-size:16px}
+.yes,.no{display:inline-flex;align-items:center;gap:9px;font-size:16px;line-height:1.5;white-space:nowrap}
 .yes{color:var(--text)} .no{color:var(--dim)}
 .yes i{width:8px;height:8px;border-radius:50%;background:var(--add);flex:none}
-.no i{width:10px;height:2px;border-radius:2px;background:#6c7b7f;flex:none}
+.no i{width:10px;height:2px;border-radius:2px;background:var(--dim);flex:none}
 
 /* privacy */
 .priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
-  box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 18px 34px -28px rgba(0,0,0,.9)}
+  box-shadow:0 1px 0 rgba(255,255,255,.035) inset}
 .pcard h3{margin-bottom:10px}
 .pcard p{font-size:16px}
 
 /* price */
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;height:100%;
-  box-shadow:0 18px 34px -30px rgba(0,0,0,.9)}
-.plan.best{background:linear-gradient(180deg,#334543,#2b3639);border-color:rgba(143,216,160,.34);
-  box-shadow:0 -1px 0 rgba(143,216,160,.5) inset,0 22px 40px -28px rgba(0,0,0,.95)}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;height:100%}
+.plan.best{background-color:var(--surface);background-image:linear-gradient(180deg,var(--mint-wash),transparent 62%);
+  border-color:var(--mint-line);box-shadow:0 -1px 0 rgba(143,216,160,.5) inset}
 .plan .pn{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
 .plan.best .pn{color:var(--add)}
 .plan .pp{font:500 31px/1 var(--mono);margin:16px 0 4px;letter-spacing:-.02em}
@@ -313,7 +314,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
         <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#lg)" stroke="#c1d1cf" stroke-opacity=".2" stroke-width="2"/>
         <g transform="translate(53 53) scale(2.34375)">
           <path d="M15 52 32 11 49 52" fill="none" stroke="#e8efee" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="32" cy="41" r="5.2" fill="#c1d1cf"/>
+          <circle cx="32" cy="39.5" r="6.4" fill="#c1d1cf"/>
         </g>
       </svg>
       Aurex
@@ -323,7 +324,6 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
       <a href="#platforms">What runs where</a>
       <a href="#privacy">Your data</a>
       <a href="#price">Price</a>
-      <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">Guide</a>
     </nav>
     <a class="btn btn-main btn-sm" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
   </div>
@@ -336,10 +336,8 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
     <div class="hero-grid">
       <div>
         <h1>An assistant that uses your computer.</h1>
-        <p class="lede"><b>And stops the moment you touch the mouse.</b> Aurex is a desktop app that puts an AI agent
-        on your own machine and gives it hands. It reads your screen, moves your mouse, types, works in the apps
-        you already have open, runs commands and edits your files. Your own Anthropic key, and nothing stored on
-        anyone else's server.</p>
+        <p class="lede"><b>And stops the moment you touch the mouse.</b> It reads your screen, moves your mouse, types
+        and works in the apps you already have open. Your own Anthropic key, nothing stored anywhere else.</p>
         <div class="cta">
           <a class="btn btn-main" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
           <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
@@ -351,10 +349,11 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
       <div class="panel" data-mock>
         <div class="p-top">
           <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <rect x="8" y="8" width="240" height="240" rx="54" fill="#2a3336" stroke="#c1d1cf" stroke-opacity=".2" stroke-width="2"/>
+            <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46545a"/><stop offset="1" stop-color="#171f22"/></linearGradient></defs>
+            <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#lg2)" stroke="#c1d1cf" stroke-opacity=".2" stroke-width="2"/>
             <g transform="translate(53 53) scale(2.34375)">
               <path d="M15 52 32 11 49 52" fill="none" stroke="#e8efee" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="32" cy="41" r="5.2" fill="#c1d1cf"/>
+              <circle cx="32" cy="39.5" r="6.4" fill="#c1d1cf"/>
             </g>
           </svg>
           <span class="t">Aurex &nbsp;/&nbsp; invoices</span>
@@ -372,7 +371,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
         </div>
         <div class="p-rail">
           <span class="chip on"><i></i>Eyes on</span>
-          <span class="chip off"><i></i>Hands stopped</span>
+          <span class="chip"><i></i>Hands ready</span>
           <span class="chip"><i></i>Flow ready</span>
         </div>
       </div>
@@ -389,20 +388,18 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
 
       <div class="lead">
         <div class="lcard">
-          <div class="cmd"><span>Hands</span><b>mouse and keyboard</b></div>
-          <h3>Real clicking and typing, at human pace</h3>
+          <h3><b class="nm">Hands</b>Real clicking and typing, at human pace</h3>
           <p>It opens apps, fills forms and works in software that has no API. Permissions run per app, from Never
           to Full, and start at Never. It stops the instant you touch the mouse and only starts again when you
           say so.</p>
-          <div class="lfoot"><span class="chip off"><i></i>Hands stopped</span><span class="lnote">you moved the mouse</span></div>
+          <div class="lfoot"><span class="chip off"><i></i>Hands stopped</span><span class="lnote">mouse and keyboard &middot; you moved the mouse</span></div>
         </div>
         <div class="lcard">
-          <div class="cmd"><span>Eyes</span><b>screen context</b></div>
-          <h3>It already knows what you were doing</h3>
+          <h3><b class="nm">Eyes</b>It already knows what you were doing</h3>
           <p>It reads the window in front through the accessibility layer, and reads a picture of it when that is
           all there is. Private windows, banking and password managers are skipped outright. What it sees stays
           on your machine and is deleted after a week.</p>
-          <div class="lfoot"><span class="chip on"><i></i>Eyes on</span><span class="lnote">cleared after seven days</span></div>
+          <div class="lfoot"><span class="chip on"><i></i>Eyes on</span><span class="lnote">screen context &middot; cleared after seven days</span></div>
         </div>
       </div>
 
@@ -626,7 +623,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
 <footer>
   <div class="wrap fgrid">
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">Guide</a>
+    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">What it can do</a>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/faq.md">FAQ</a>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/PRIVACY.md">Privacy</a>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/LICENCE-AGREEMENT.md">Licence</a>
