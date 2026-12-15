@@ -87,7 +87,7 @@ It also writes a log of its own startup every time it runs. Find it at:
 %LOCALAPPDATA%\Aurex\aurex-startup.log
 ```
 
-Send that file to **info@exovatedigital.com** and it will say exactly where it stopped.
+Send that file to **hassanriazch@gmail.com** and it will say exactly where it stopped.
 
 **The window is blank.**
 Aurex uses Microsoft Edge WebView2 to draw its pages. It is part of Windows 10 and 11 already, but on a
@@ -117,4 +117,4 @@ Your own work stays where it is. Aurex never puts anything in your work folder e
 
 ---
 
-Stuck on something this page does not cover: **info@exovatedigital.com**.
+Stuck on something this page does not cover: **hassanriazch@gmail.com**.

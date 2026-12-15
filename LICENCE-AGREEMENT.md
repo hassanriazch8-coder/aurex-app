@@ -6,7 +6,7 @@ This is the agreement between you and the owner of Aurex for your use of the Aur
 or using Aurex you accept it. If you do not accept it, do not install Aurex, and delete any copy you hold.
 
 "Aurex" means the Aurex application, its installer, its updates and anything shipped with it. "Owner" means
-Hassan Riaz, the author and owner of Aurex, reachable at info@exovatedigital.com. "You" means the person or the company the
+Hassan Riaz, the author and owner of Aurex, reachable at hassanriazch@gmail.com. "You" means the person or the company the
 licence key was cut for.
 
 ## 1. What you are allowed to do
@@ -107,7 +107,7 @@ of it cannot be enforced, the rest still stands.
 
 ## 12. Contact
 
-Questions about this agreement go to Hassan Riaz at info@exovatedigital.com.
+Questions about this agreement go to Hassan Riaz at hassanriazch@gmail.com.
 
 ---
 

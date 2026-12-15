@@ -86,4 +86,4 @@ holds no secret of yours and nothing worth hiding.
 
 ## Contact
 
-Privacy questions go to Hassan Riaz, the owner of Aurex, at info@exovatedigital.com.
+Privacy questions go to Hassan Riaz, the owner of Aurex, at hassanriazch@gmail.com.

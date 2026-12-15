@@ -15,7 +15,7 @@ Yes. With no licence key at all, Aurex runs as Free: chat and your files, ten an
 card, no sign-up. You still need your own Anthropic key or Claude plan, the same as every other plan. It is enough to see what the app is and too capped to run a business on.
 
 **How do I buy it?**
-Email **info@exovatedigital.com** with the plan you want and the machine code from your Setup page. Card
+Email **hassanriazch@gmail.com** with the plan you want and the machine code from your Setup page. Card
 checkout is being set up and the main page will carry the link when it is live.
 
 **Can I use one key on two computers?**
@@ -115,5 +115,5 @@ Claude Code, by Anthropic.
 
 ## Getting help
 
-Email **info@exovatedigital.com**. If the app would not start, attach the startup log, which is at
+Email **hassanriazch@gmail.com**. If the app would not start, attach the startup log, which is at
 `%LOCALAPPDATA%\Aurex\aurex-startup.log` on Windows. It says exactly where it stopped.

@@ -177,4 +177,4 @@ conversation is re-read on every message. Two things help:
 
 ---
 
-Something here is wrong, missing or unclear: **info@exovatedigital.com**.
+Something here is wrong, missing or unclear: **hassanriazch@gmail.com**.
