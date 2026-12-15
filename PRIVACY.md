@@ -1,0 +1,89 @@
+# Aurex privacy policy
+
+Last updated 11 December 2026.
+
+The short version: Aurex runs on your computer. Nothing it does goes to us.
+
+## What we collect
+
+Nothing. Aurex has no accounts, no analytics, no telemetry, no crash reporting and no phone-home check. It
+does not send us your files, your chats, your usage, your licence state or your machine details. There is no
+server of ours for it to talk to.
+
+## What stays on your computer
+
+- Your files and your work folder. Aurex reads and writes only inside the one folder you pick on its Setup
+  page.
+- Your chats with Aurex, its activity log, its task list and its settings, in `~/.config/aurex-ui` and in
+  your work folder.
+- Your own credentials. If you enter an Anthropic API key it is saved in
+  `~/.config/aurex-ui/credentials.json`, readable only by you. It is never shown again, never logged and
+  never sent anywhere except to Anthropic as your own credential. If you sign in to your Claude plan
+  instead, Aurex only checks that a sign-in exists; it never sees your account details.
+- Anything the optional parts record: screen text while Eyes is on, audio while Ears or a meeting recording
+  is running, clipboard history while that is on. All of it local, all of it off until you switch it on, and
+  each one can be switched off again on its page.
+
+## What leaves your computer, and where it goes
+
+**To Anthropic.** To answer you, Aurex sends Anthropic the text of what you asked, along with whatever
+Aurex read in order to answer: the parts of files it opened, the output of commands it ran, and, if Eyes is
+on and you asked about your screen, a picture or the text of your screen. That is a normal AI request, made
+with your own credentials, and Anthropic bills you for it. It is covered by Anthropic's own terms and
+privacy policy, not ours.
+
+**To services you sign in to.** If you connect an account on the Logins page, such as Gmail, ClickUp or a
+Meta page, Aurex talks to that service as you, with the access you gave it. Those services get what you ask
+Aurex to send them, and nothing more.
+
+**Nowhere else.** Aurex forces off every optional connection in the Claude Code binary it drives:
+`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` and
+`CLAUDE_CODE_DISABLE_ARTIFACT=1`. So there is no telemetry, no feedback survey and nothing published to
+claude.ai.
+
+## Your licence key
+
+Your key holds the name it was cut for, your tier, its end date, a code for the computer it belongs to, and
+a short random id. It is checked on your computer, offline, with no request to anybody. The random id lets
+the owner tell which key a leaked copy came from. We keep our own list of the keys we cut, which holds the
+name or company a key was for and nothing else about you.
+
+## Children
+
+Aurex is not for anyone under 18.
+
+## Deleting everything
+
+Delete `~/.config/aurex-ui`, `~/.local/share/aurex`, `~/.venvs/aurex-ui` and your work folder. That is all
+of it. There is nothing of yours anywhere else to delete.
+
+## Changes
+
+If this policy changes, the new version ships with the next Aurex update, with a new date at the top.
+
+## How your data is protected, in plain words
+
+**Leaving your computer: encrypted, always.** Every connection Aurex makes is HTTPS, which is TLS. That
+covers the questions it sends Anthropic with your credentials and every optional service you switch on. There
+is no plain-text connection anywhere in Aurex, and no connection at all to the people who sold it to you.
+
+**On your computer: not encrypted, and you should know that.** Your chats, your activity log, your settings
+and your work folder are ordinary files in your home folder. Aurex does not encrypt them. The files that hold
+credentials are written so that only your user account can read them, and your licence key the same, but that
+is file permissions and your computer's login, not encryption. Anyone who can already read your home folder,
+or who takes the disk out, can read them.
+
+If that matters to you, turn on your operating system's full-disk encryption. On Ubuntu and Zorin that is
+LUKS, offered when you install. It is the right tool for this and it protects everything at once, not just
+Aurex. We would rather tell you to do that than pretend a lock inside the app does more than it does.
+
+**Your phone, if you pair one.** The link runs over Tailscale, which is encrypted end to end between your own
+devices. Pairing uses a 6-digit code that lasts 10 minutes and allows 5 tries. Your phone's key is kept on the
+computer only as a one-way hash, so the stored copy cannot be turned back into the key.
+
+**Your licence key** is signed, not encrypted. The signature is what proves it is real and unedited; the key
+holds no secret of yours and nothing worth hiding.
+
+## Contact
+
+Privacy questions go to Hassan Riaz, the owner of Aurex, at info@exovatedigital.com.
