@@ -88,6 +88,7 @@
   --btn:#e8efee; --btn-hi:#f5faf9; --mint-wash:rgba(143,216,160,.10); --mint-line:rgba(143,216,160,.34);
   --hi:rgba(232,239,238,.045); --shade:rgba(12,17,19,.95); --shade2:rgba(12,17,19,.7);
   --lit:rgba(193,209,207,.085); --lit2:rgba(193,209,207,.07); --steel:rgba(70,84,90,.30);
+  --glass:rgba(23,31,34,.86); --bandtop:rgba(23,31,34,.55);
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --pad:clamp(24px,5vw,48px);
@@ -125,7 +126,7 @@ p{color:var(--muted);text-wrap:pretty}
 
 /* ---- top bar ---- */
 header{
-  position:sticky;top:0;z-index:30;background:rgba(23,31,34,.86);
+  position:sticky;top:0;z-index:30;background:var(--glass);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line)
 }
@@ -174,7 +175,7 @@ header .btn{margin-left:4px}
 .p-top{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--side)}
 .p-top svg{width:19px;height:19px;border-radius:5px;flex:none}
 .p-top .t{font:500 13px/1 var(--mono);color:var(--muted);letter-spacing:.01em}
-.p-top .cost{margin-left:auto;font:400 13px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.p-top .who{margin-left:auto;font:400 13px/1 var(--mono);color:var(--dim)}
 .p-body{padding:20px 18px 16px;display:grid;gap:16px}
 .said{
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
@@ -200,8 +201,8 @@ header .btn{margin-left:4px}
 .chip.off i{background:var(--dim)}
 
 /* ---- sections ---- */
-section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
-.band{background:linear-gradient(180deg,rgba(23,31,34,.55),rgba(23,31,34,0))}
+section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+.band{background:linear-gradient(180deg,var(--bandtop),rgba(23,31,34,0))}
 .s-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
   align-items:end;margin-bottom:clamp(36px,4vw,52px)}
 .s-head h2{max-width:13em}
@@ -232,7 +233,7 @@ section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:16px}
 caption{text-align:left;color:var(--dim);font-size:13px;padding-bottom:16px}
 th,td{padding:15px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
+thead th{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
 tbody th{font-weight:400;color:var(--text);width:52%}
 td{width:24%}
 .yes,.no{display:inline-flex;align-items:center;gap:9px;font-size:16px;line-height:1.5;white-space:nowrap}
@@ -241,7 +242,9 @@ td{width:24%}
 .no i{width:10px;height:8px;border-radius:0;background:none;border-top:2px solid var(--dim);flex:none}
 
 /* privacy */
-.priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.priv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.pcard.wide{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(28px,3vw,36px)}
+.pcard.wide h3{font-size:31px;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;line-height:1.14;margin:0;max-width:11em}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
   box-shadow:0 1px 0 var(--hi) inset}
 .pcard h3{margin-bottom:10px}
@@ -250,6 +253,7 @@ td{width:24%}
 /* price */
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;height:100%}
+/* --mint-wash does two jobs: the live-state ring above, and this recommended-plan surface. */
 .plan.best{background-color:var(--surface);background-image:linear-gradient(180deg,var(--mint-wash),transparent 62%);
   border-color:var(--mint-line);box-shadow:0 1px 0 var(--mint-line) inset}
 .plan .pn{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
@@ -283,18 +287,20 @@ td{width:24%}
 .close .cta{justify-content:center}
 
 footer{border-top:1px solid var(--line);background:var(--frame);padding:40px 0 48px;font-size:16px}
-.fgrid{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center}
+.fgrid{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
 footer a{color:var(--muted)} footer a:hover{color:var(--text)}
-footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
+footer .fend{flex-basis:100%;color:var(--dim);font-size:16px}
 
 @media (max-width:1100px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
   .priv{grid-template-columns:1fr}
+  .pcard.wide{grid-template-columns:1fr;gap:14px}
+  .pcard.wide h3{font-size:25px}
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ol{grid-template-columns:1fr}
-  nav{display:none}
 }
 @media (max-width:620px){
+  nav{display:none}
   .bar{height:58px;gap:12px}
   .brand{margin-right:auto}
   .row{grid-template-columns:1fr;gap:14px;padding:22px 18px}
@@ -302,7 +308,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
   tbody th{width:50%}
   caption{line-height:1.5}
   th,td{padding:13px 10px}
-  .cta .btn{flex:1 1 100%}
+  .cta .btn-main{flex:1 1 100%}
 }
 </style>
 </head>
@@ -346,11 +352,10 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
         </div>
         <p class="note"><b>Free to try.</b> Chat and your files, ten answers a day. No account, no licence key, no card.
         One file, nothing to install.
-        You still bring your own Anthropic key or Claude plan, at every plan including Free. Eyes is on Pro, Hands
-        is on Agency.</p>
+        You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
       </div>
 
-      <div class="panel" data-mock>
+      <div class="panel" data-mock role="img" aria-label="The Aurex window working through a job: fourteen invoices read, nine renamed, and one question waiting for you.">
         <div class="p-top">
           <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
             <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46545a"/><stop offset="1" stop-color="#171f22"/></linearGradient></defs>
@@ -361,7 +366,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
             </g>
           </svg>
           <span class="t">Aurex &nbsp;/&nbsp; invoices</span>
-          <span class="cost">Claude Opus 5.5</span>
+          <span class="who">Your Claude plan</span>
         </div>
         <div class="p-body">
           <div class="said"><span>You said</span>Open last month's invoices, rename each one to the client code, and
@@ -498,11 +503,13 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
         it would if you used Claude yourself.</p>
       </div>
       <div class="priv">
-        <div class="pcard">
+        <div class="pcard wide">
           <h3>Your screen is not uploaded</h3>
+          <div>
           <p>Eyes reads the screen locally and keeps what it finds in a local database that is never backed up and
           is cleared after seven days. Card numbers, ID numbers, one-time codes and keys are blanked out before
           anything is written down. Pictures are held in memory and never saved.</p>
+          </div>
         </div>
         <div class="pcard">
           <h3>Nothing moves without a switch</h3>
@@ -561,7 +568,8 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
           <div class="pd">2 computers, one payment</div>
           <ul>
             <li>Everything in Starter</li>
-            <li>Eyes and speaking, and Ears <em>Linux for now</em></li>
+            <li>Eyes and speaking</li>
+            <li>Ears <em>Linux for now</em></li>
             <li>Jobs, and Automations <em>Linux for now</em></li>
             <li>Content, site checks, many chats at once</li>
           </ul>
@@ -574,7 +582,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
           <ul>
             <li>Everything in Pro</li>
             <li>Hands, the mouse and keyboard</li>
-            <li>Clients, Leads, Departments</li>
+            <li>Clients, Leads, Departments <em>Linux for now</em></li>
             <li>Backups and the phone link <em>Linux for now</em></li>
           </ul>
           <a class="btn btn-ghost btn-sm pbtn" href="mailto:info@exovatedigital.com?subject=Aurex%20Agency">Buy Agency</a>
