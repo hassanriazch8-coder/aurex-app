@@ -8,7 +8,7 @@ Nothing is stored on anyone else's server. There is no Aurex account, no sign-up
 thing that leaves your machine is the question you ask, which goes to Anthropic under your own key, the same
 way it would if you used Claude yourself.
 
-**[Download for Windows](https://github.com/hassanriazch8-coder/aurex/releases/latest)** &nbsp;·&nbsp;
+**[Download for Windows](https://github.com/hassanriazch8-coder/aurex-app/releases/latest)** &nbsp;·&nbsp;
 [Install guide](docs/install-windows.md) &nbsp;·&nbsp;
 [What it can do](docs/guide.md) &nbsp;·&nbsp;
 [FAQ](docs/faq.md)
@@ -67,7 +67,7 @@ Windows machine is not claimed as working here.
 
 ## Getting started
 
-1. [Download the exe](https://github.com/hassanriazch8-coder/aurex/releases/latest) and run it. There is
+1. [Download the exe](https://github.com/hassanriazch8-coder/aurex-app/releases/latest) and run it. There is
    nothing to install.
 2. It opens on its Setup page.
 3. Add your own Anthropic API key, or sign in to the Claude plan you already pay for.

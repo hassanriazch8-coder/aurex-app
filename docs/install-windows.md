@@ -13,7 +13,7 @@ your startup. You can delete the file and it is gone.
 
 ## 2. Download it
 
-Go to [the latest release](https://github.com/hassanriazch8-coder/aurex/releases/latest) and download
+Go to [the latest release](https://github.com/hassanriazch8-coder/aurex-app/releases/latest) and download
 `Aurex.exe`. Put it anywhere you like. Your Desktop is fine, so is a folder of its own.
 
 ## 3. Windows will warn you. This is expected
