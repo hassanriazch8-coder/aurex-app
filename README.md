@@ -9,6 +9,7 @@ thing that leaves your machine is the question you ask, which goes to Anthropic 
 way it would if you used Claude yourself.
 
 **[Download for Windows](https://github.com/hassanriazch8-coder/aurex-app/releases/latest)** &nbsp;·&nbsp;
+[Website](https://hassanriazch8-coder.github.io/aurex-app/) &nbsp;·&nbsp;
 [Install guide](docs/install-windows.md) &nbsp;·&nbsp;
 [What it can do](docs/guide.md) &nbsp;·&nbsp;
 [FAQ](docs/faq.md)

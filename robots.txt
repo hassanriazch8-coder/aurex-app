@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hassanriazch8-coder.github.io/aurex-app/sitemap.xml

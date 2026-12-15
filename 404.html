@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not here &middot; Aurex</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171f22">
+<link rel="icon" type="image/svg+xml" href="/aurex-app/assets/aurex.svg">
+<style>
+@font-face{font-family:Inter;src:url(/aurex-app/assets/fonts/inter-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(/aurex-app/assets/fonts/jbmono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:32px;
+  background:#222a2d;color:#e8efee;font:400 16px/1.62 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(900px 620px at 14% -8%,rgba(193,209,207,.085),transparent 62%),
+             radial-gradient(1100px 760px at 92% 4%,rgba(70,84,90,.30),transparent 60%)}
+.box{position:relative;max-width:30em;text-align:center}
+.n{font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8ba1a7}
+h1{font:500 clamp(31px,5vw,39px)/1.12 'JetBrains Mono',monospace;letter-spacing:-.02em;margin:18px 0 16px}
+p{color:#b9c6c6;margin-bottom:32px}
+a{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:10px;
+  background:linear-gradient(180deg,#eef4f3,#cfdcda);color:#171f22;font-weight:600;text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 10px 22px -12px rgba(0,0,0,.9)}
+a:hover{background:linear-gradient(180deg,#fff,#dde8e6)}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="n">404</div>
+    <h1>That page is not here.</h1>
+    <p>The link may be old, or the page may have moved. Everything about Aurex is on the one page.</p>
+    <a href="/aurex-app/">Back to Aurex</a>
+  </div>
+</body>
+</html>
