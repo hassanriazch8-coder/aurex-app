@@ -14,7 +14,8 @@ way it would if you used Claude yourself.
 [What it can do](docs/guide.md) &nbsp;·&nbsp;
 [FAQ](docs/faq.md)
 
-Free to try: chat and your files, ten answers a day, no key and no card.
+Free to try: chat and your files, ten answers a day, no licence key and no card. You still bring your own
+Anthropic key or Claude plan, on every plan including Free.
 
 ---
 
@@ -90,7 +91,7 @@ that.
 | **Agency** | $299 | 5 | Everything in Pro, plus Hands, Clients, Leads, Departments, backups and the phone link. |
 
 The AI itself is billed to you by Anthropic, directly, under your own key. Aurex takes no cut and adds no
-markup. A normal working day costs cents.
+markup, and bills you at Anthropic's own prices.
 
 A licence key is tied to one computer and is checked on your machine, with no server involved, so Aurex
 keeps working with no internet except for the AI itself.

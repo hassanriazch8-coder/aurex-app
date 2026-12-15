@@ -86,6 +86,8 @@
      primary button needs one. --mint-wash is --add at 10%, used wherever a surface
      has to read as "live" without a second accent colour. */
   --btn:#e8efee; --btn-hi:#f5faf9; --mint-wash:rgba(143,216,160,.10); --mint-line:rgba(143,216,160,.34);
+  --hi:rgba(232,239,238,.045); --shade:rgba(12,17,19,.95); --shade2:rgba(12,17,19,.7);
+  --lit:rgba(193,209,207,.085); --lit2:rgba(193,209,207,.07); --steel:rgba(70,84,90,.30);
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --pad:clamp(24px,5vw,48px);
@@ -102,8 +104,8 @@ body{
 body::before{
   content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
   background:
-    radial-gradient(900px 620px at 14% -8%, rgba(193,209,207,.085), transparent 62%),
-    radial-gradient(1100px 760px at 92% 4%, rgba(70,84,90,.30), transparent 60%);
+    radial-gradient(900px 620px at 14% -8%, var(--lit), transparent 62%),
+    radial-gradient(1100px 760px at 92% 4%, var(--steel), transparent 60%);
 }
 main,header,footer{position:relative;z-index:1}
 a{color:var(--text);text-decoration:none}
@@ -111,7 +113,7 @@ a{color:var(--text);text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 .mono{font-family:var(--mono)}
 
-/* Type scale 13 / 16 / 20 / 31 / 39 / 49, from the app's own two families.
+/* Type scale 13 / 16 / 20 / 31 / 39 / 61, from the app's own two families.
    Display is set in JetBrains Mono on purpose: inside the app mono is reserved for machine
    data, but on this page it is the one thing that is ownable, and setting every headline in
    Inter would make the page look like every other AI tool's. Inter does all the reading. */
@@ -161,13 +163,13 @@ header .btn{margin-left:4px}
 .panel{
   position:relative;border-radius:16px;background:var(--frame);
   border:1px solid var(--line2);overflow:hidden;
-  box-shadow:0 2px 0 rgba(255,255,255,.045) inset,
-             0 38px 70px -36px rgba(0,0,0,.95),
-             0 8px 18px -10px rgba(0,0,0,.7)
+  box-shadow:0 2px 0 var(--hi) inset,
+             0 38px 70px -36px var(--shade),
+             0 8px 18px -10px var(--shade2)
 }
 .panel::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(152deg,rgba(193,209,207,.07),rgba(193,209,207,0) 46%)
+  background:linear-gradient(152deg,var(--lit2),rgba(193,209,207,0) 46%)
 }
 .p-top{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--side)}
 .p-top svg{width:19px;height:19px;border-radius:5px;flex:none}
@@ -183,7 +185,7 @@ header .btn{margin-left:4px}
 .step{display:flex;align-items:flex-start;gap:8px;font-size:16px;color:var(--muted)}
 .step i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none;margin-top:9px}
 .step.done{color:var(--dim)}
-.step.live i{background:var(--add);box-shadow:0 0 0 4px rgba(143,216,160,.16)}
+.step.live i{background:var(--add);box-shadow:0 0 0 4px var(--mint-wash)}
 .step.live{color:var(--text)}
 .step.wait i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--slate)}
 .step .k{font-family:var(--mono);font-size:13px;color:var(--eye)}
@@ -194,9 +196,8 @@ header .btn{margin-left:4px}
 }
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none}
 .chip.on{color:var(--text);background:var(--mint-wash);border-color:var(--mint-line)}
-.chip.on i{background:var(--add);box-shadow:0 0 10px 1px rgba(143,216,160,.55)}
+.chip.on i{background:var(--add);box-shadow:0 0 0 4px var(--mint-wash)}
 .chip.off i{background:var(--dim)}
-.lcard .chip.on i{box-shadow:none}
 
 /* ---- sections ---- */
 section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
@@ -210,7 +211,7 @@ section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
 /* the two that make it different lead the section */
 .lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin-bottom:clamp(14px,1.6vw,20px)}
 .lcard{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(24px,2.6vw,32px);
-  display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+  display:flex;flex-direction:column;box-shadow:0 1px 0 var(--hi) inset}
 .lcard h3 .nm{font:500 20px/1.3 var(--mono);color:var(--eye);letter-spacing:-.01em}
 .lcard h3 .nm::after{content:"  ";white-space:pre}
 .lcard h3{font-size:20px;margin-bottom:12px;max-width:17em}
@@ -237,12 +238,12 @@ td{width:24%}
 .yes,.no{display:inline-flex;align-items:center;gap:9px;font-size:16px;line-height:1.5;white-space:nowrap}
 .yes{color:var(--text)} .no{color:var(--dim)}
 .yes i{width:8px;height:8px;border-radius:50%;background:var(--add);flex:none}
-.no i{width:10px;height:2px;border-radius:2px;background:var(--dim);flex:none}
+.no i{width:10px;height:8px;border-radius:0;background:none;border-top:2px solid var(--dim);flex:none}
 
 /* privacy */
 .priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
-  box-shadow:0 1px 0 rgba(255,255,255,.035) inset}
+  box-shadow:0 1px 0 var(--hi) inset}
 .pcard h3{margin-bottom:10px}
 .pcard p{font-size:16px}
 
@@ -250,7 +251,7 @@ td{width:24%}
 .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;height:100%}
 .plan.best{background-color:var(--surface);background-image:linear-gradient(180deg,var(--mint-wash),transparent 62%);
-  border-color:var(--mint-line);box-shadow:0 -1px 0 rgba(143,216,160,.5) inset}
+  border-color:var(--mint-line);box-shadow:0 1px 0 var(--mint-line) inset}
 .plan .pn{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
 .plan.best .pn{color:var(--add)}
 .plan .pp{font:500 31px/1 var(--mono);margin:16px 0 4px;letter-spacing:-.02em}
@@ -258,6 +259,7 @@ td{width:24%}
 .plan ul{list-style:none;display:grid;gap:9px;font-size:16px;color:var(--muted)}
 .plan li{padding-left:18px;position:relative;line-height:1.45}
 .plan li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:2px;border-radius:2px;background:var(--slate)}
+.plan li em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}
 .pbtn{width:100%;margin-top:22px}
 .plan{display:flex;flex-direction:column}
 .plan ul{margin-bottom:auto}
@@ -285,7 +287,7 @@ footer{border-top:1px solid var(--line);background:var(--frame);padding:40px 0 4
 footer a{color:var(--muted)} footer a:hover{color:var(--text)}
 footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
 
-@media (max-width:980px){
+@media (max-width:1100px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
   .priv{grid-template-columns:1fr}
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -342,8 +344,10 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
           <a class="btn btn-main" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
           <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
         </div>
-        <p class="note"><b>Free to try.</b> Chat and your files, ten answers a day. No account, no key, no card.
-        One file, nothing to install. Eyes is on Pro, Hands is on Agency.</p>
+        <p class="note"><b>Free to try.</b> Chat and your files, ten answers a day. No account, no licence key, no card.
+        One file, nothing to install.
+        You still bring your own Anthropic key or Claude plan, at every plan including Free. Eyes is on Pro, Hands
+        is on Agency.</p>
       </div>
 
       <div class="panel" data-mock>
@@ -357,7 +361,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
             </g>
           </svg>
           <span class="t">Aurex &nbsp;/&nbsp; invoices</span>
-          <span class="cost">0.4c this hour</span>
+          <span class="cost">Claude Opus 5.5</span>
         </div>
         <div class="p-body">
           <div class="said"><span>You said</span>Open last month's invoices, rename each one to the client code, and
@@ -459,7 +463,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
       <table>
         <caption>Last checked 15 December 2026. Hands and Eyes were tested on a real Windows desktop.</caption>
         <thead>
-          <tr><th scope="col">Part of the app</th><th scope="col">Linux</th><th scope="col">Windows</th></tr>
+          <tr><th scope="col">Part of the app</th><th scope="col">Windows</th><th scope="col">Linux</th></tr>
         </thead>
         <tbody>
           <tr><th scope="row">Chat, files, code editor, memory, settings</th>
@@ -469,11 +473,11 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
           <tr><th scope="row">Eyes, the screen context</th>
               <td><span class="yes"><i></i>Yes</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
           <tr><th scope="row">Built-in terminal</th>
-              <td><span class="yes"><i></i>Yes</span></td><td><span class="no"><i></i>Not yet</span></td></tr>
+              <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
           <tr><th scope="row">Automations, backups, the phone link</th>
-              <td><span class="yes"><i></i>Yes</span></td><td><span class="no"><i></i>Not yet</span></td></tr>
+              <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
           <tr><th scope="row">Ears, the built-in browser, Flow</th>
-              <td><span class="yes"><i></i>Yes</span></td><td><span class="no"><i></i>Not yet</span></td></tr>
+              <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         </tbody>
       </table>
 
@@ -522,8 +526,8 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
       <div class="s-head">
         <h2>One payment, not a subscription.</h2>
         <p>Twelve months of updates, and the version you have keeps working after that. The AI itself is billed to
-        you by Anthropic, under your own key. Aurex takes no cut and adds no markup. A normal working day costs
-        cents.</p>
+        you by Anthropic, under your own key, at their prices. Aurex takes no cut and adds no
+        markup.</p>
       </div>
 
       <div class="plans">
@@ -533,8 +537,8 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
           <div class="pd">1 computer</div>
           <ul>
             <li>Chat and your files</li>
-            <li>The built-in browser</li>
-            <li>Flow and meetings</li>
+            <li>The built-in browser <em>Linux for now</em></li>
+            <li>Flow and meetings <em>Linux for now</em></li>
             <li>Ten answers a day</li>
           </ul>
           <a class="btn btn-ghost btn-sm pbtn" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
@@ -557,8 +561,8 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
           <div class="pd">2 computers, one payment</div>
           <ul>
             <li>Everything in Starter</li>
-            <li>Eyes, Ears and speaking</li>
-            <li>Automations and jobs</li>
+            <li>Eyes and speaking, and Ears <em>Linux for now</em></li>
+            <li>Jobs, and Automations <em>Linux for now</em></li>
             <li>Content, site checks, many chats at once</li>
           </ul>
           <a class="btn btn-main btn-sm pbtn" href="mailto:info@exovatedigital.com?subject=Aurex%20Pro">Buy Pro</a>
@@ -571,7 +575,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
             <li>Everything in Pro</li>
             <li>Hands, the mouse and keyboard</li>
             <li>Clients, Leads, Departments</li>
-            <li>Backups and the phone link</li>
+            <li>Backups and the phone link <em>Linux for now</em></li>
           </ul>
           <a class="btn btn-ghost btn-sm pbtn" href="mailto:info@exovatedigital.com?subject=Aurex%20Agency">Buy Agency</a>
         </div>
@@ -591,6 +595,8 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
     <div class="wrap">
       <div class="s-head">
         <h2>Four steps, about five minutes.</h2>
+        <p>Nothing is switched on when it opens, so the order matters. You decide what it may touch before it
+        touches anything.</p>
       </div>
       <ol class="ol">
         <li><div><h3>Download and run it</h3><p>One file. There is nothing to install and no account to make.
@@ -613,7 +619,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
       it takes it.</p>
       <div class="cta">
         <a class="btn btn-main" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
-        <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">What it can do</a>
+        <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">The full guide</a>
       </div>
     </div>
   </section>
@@ -623,7 +629,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
 <footer>
   <div class="wrap fgrid">
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">What it can do</a>
+    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">The full guide</a>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/faq.md">FAQ</a>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/PRIVACY.md">Privacy</a>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/LICENCE-AGREEMENT.md">Licence</a>
