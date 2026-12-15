@@ -95,7 +95,7 @@ markup. A normal working day costs cents.
 A licence key is tied to one computer and is checked on your machine, with no server involved, so Aurex
 keeps working with no internet except for the AI itself.
 
-**To buy:** email **info@exovatedigital.com** with the plan you want. Card checkout is being set up and this
+**To buy:** email **hassanriazch@gmail.com** with the plan you want. Card checkout is being set up and this
 page will carry the link when it is live.
 
 ## Your data
@@ -149,4 +149,4 @@ open-source components inside it keep their own licences, and their full texts s
 
 ---
 
-Made by Hassan Riaz. Questions, bugs and anything that looked wrong: **info@exovatedigital.com**.
+Made by Hassan Riaz. Questions, bugs and anything that looked wrong: **hassanriazch@gmail.com**.
