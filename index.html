@@ -108,17 +108,15 @@ a{color:var(--text);text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 .mono{font-family:var(--mono)}
 
-/* type scale: 16 / 20 / 25 / 31 / 39 / 56 */
-h1{font:500 clamp(31px,5.2vw,49px)/1.08 var(--mono);letter-spacing:-.025em;text-wrap:balance}
+/* Type scale 13 / 16 / 20 / 31 / 39 / 49, from the app's own two families.
+   Display is set in JetBrains Mono on purpose: inside the app mono is reserved for machine
+   data, but on this page it is the one thing that is ownable, and setting every headline in
+   Inter would make the page look like every other AI tool's. Inter does all the reading. */
+h1{font:500 clamp(38px,5.2vw,49px)/1.08 var(--mono);letter-spacing:-.025em;text-wrap:balance}
 h2{font:500 clamp(25px,3.2vw,39px)/1.14 var(--mono);letter-spacing:-.02em;text-wrap:balance}
 h3{font:600 20px/1.3 var(--font);letter-spacing:-.005em}
 p{color:var(--muted);text-wrap:pretty}
 .lede{font-size:20px;line-height:1.55;max-width:30em}
-
-.eyebrow{
-  font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--slate);display:block;margin-bottom:16px
-}
 
 /* ---- top bar ---- */
 header{
@@ -129,13 +127,13 @@ header{
 .bar{display:flex;align-items:center;gap:24px;height:62px}
 .brand{display:flex;align-items:center;gap:11px;font:500 16px/1 var(--mono);letter-spacing:-.01em}
 .brand svg{width:28px;height:28px;flex:none;border-radius:7px}
-nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
+nav{display:flex;gap:26px;margin-left:auto;font-size:16px}
 nav a{color:var(--muted)}
 nav a:hover{color:var(--text)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  height:46px;padding:0 22px;border-radius:10px;font:500 15px/1 var(--font);
+  height:46px;padding:0 22px;border-radius:10px;font:500 16px/1 var(--font);
   border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s
 }
 .btn-main{
@@ -145,13 +143,13 @@ nav a:hover{color:var(--text)}
 .btn-main:hover{background:linear-gradient(180deg,#fff,#dde8e6)}
 .btn-ghost{background:var(--raised);border-color:var(--line2);color:var(--text)}
 .btn-ghost:hover{background:var(--hover)}
-.btn-sm{height:38px;padding:0 16px;font-size:15px}
+.btn-sm{height:38px;padding:0 16px;font-size:16px}
 header .btn{margin-left:4px}
 
 /* ---- hero ---- */
-.hero{padding:clamp(56px,8vw,104px) 0 clamp(48px,6vw,80px)}
+.hero{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(48px,6vw,80px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
-h1 .sub{display:block;color:var(--slate)}
+.lede b{color:var(--text);font-weight:500}
 .hero p.lede{margin-top:24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .note{margin-top:18px;font-size:16px;color:var(--dim)}
@@ -167,21 +165,21 @@ h1 .sub{display:block;color:var(--slate)}
 }
 .panel::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(152deg,rgba(193,209,207,.12),rgba(193,209,207,0) 46%)
+  background:linear-gradient(152deg,rgba(193,209,207,.07),rgba(193,209,207,0) 46%)
 }
 .p-top{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--side)}
 .p-top svg{width:19px;height:19px;border-radius:5px;flex:none}
-.p-top .t{font:500 12px/1 var(--mono);color:var(--muted);letter-spacing:.01em}
-.p-top .cost{margin-left:auto;font:400 12px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
+.p-top .t{font:500 13px/1 var(--mono);color:var(--muted);letter-spacing:.01em}
+.p-top .cost{margin-left:auto;font:400 13px/1 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums}
 .p-body{padding:20px 18px 16px;display:grid;gap:16px}
 .said{
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
   font-size:15px;line-height:1.5;color:var(--text)
 }
-.said span{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+.said span{display:block;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
 .steps{display:grid;gap:11px;padding:2px 2px 0}
-.step{display:flex;align-items:center;gap:7px;font-size:15px;color:var(--muted)}
-.step i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none}
+.step{display:flex;align-items:flex-start;gap:8px;font-size:16px;color:var(--muted)}
+.step i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none;margin-top:9px}
 .step.done{color:var(--dim)}
 .step.live i{background:var(--add);box-shadow:0 0 0 4px rgba(143,216,160,.16)}
 .step.live{color:var(--text)}
@@ -200,14 +198,30 @@ h1 .sub{display:block;color:var(--slate)}
 /* ---- sections ---- */
 section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
 .band{background:linear-gradient(180deg,rgba(23,31,34,.55),rgba(23,31,34,0))}
-.s-head{max-width:34em;margin-bottom:clamp(36px,4vw,52px)}
-.s-head p{margin-top:16px}
+.s-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
+  align-items:end;margin-bottom:clamp(36px,4vw,52px)}
+.s-head h2{max-width:13em}
+.s-head p{max-width:32em;padding-bottom:4px}
+@media (max-width:860px){.s-head{grid-template-columns:1fr;align-items:start;gap:16px}.s-head p{max-width:34em}}
+
+/* the two that make it different lead the section */
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin-bottom:clamp(14px,1.6vw,20px)}
+.lcard{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(24px,2.6vw,32px);
+  display:flex;flex-direction:column;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 40px -30px rgba(0,0,0,.95)}
+.lcard .cmd{margin-bottom:18px;font:500 16px/1.5 var(--mono);color:var(--eye)}
+.lcard .cmd b{display:block;font:400 13px/1.45 var(--font);color:var(--muted);margin-top:6px}
+.lcard h3{font-size:20px;margin-bottom:10px;max-width:16em}
+.lcard p{font-size:16px}
+.lfoot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
+.lnote{font-size:13px;color:var(--dim)}
+@media (max-width:860px){.lead{grid-template-columns:1fr}}
 
 /* capability rail */
 .rail{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:26px clamp(18px,2.6vw,30px);background:var(--bg)}
-.row .cmd{font:500 15px/1.5 var(--mono);color:var(--eye)}
-.row .cmd b{display:block;font:400 12px/1.5 var(--mono);color:var(--slate);font-weight:400;margin-top:5px}
+.row .cmd{font:500 16px/1.5 var(--mono);color:var(--eye)}
+.row .cmd b{display:block;font:400 13px/1.45 var(--font);color:var(--muted);margin-top:6px}
 .row h3{margin-bottom:8px}
 .row p{font-size:16px}
 
@@ -215,12 +229,12 @@ section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:16px}
 caption{text-align:left;color:var(--dim);font-size:13px;padding-bottom:16px}
 th,td{padding:15px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
+thead th{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
 tbody th{font-weight:400;color:var(--text);width:52%}
 td{width:24%}
 .yes,.no{display:inline-flex;align-items:center;gap:9px;font-size:16px}
 .yes{color:var(--text)} .no{color:var(--dim)}
-.yes i{width:8px;height:8px;border-radius:50%;background:var(--add);box-shadow:0 0 9px 1px rgba(143,216,160,.45);flex:none}
+.yes i{width:8px;height:8px;border-radius:50%;background:var(--add);flex:none}
 .no i{width:10px;height:2px;border-radius:2px;background:#6c7b7f;flex:none}
 
 /* privacy */
@@ -243,16 +257,18 @@ td{width:24%}
 .plan ul{list-style:none;display:grid;gap:9px;font-size:16px;color:var(--muted)}
 .plan li{padding-left:18px;position:relative;line-height:1.45}
 .plan li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:2px;border-radius:2px;background:var(--slate)}
+.pbtn{width:100%;margin-top:22px}
+.plan{display:flex;flex-direction:column}
+.plan ul{margin-bottom:auto}
 .buy{margin-top:30px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .buy p{font-size:16px;margin:0;flex:1 1 360px}
 .buy a.mail{color:var(--eye);text-decoration:underline;text-underline-offset:3px}
 
 /* steps */
 .ol{counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);list-style:none}
-.ol li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;align-items:start}
+.ol li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;align-items:start}
 .ol li::before{
-  content:counter(s);width:38px;height:38px;border-radius:10px;background:var(--raised);border:1px solid var(--line2);
-  display:grid;place-items:center;font:500 15px/1 var(--mono);color:var(--eye)
+  content:counter(s);width:38px;font:500 31px/1 var(--mono);color:var(--slate);letter-spacing:-.02em
 }
 .ol h3{margin-bottom:6px}
 .ol p{font-size:16px}
@@ -263,10 +279,10 @@ td{width:24%}
 .close p{margin:22px auto 0;max-width:34em}
 .close .cta{justify-content:center}
 
-footer{border-top:1px solid var(--line);background:var(--frame);padding:40px 0 48px;font-size:15px}
+footer{border-top:1px solid var(--line);background:var(--frame);padding:40px 0 48px;font-size:16px}
 .fgrid{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center}
 footer a{color:var(--muted)} footer a:hover{color:var(--text)}
-footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
+footer .fend{margin-left:auto;color:var(--dim);font-size:16px}
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
@@ -319,16 +335,17 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
   <div class="hero wrap">
     <div class="hero-grid">
       <div>
-        <h1>An assistant that<br>uses your computer.<span class="sub">Not another chat window.</span></h1>
-        <p class="lede">Aurex is a desktop app that puts an AI agent on your own machine and gives it hands. It reads
-        your screen, moves your mouse, types, works in the apps you already have open, runs commands and edits your
-        files. Your own Anthropic key. Nothing stored on anyone else's server.</p>
+        <h1>An assistant that uses your computer.</h1>
+        <p class="lede"><b>And stops the moment you touch the mouse.</b> Aurex is a desktop app that puts an AI agent
+        on your own machine and gives it hands. It reads your screen, moves your mouse, types, works in the apps
+        you already have open, runs commands and edits your files. Your own Anthropic key, and nothing stored on
+        anyone else's server.</p>
         <div class="cta">
           <a class="btn btn-main" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
           <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
         </div>
         <p class="note"><b>Free to try.</b> Chat and your files, ten answers a day. No account, no key, no card.
-        One file, nothing to install.</p>
+        One file, nothing to install. Eyes is on Pro, Hands is on Agency.</p>
       </div>
 
       <div class="panel" data-mock>
@@ -366,32 +383,32 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
   <section id="does" class="band">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">What it does</span>
         <h2>It works the machine, in front of you.</h2>
         <p>Every one of these is a page in the app with a switch of its own. Nothing turns itself on.</p>
       </div>
 
+      <div class="lead">
+        <div class="lcard">
+          <div class="cmd"><span>Hands</span><b>mouse and keyboard</b></div>
+          <h3>Real clicking and typing, at human pace</h3>
+          <p>It opens apps, fills forms and works in software that has no API. Permissions run per app, from Never
+          to Full, and start at Never. It stops the instant you touch the mouse and only starts again when you
+          say so.</p>
+          <div class="lfoot"><span class="chip off"><i></i>Hands stopped</span><span class="lnote">you moved the mouse</span></div>
+        </div>
+        <div class="lcard">
+          <div class="cmd"><span>Eyes</span><b>screen context</b></div>
+          <h3>It already knows what you were doing</h3>
+          <p>It reads the window in front through the accessibility layer, and reads a picture of it when that is
+          all there is. Private windows, banking and password managers are skipped outright. What it sees stays
+          on your machine and is deleted after a week.</p>
+          <div class="lfoot"><span class="chip on"><i></i>Eyes on</span><span class="lnote">cleared after seven days</span></div>
+        </div>
+      </div>
+
       <div class="rail">
         <div class="row">
-          <div class="cmd">Hands<b>mouse and keyboard</b></div>
-          <div>
-            <h3>Real clicking and typing, at human pace</h3>
-            <p>It opens apps, fills forms and works in software that has no API. Permissions run per app, from Never
-            to Full, and start at Never. It stops the instant you touch the mouse and only starts again when you
-            say so.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="cmd">Eyes<b>screen context</b></div>
-          <div>
-            <h3>It already knows what you were doing</h3>
-            <p>It reads the window in front through the accessibility layer, and reads a picture of it when that is
-            all there is. Private windows, banking and password managers are skipped outright. What it sees stays
-            on your machine and is deleted after a week.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="cmd">Files<b>and the editor</b></div>
+          <div class="cmd"><span>Files</span><b>and the editor</b></div>
           <div>
             <h3>One folder, a real tree, a real editor</h3>
             <p>You pick the single folder Aurex is allowed to touch. It reads, writes and refactors inside it, and
@@ -399,14 +416,14 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
           </div>
         </div>
         <div class="row">
-          <div class="cmd">Terminal<b>in your work folder</b></div>
+          <div class="cmd"><span>Terminal</span><b>in your work folder</b></div>
           <div>
             <h3>A shell in the window</h3>
             <p>It runs the commands it needs and shows you the output, in the same window, in the folder you chose.</p>
           </div>
         </div>
         <div class="row">
-          <div class="cmd">Ears / Flow<b>voice, both ways</b></div>
+          <div class="cmd"><span>Ears / Flow</span><b>voice, both ways</b></div>
           <div>
             <h3>Talk instead of typing, and have audio read back</h3>
             <p>Hold one key and your words land in whatever you were typing in. Voice notes and meeting audio are
@@ -414,7 +431,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
           </div>
         </div>
         <div class="row">
-          <div class="cmd">Memory<b>plain text</b></div>
+          <div class="cmd"><span>Memory</span><b>plain text</b></div>
           <div>
             <h3>It learns how you work, and you can read the file</h3>
             <p>What it keeps is one short note per fact, in plain text, on your disk. Open them, edit them, delete
@@ -422,7 +439,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
           </div>
         </div>
         <div class="row">
-          <div class="cmd">Automations<b>and the agency pages</b></div>
+          <div class="cmd"><span>Automations</span><b>and the agency pages</b></div>
           <div>
             <h3>Scheduled work, clients, leads, departments</h3>
             <p>Jobs that run on a timer with a switch each, and the pages for running a small agency: who you work
@@ -437,7 +454,6 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
   <section id="platforms">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">What runs where</span>
         <h2>What is tested, and what is not.</h2>
         <p>Aurex was built on Linux and the Windows build is new. Anything that has not run on a real Windows
         machine is not called working here. The rest is being ported, in this order.</p>
@@ -475,7 +491,6 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
   <section id="privacy" class="band">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">Your data</span>
         <h2>Your work stays on your machine.</h2>
         <p>There is no Aurex account, no sign-up, no telemetry, no crash reports and no analytics. The only thing
         that leaves the machine is the text of your question, going to Anthropic under your own key, the same way
@@ -508,7 +523,6 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
   <section id="price">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">What it costs</span>
         <h2>One payment, not a subscription.</h2>
         <p>Twelve months of updates, and the version you have keeps working after that. The AI itself is billed to
         you by Anthropic, under your own key. Aurex takes no cut and adds no markup. A normal working day costs
@@ -526,6 +540,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
             <li>Flow and meetings</li>
             <li>Ten answers a day</li>
           </ul>
+          <a class="btn btn-ghost btn-sm pbtn" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
         </div>
         <div class="plan">
           <div class="pn">Starter</div>
@@ -537,6 +552,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
             <li>Proof, undo and task lists</li>
             <li>Memory, logins and usage</li>
           </ul>
+          <a class="btn btn-ghost btn-sm pbtn" href="mailto:info@exovatedigital.com?subject=Aurex%20Starter">Buy Starter</a>
         </div>
         <div class="plan best">
           <div class="pn">Pro</div>
@@ -548,6 +564,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
             <li>Automations and jobs</li>
             <li>Content, site checks, many chats at once</li>
           </ul>
+          <a class="btn btn-main btn-sm pbtn" href="mailto:info@exovatedigital.com?subject=Aurex%20Pro">Buy Pro</a>
         </div>
         <div class="plan">
           <div class="pn">Agency</div>
@@ -559,6 +576,7 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
             <li>Clients, Leads, Departments</li>
             <li>Backups and the phone link</li>
           </ul>
+          <a class="btn btn-ghost btn-sm pbtn" href="mailto:info@exovatedigital.com?subject=Aurex%20Agency">Buy Agency</a>
         </div>
       </div>
 
@@ -575,7 +593,6 @@ footer .fend{margin-left:auto;color:var(--dim);font-size:15px}
   <section class="band">
     <div class="wrap">
       <div class="s-head">
-        <span class="eyebrow">Getting started</span>
         <h2>Four steps, about five minutes.</h2>
       </div>
       <ol class="ol">
