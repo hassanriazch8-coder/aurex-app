@@ -3,8 +3,9 @@
 ## Cost and licensing
 
 **How much is it?**
-One payment, not a subscription. Free $0, Starter $19, Pro $59, Agency $149. Twelve months of updates, and
-the version you have keeps working after that. The tier table is on the [main page](../README.md#what-it-costs).
+A subscription, monthly or yearly. Free $0, Starter $19, Pro $59, Agency $149 a month. A year costs ten
+months, so $190, $590 and $1,490. Stop whenever you like. The free tier needs no card and no account and
+stays free, with thirty answers a week.
 
 **Do I pay for the AI separately?**
 Yes, and directly to Anthropic, not to Aurex. You use your own Anthropic API key or your own Claude plan.

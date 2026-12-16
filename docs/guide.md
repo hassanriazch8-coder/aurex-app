@@ -166,8 +166,14 @@ These are on the Agency plan.
 
 ## What it costs to run
 
-Aurex itself is one payment. The AI is billed to you by Anthropic, under your own key, with no cut and no
-markup from Aurex.
+Aurex itself is a subscription, monthly or yearly. The AI is billed to you by Anthropic, under your own
+key, with no cut and no markup from Aurex.
+
+Aurex is built to keep that second bill down. From 60 per cent of your weekly allowance, hard jobs drop
+from Opus to Sonnet; from 85 per cent, everything goes to Haiku until the week turns over. Say "urgent" or
+pin a speed and it stays where you put it. Anthropic's list price for Opus 5.5 is $4 and $20 per million
+tokens in and out, and for Haiku 5.5 it is $0.10 and $0.50, so the bottom of the ladder is forty times
+further per dollar than the top.
 
 What makes it expensive is long chats, because the whole conversation is re-read on every message. Two
 things help:

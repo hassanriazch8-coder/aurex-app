@@ -89,8 +89,7 @@ Full steps, including what Windows SmartScreen will say and why: **[install guid
 
 ## What it costs
 
-One payment, not a subscription. Twelve months of updates, and the version you have keeps working after
-that.
+A subscription, monthly or yearly. A year costs ten months. Free stays free, with no card and no account.
 
 | Plan | Price | Computers | What opens |
 |---|---|---|---|
