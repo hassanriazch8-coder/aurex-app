@@ -10,7 +10,9 @@ same program with none of that: download, run, delete when you are done.
 ## 1. Check your machine
 
 - Windows 10 or Windows 11, 64-bit.
-- About 100 MB of free space.
+- About 2 GB of free space while you set it up. The program is 100 MB, but Claude Code lands twice while it
+  installs, so Aurex asks for 1.5 GB free before it will fetch it. Once it is in, Aurex and Claude Code
+  together sit at roughly 450 MB, plus 350 MB if you add the speech files for Flow and Ears.
 - An internet connection, for the AI itself.
 
 ## 2. Download it
@@ -53,8 +55,8 @@ Work down that page:
    counts as it goes. The app will not ship Claude Code itself: Anthropic's terms do not allow passing it on.
 4. **Your AI access.** Either paste an Anthropic API key, or sign in to the Claude plan you already pay for.
    See the next section if you have neither.
-4. **Switches.** Turn on the parts you want. Everything is off until you say otherwise.
-5. **The six lessons.** Short, worth reading. They cover how to stop it, what it can reach, and what it
+5. **Switches.** Turn on the parts you want. Everything is off until you say otherwise.
+6. **The six lessons.** Short, worth reading. They cover how to stop it, what it can reach, and what it
    never touches.
 7. **Check everything.** The last button runs the app's own self-test and tells you what is not set up yet.
 
@@ -131,9 +133,13 @@ Check the work folder on the Setup page. Aurex can only read and write inside th
 
 ## Uninstalling
 
-Delete `Aurex.exe`. That is the program gone.
+If you used the installer: Settings, Apps, find **Aurex**, Uninstall. Or run `unins000.exe` from the folder
+it installed into. That takes out the program, the Start menu entry and the shortcuts.
 
-To remove its settings and notes as well, delete these folders:
+If you used the single file: delete `Aurex.exe`. That is the program gone.
+
+Either way, the settings and notes are kept, in case you come back. To remove those as well, delete these
+folders:
 
 ```
 %LOCALAPPDATA%\Aurex
@@ -141,6 +147,10 @@ To remove its settings and notes as well, delete these folders:
 %USERPROFILE%\.config\aurex-eyes
 %USERPROFILE%\.local\share\aurex
 ```
+
+Claude Code is a separate program that Aurex only fetched for you. It stays in `%USERPROFILE%\.claude` and
+uninstalling Aurex leaves it alone. Delete that folder too if you want the 320 MB back and nothing else on
+the machine uses it.
 
 Your own work stays where it is. Aurex never puts anything in your work folder except what you asked it to.
 
