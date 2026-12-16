@@ -20,8 +20,9 @@ same program with none of that: download, run, delete when you are done.
 Go to [the latest release](https://github.com/hassanriazch8-coder/aurex-app/releases/latest) and download
 either:
 
-- `Aurex-Setup-0.9.1.exe`, the installer. Run it, read the two notices, tick the permissions you are happy
-  with, and it installs for your user only. No administrator password.
+- The file that starts `Aurex-Setup`, the installer. Run it, read the two notices, tick the permissions you
+  are happy with, and it installs for your user only. No administrator password. The number on the end is
+  the version, so it changes.
 - `Aurex.exe`, the single file. Put it anywhere you like. Your Desktop is fine, so is a folder of its own.
 
 About 100 MB of space for either. Claude Code is another 320 MB, fetched on first run, and the speech files

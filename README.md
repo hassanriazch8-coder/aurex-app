@@ -73,7 +73,7 @@ pressing a key, so they are not claimed as confirmed until a person has used the
 ## Getting started
 
 1. [Download the installer](https://github.com/hassanriazch8-coder/aurex-app/releases/latest),
-   `Aurex-Setup-0.9.1.exe`, and run it. It asks for nothing an administrator has to approve, shows you the
+   the file that starts `Aurex-Setup`, and run it. It asks for nothing an administrator has to approve, shows you the
    licence and the privacy policy, and installs for your account only. The single `Aurex.exe` is in the same
    release if you would rather run it from a folder with nothing installed.
 2. It opens on its Setup page.
