@@ -72,12 +72,18 @@ pressing a key, so they are not claimed as confirmed until a person has used the
 
 ## Getting started
 
-1. [Download the exe](https://github.com/hassanriazch8-coder/aurex-app/releases/latest) and run it. There is
-   nothing to install.
+1. [Download the installer](https://github.com/hassanriazch8-coder/aurex-app/releases/latest),
+   `Aurex-Setup-0.9.1.exe`, and run it. It asks for nothing an administrator has to approve, shows you the
+   licence and the privacy policy, and installs for your account only. The single `Aurex.exe` is in the same
+   release if you would rather run it from a folder with nothing installed.
 2. It opens on its Setup page.
-3. Add your own Anthropic API key, or sign in to the Claude plan you already pay for.
-4. Choose the one folder Aurex is allowed to touch.
-5. Switch on what you want and read the six short lessons on that page.
+3. Press **Install Claude Code**. Aurex drives Claude Code, so without it Aurex cannot think. It is fetched
+   from Anthropic, about 317 MB, and checked against Anthropic's own checksum.
+4. Add your own Anthropic API key, or sign in to the Claude plan you already pay for.
+5. Choose the one folder Aurex is allowed to touch.
+6. For Flow and Ears, press **Install speech** on the same page. About 350 MB: the speech program and its
+   models, so that what you say is read on your own machine and never uploaded.
+7. Switch on what you want and read the six short lessons on that page.
 
 Full steps, including what Windows SmartScreen will say and why: **[install guide](docs/install-windows.md)**.
 
@@ -97,9 +103,9 @@ The AI itself is billed to you by Anthropic, directly, under your own key. Aurex
 markup, and bills you at Anthropic's own prices.
 
 A licence key is tied to one computer and is checked on your machine. Nothing of yours is uploaded to
-check it, so Aurex keeps working with no internet except for the AI itself. Aurex does read one small
-public settings file from this site a few times a day, which says what your licence opens; it sends nothing
-with the request, and if it fails Aurex keeps the last answer.
+check it, so Aurex keeps working with no internet except for the AI itself. This version never contacts
+this website: there is a part of Aurex that can read one small public settings file saying what your
+licence opens, and in the build you can download it is switched off and has no address to ask.
 
 **To buy:** email **hassanriazch@gmail.com** with the plan you want. Card checkout is being set up and this
 page will carry the link when it is live.

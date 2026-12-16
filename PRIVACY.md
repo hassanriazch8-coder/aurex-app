@@ -1,6 +1,6 @@
 # Aurex privacy policy
 
-Last updated 11 December 2026.
+Last updated 16 December 2026.
 
 The short version: Aurex runs on your computer. Nothing it does goes to us.
 
@@ -40,9 +40,21 @@ Aurex to send them, and nothing more.
 downloads Claude Code from Anthropic. That is an ordinary download of a public file. Aurex does not send
 your key, your name or anything about you with it.
 
-**One file Aurex reads from the Aurex website.** Aurex downloads a small signed file that says which parts
-of the app your licence opens. It is a plain download of one public file that is the same for everybody,
-at most four times a day, and only while Aurex is running. Aurex sends nothing with the request: not your
+**To three download sites, if you ask for speech.** Flow (hold a key and talk) and Ears (read a voice note)
+need a speech program and its model files on your machine. On Windows, pressing Install speech downloads
+them from GitHub and Hugging Face, and pressing Install ffmpeg downloads ffmpeg from gyan.dev. Ordinary
+downloads of public files, each checked against its publisher's checksum. Nothing about you goes with them.
+
+**What you say never leaves your machine.** Flow and Ears listen on your own computer. The recording goes to
+a temporary file next to the model, the program on your machine reads it, and Aurex deletes the file. No
+audio is uploaded anywhere, by Aurex or by anybody else, and nothing about it is kept except the text you
+asked for.
+
+**One file Aurex may read from the Aurex website, and does not read in this version.** Aurex can download a
+small signed file that says which parts of the app your licence opens. In the copy you have it is switched
+off and there is no address in it to ask, so this version reads nothing from us at all. If a later version
+turns it on, that is the whole of it: a plain download of one public file that is the same for everybody, at
+most four times a day, and only while Aurex is running. Aurex sends nothing with the request: not your
 licence key, not your name, not your machine code, not a count of anything. The website learns no more about
 you than any website learns from someone downloading a file. If the download fails, or you have no internet,
 Aurex keeps the last answer it saw and carries on, so this can never leave you locked out of your own app.
@@ -77,9 +89,9 @@ If this policy changes, the new version ships with the next Aurex update, with a
 
 **Leaving your computer: encrypted, always.** Every connection Aurex makes is HTTPS, which is TLS. That
 covers the questions it sends Anthropic with your credentials and every optional service you switch on. There
-is no plain-text connection anywhere in Aurex. The only thing Aurex ever fetches from the people who sold
-it to you is the one public settings file described above, which carries nothing about you in either
-direction.
+is no plain-text connection anywhere in Aurex. This version fetches nothing at all from the people who sold
+it to you, and the most a later one could is the single public settings file described above, which carries
+nothing about you in either direction.
 
 **On your computer: not encrypted, and you should know that.** Your chats, your activity log, your settings
 and your work folder are ordinary files in your home folder. Aurex does not encrypt them. The files that hold

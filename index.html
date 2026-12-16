@@ -60,7 +60,7 @@
         { "@type": "Question", "name": "Is my screen being uploaded?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Eyes reads your screen on your machine and keeps what it finds on your machine. Pictures are held in memory and never saved." } },
         { "@type": "Question", "name": "Does it work offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering. Aurex also reads one small public settings file from this website a few times a day, and sends nothing with it; if that fails, it keeps the last answer and carries on." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering. This version never contacts the Aurex website at all: the part that can read one small public settings file is switched off in the build you can download." } },
         { "@type": "Question", "name": "Can it click things in my bank or my password manager?",
           "acceptedAnswer": { "@type": "Answer", "text": "Eyes refuses to look at those windows at all, and Hands has a per-app permission list that starts at Never." } }
       ]
@@ -236,10 +236,10 @@ th,td{padding:15px 14px;text-align:left;border-bottom:1px solid var(--line);vert
 thead th{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
 tbody th{font-weight:400;color:var(--text);width:52%}
 td{width:24%}
-.yes,.no{display:inline-flex;align-items:center;gap:9px;font-size:16px;line-height:1.5;white-space:nowrap}
+.yes,.no{display:inline-flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5}
 .yes{color:var(--text)} .no{color:var(--dim)}
-.yes i{width:8px;height:8px;border-radius:50%;background:var(--add);flex:none}
-.no i{width:10px;height:8px;border-radius:0;background:none;border-top:2px solid var(--dim);flex:none}
+.yes i{width:8px;height:8px;border-radius:50%;background:var(--add);flex:none;margin-top:8px}
+.no i{width:10px;height:8px;border-radius:0;background:none;border-top:2px solid var(--dim);flex:none;margin-top:8px}
 
 /* privacy */
 .priv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
@@ -351,7 +351,7 @@ footer .fend{flex-basis:100%;color:var(--dim);font-size:16px}
           <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
         </div>
         <p class="note"><b>Free to try.</b> Chat and your files, thirty answers a week. No account, no licence key, no card.
-        One file, nothing to install.
+        An installer that needs no administrator, or one file with nothing to install.
         You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
       </div>
 
@@ -478,10 +478,10 @@ footer .fend{flex-basis:100%;color:var(--dim);font-size:16px}
           <tr><th scope="row">Eyes, the screen context</th>
               <td><span class="yes"><i></i>Yes</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
           <tr><th scope="row">Flow, hold a key and talk</th>
-              <td><span class="no"><i></i>In this build, not confirmed on a real PC yet</span></td>
+              <td><span class="no"><i></i>In it, not yet confirmed on a real PC</span></td>
               <td><span class="yes"><i></i>Yes</span></td></tr>
           <tr><th scope="row">Ears, reads voice notes</th>
-              <td><span class="no"><i></i>In this build, not confirmed on a real PC yet</span></td>
+              <td><span class="no"><i></i>In it, not yet confirmed on a real PC</span></td>
               <td><span class="yes"><i></i>Yes</span></td></tr>
           <tr><th scope="row">Built-in terminal</th>
               <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
@@ -609,14 +609,17 @@ footer .fend{flex-basis:100%;color:var(--dim);font-size:16px}
   <section class="band">
     <div class="wrap">
       <div class="s-head">
-        <h2>Four steps, about five minutes.</h2>
+        <h2>Five steps, about ten minutes.</h2>
         <p>Nothing is switched on when it opens, so the order matters. You decide what it may touch before it
         touches anything.</p>
       </div>
       <ol class="ol">
-        <li><div><h3>Download and run it</h3><p>One file. There is nothing to install and no account to make.
-        Windows SmartScreen will warn you about a new publisher; the install guide shows exactly what it says and
-        why.</p></div></li>
+        <li><div><h3>Install it, or just run it</h3><p>The installer asks for nothing an administrator has to
+        approve and shows you the licence and the privacy policy first. Or take the single file and run it from a
+        folder, with nothing installed and no account to make. Windows SmartScreen will warn you about a new
+        publisher; the install guide shows exactly what it says and why.</p></div></li>
+        <li><div><h3>Get Claude Code</h3><p>One button on the Setup page. Aurex drives Claude Code, so without it
+        Aurex cannot think. It comes from Anthropic and is checked against Anthropic's own checksum.</p></div></li>
         <li><div><h3>Add your key</h3><p>Your own Anthropic API key, or sign in to the Claude plan you already pay
         for. Aurex never sees a key of its own.</p></div></li>
         <li><div><h3>Choose the folder</h3><p>One folder is all Aurex is allowed to touch. Pick it, and nothing
