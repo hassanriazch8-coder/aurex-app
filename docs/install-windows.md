@@ -1,9 +1,11 @@
 # How to install Aurex on Windows
 
-Aurex is one file. There is no installer, nothing is written into Program Files, and nothing is added to
-your startup. You can delete the file and it is gone.
+Two ways: the installer, or the single file. The installer shows you the privacy notice and the licence,
+asks which permissions you are giving, and puts Aurex in your own user folder. Nothing goes into Program
+Files, nothing is added to your startup, and Uninstall takes it all out again. The single `Aurex.exe` is the
+same program with none of that: download, run, delete when you are done.
 
-**Time: about five minutes, most of it getting an API key.**
+**Time: about ten minutes, most of it downloads.**
 
 ## 1. Check your machine
 
@@ -14,7 +16,14 @@ your startup. You can delete the file and it is gone.
 ## 2. Download it
 
 Go to [the latest release](https://github.com/hassanriazch8-coder/aurex-app/releases/latest) and download
-`Aurex.exe`. Put it anywhere you like. Your Desktop is fine, so is a folder of its own.
+either:
+
+- `Aurex-Setup-0.9.1.exe`, the installer. Run it, read the two notices, tick the permissions you are happy
+  with, and it installs for your user only. No administrator password.
+- `Aurex.exe`, the single file. Put it anywhere you like. Your Desktop is fine, so is a folder of its own.
+
+About 100 MB of space for either. Claude Code is another 320 MB, fetched on first run, and the speech files
+for Flow and Ears are 350 MB more, fetched only if you ask for them.
 
 ## 3. Windows will warn you. This is expected
 
@@ -39,12 +48,32 @@ Work down that page:
    Without a key, Aurex runs free: chat and your files, thirty answers a week.
 2. **Your work folder.** Pick the one folder Aurex is allowed to read and write. It cannot touch anything
    outside it. Choose a real project folder, not your whole drive.
-3. **Your AI access.** Either paste an Anthropic API key, or sign in to the Claude plan you already pay for.
+3. **Claude Code.** Press **Install Claude Code**. Aurex thinks by driving Claude Code and cannot do
+   anything without it, so this is not optional. It downloads about 320 MB from Anthropic and the button
+   counts as it goes. The app will not ship Claude Code itself: Anthropic's terms do not allow passing it on.
+4. **Your AI access.** Either paste an Anthropic API key, or sign in to the Claude plan you already pay for.
    See the next section if you have neither.
 4. **Switches.** Turn on the parts you want. Everything is off until you say otherwise.
 5. **The six lessons.** Short, worth reading. They cover how to stop it, what it can reach, and what it
    never touches.
-6. **Check everything.** The last button runs the app's own self-test and tells you what is not set up yet.
+7. **Check everything.** The last button runs the app's own self-test and tells you what is not set up yet.
+
+### Flow and Ears (talking instead of typing)
+
+Flow lets you hold **Right Ctrl**, talk, and have your words land in whatever box the cursor is in. Ears
+reads a voice note or any audio file. Both listen on your own machine and send nothing anywhere.
+
+They need Whisper on your PC, which is a one-time 350 MB download:
+
+1. Setup page, **Install speech**. The button counts as it downloads.
+2. For voice notes that are not wav, mp3, flac or ogg (a WhatsApp note is Opus), also press
+   **Install ffmpeg**. That is 119 MB and only Ears needs it.
+3. Automations page, turn **Flow** on. Off closes the microphone again.
+4. Open Notepad, hold Right Ctrl, say a sentence, let go.
+
+Urdu and mixed speech come out as English in Flow. Ears keeps a note in the language it was said in.
+Meetings, Aurex's own speaking voice, and listening to what Chrome plays are Linux only for now, and the app
+says so rather than half-working.
 
 ## 5. Getting an Anthropic key
 

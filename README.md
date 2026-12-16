@@ -57,14 +57,17 @@ build is new.
 | Chat, files, code editor, memory, settings | Yes | Yes |
 | Hands, the mouse and keyboard control | Yes | Yes, tested on a real Windows desktop |
 | Eyes, the screen context | Yes | Yes, tested on a real Windows desktop |
+| Flow, hold a key and talk | Yes | In this build, not yet confirmed on a real Windows PC |
+| Ears, reads voice notes | Yes | In this build, not yet confirmed on a real Windows PC |
 | Built-in terminal | Yes | Not yet |
-| Automations, backups, the phone link | Yes | Not yet |
-| Ears, the built-in browser, Flow | Yes | Not yet |
+| Backups, the phone link, meetings | Yes | Not yet |
+| The built-in browser | Yes | Not yet |
 
-Windows features marked "not yet" are being ported now, in that order. Anything not tested on a real
-Windows machine is not claimed as working here.
+Windows features marked "not yet" are being ported, in that order. Flow and Ears are in this build and their
+parts are checked on a Windows machine on every change, but a build machine has no microphone and nobody
+pressing a key, so they are not claimed as confirmed until a person has used them.
 
-- **Windows:** Windows 10 or 11, 64-bit. One file, nothing to install.
+- **Windows:** Windows 10 or 11, 64-bit. An installer, or the single .exe.
 - **Linux:** Zorin OS 18 or Ubuntu 24.04, 64-bit, Python 3.12. Packaged installer, not yet in this release.
 
 ## Getting started
