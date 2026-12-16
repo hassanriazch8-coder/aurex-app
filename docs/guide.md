@@ -169,8 +169,8 @@ These are on the Agency plan.
 Aurex itself is one payment. The AI is billed to you by Anthropic, under your own key, with no cut and no
 markup from Aurex.
 
-A normal working day of ordinary use costs cents. What makes it expensive is long chats, because the whole
-conversation is re-read on every message. Two things help:
+What makes it expensive is long chats, because the whole conversation is re-read on every message. Two
+things help:
 
 - Start a fresh chat when the subject changes. Use **handoff** if you need the context to come with you.
 - The **tokens** page shows what you are spending and which sessions cost the most.

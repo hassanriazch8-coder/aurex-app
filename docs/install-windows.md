@@ -36,7 +36,7 @@ quick after that. It opens on its **Setup** page.
 Work down that page:
 
 1. **Your machine code.** The first card shows a code like `AX-4GQ7-K2M9`. You only need it to buy a plan.
-   Without a key, Aurex runs free: chat and your files, ten answers a day.
+   Without a key, Aurex runs free: chat and your files, thirty answers a week.
 2. **Your work folder.** Pick the one folder Aurex is allowed to read and write. It cannot touch anything
    outside it. Choose a real project folder, not your whole drive.
 3. **Your AI access.** Either paste an Anthropic API key, or sign in to the Claude plan you already pay for.

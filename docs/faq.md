@@ -3,7 +3,7 @@
 ## Cost and licensing
 
 **How much is it?**
-One payment, not a subscription. Free $0, Starter $29, Pro $99, Agency $299. Twelve months of updates, and
+One payment, not a subscription. Free $0, Starter $19, Pro $59, Agency $149. Twelve months of updates, and
 the version you have keeps working after that. The tier table is on the [main page](../README.md#what-it-costs).
 
 **Do I pay for the AI separately?**
@@ -11,7 +11,7 @@ Yes, and directly to Anthropic, not to Aurex. You use your own Anthropic API key
 Aurex takes no cut and adds no markup, and bills you at Anthropic's own prices.
 
 **Is there a free version?**
-Yes. With no licence key at all, Aurex runs as Free: chat and your files, ten answers a day, reset daily. No
+Yes. With no licence key at all, Aurex runs as Free: chat and your files, thirty answers a week, reset every Monday. No
 card, no sign-up. You still need your own Anthropic key or Claude plan, the same as every other plan. It is enough to see what the app is and too capped to run a business on.
 
 **How do I buy it?**

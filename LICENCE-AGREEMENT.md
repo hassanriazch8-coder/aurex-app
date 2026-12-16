@@ -21,7 +21,7 @@ on as many computers as your tier allows:
 | Pro | 2 |
 | Agency | 5 |
 
-Aurex with no key is the free tier: a small part of it, capped at a set number of answers a day, free to use
+Aurex with no key is the free tier: a small part of it, capped at a set number of answers a week, free to use
 for as long as you like, including for your own work. Everything in section 2 still applies to it.
 
 A paid licence key is cut for a named computer. To move Aurex to a different computer, ask the owner for a key

@@ -14,7 +14,7 @@ way it would if you used Claude yourself.
 [What it can do](docs/guide.md) &nbsp;·&nbsp;
 [FAQ](docs/faq.md)
 
-Free to try: chat and your files, ten answers a day, no licence key and no card. You still bring your own
+Free to try: chat and your files, thirty answers a week, no licence key and no card. You still bring your own
 Anthropic key or Claude plan, on every plan including Free.
 
 ---
@@ -85,10 +85,10 @@ that.
 
 | Plan | Price | Computers | What opens |
 |---|---|---|---|
-| **Free** | $0 | 1 | Chat, your files, the built-in browser, Flow and meetings. Ten answers a day. |
-| **Starter** | $29 | 1 | Everything in Free, plus the code editor, proof, undo, task lists, handoff, health checks, token reporting, memory, logins and usage. |
-| **Pro** | $99 | 2 | Everything in Starter, plus Eyes, Ears, speaking, Automations, jobs, content, site checks, the backup brains and many chats at once. |
-| **Agency** | $299 | 5 | Everything in Pro, plus Hands, Clients, Leads, Departments, backups and the phone link. |
+| **Free** | $0 | 1 | Chat, your files, the built-in browser, Flow and meetings. Thirty answers a week. |
+| **Starter** | $19 | 1 | Everything in Free, plus the code editor, proof, undo, task lists, handoff, health checks, token reporting, memory, logins and usage. |
+| **Pro** | $59 | 2 | Everything in Starter, plus Eyes, Ears, speaking, Automations, jobs, content, site checks, the backup brains and many chats at once. |
+| **Agency** | $149 | 5 | Everything in Pro, plus Hands, Clients, Leads, Departments, backups and the phone link. |
 
 The AI itself is billed to you by Anthropic, directly, under your own key. Aurex takes no cut and adds no
 markup, and bills you at Anthropic's own prices.
