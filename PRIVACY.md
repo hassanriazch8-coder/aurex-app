@@ -36,6 +36,17 @@ privacy policy, not ours.
 Meta page, Aurex talks to that service as you, with the access you gave it. Those services get what you ask
 Aurex to send them, and nothing more.
 
+**To Anthropic's download service, once.** When you press Install Claude Code on the Setup page, Aurex
+downloads Claude Code from Anthropic. That is an ordinary download of a public file. Aurex does not send
+your key, your name or anything about you with it.
+
+**One file Aurex reads from the Aurex website.** Aurex downloads a small signed file that says which parts
+of the app your licence opens. It is a plain download of one public file that is the same for everybody,
+at most four times a day, and only while Aurex is running. Aurex sends nothing with the request: not your
+licence key, not your name, not your machine code, not a count of anything. The website learns no more about
+you than any website learns from someone downloading a file. If the download fails, or you have no internet,
+Aurex keeps the last answer it saw and carries on, so this can never leave you locked out of your own app.
+
 **Nowhere else.** Aurex forces off every optional connection in the Claude Code binary it drives:
 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` and
 `CLAUDE_CODE_DISABLE_ARTIFACT=1`. So there is no telemetry, no feedback survey and nothing published to
@@ -44,7 +55,8 @@ claude.ai.
 ## Your licence key
 
 Your key holds the name it was cut for, your tier, its end date, a code for the computer it belongs to, and
-a short random id. It is checked on your computer, offline, with no request to anybody. The random id lets
+a short random id. It is checked on your computer, offline. Your key is never uploaded and never sent
+anywhere. The random id lets
 the owner tell which key a leaked copy came from. We keep our own list of the keys we cut, which holds the
 name or company a key was for and nothing else about you.
 
@@ -65,7 +77,9 @@ If this policy changes, the new version ships with the next Aurex update, with a
 
 **Leaving your computer: encrypted, always.** Every connection Aurex makes is HTTPS, which is TLS. That
 covers the questions it sends Anthropic with your credentials and every optional service you switch on. There
-is no plain-text connection anywhere in Aurex, and no connection at all to the people who sold it to you.
+is no plain-text connection anywhere in Aurex. The only thing Aurex ever fetches from the people who sold
+it to you is the one public settings file described above, which carries nothing about you in either
+direction.
 
 **On your computer: not encrypted, and you should know that.** Your chats, your activity log, your settings
 and your work folder are ordinary files in your home folder. Aurex does not encrypt them. The files that hold
@@ -86,4 +100,4 @@ holds no secret of yours and nothing worth hiding.
 
 ## Contact
 
-Privacy questions go to Hassan Riaz, the owner of Aurex, at hassanriazch@gmail.com.
+Privacy questions go to Hassan Riaz, the owner of Aurex, at info@exovatedigital.com.

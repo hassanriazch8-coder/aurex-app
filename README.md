@@ -93,8 +93,10 @@ that.
 The AI itself is billed to you by Anthropic, directly, under your own key. Aurex takes no cut and adds no
 markup, and bills you at Anthropic's own prices.
 
-A licence key is tied to one computer and is checked on your machine, with no server involved, so Aurex
-keeps working with no internet except for the AI itself.
+A licence key is tied to one computer and is checked on your machine. Nothing of yours is uploaded to
+check it, so Aurex keeps working with no internet except for the AI itself. Aurex does read one small
+public settings file from this site a few times a day, which says what your licence opens; it sends nothing
+with the request, and if it fails Aurex keeps the last answer.
 
 **To buy:** email **hassanriazch@gmail.com** with the plan you want. Card checkout is being set up and this
 page will carry the link when it is live.

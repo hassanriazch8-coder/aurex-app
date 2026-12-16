@@ -60,7 +60,7 @@
         { "@type": "Question", "name": "Is my screen being uploaded?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Eyes reads your screen on your machine and keeps what it finds on your machine. Pictures are held in memory and never saved." } },
         { "@type": "Question", "name": "Does it work offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering. Aurex also reads one small public settings file from this website a few times a day, and sends nothing with it; if that fails, it keeps the last answer and carries on." } },
         { "@type": "Question", "name": "Can it click things in my bank or my password manager?",
           "acceptedAnswer": { "@type": "Answer", "text": "Eyes refuses to look at those windows at all, and Hands has a per-app permission list that starts at Never." } }
       ]
@@ -519,8 +519,8 @@ footer .fend{flex-basis:100%;color:var(--dim);font-size:16px}
         </div>
         <div class="pcard">
           <h3>The licence check is offline</h3>
-          <p>A key is tied to one computer and is checked on your machine, with no server involved. The app, your
-          files and that check all work with no internet. Only the thinking needs a connection, because that is
+          <p>A key is tied to one computer and is checked on your machine. Nothing of yours is uploaded to check
+          it. The app, your files and that check all work with no internet. Only the thinking needs a connection, because that is
           Anthropic's model answering.</p>
         </div>
       </div>
