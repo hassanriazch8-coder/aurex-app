@@ -3,32 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurex: a local AI assistant that uses your computer</title>
-<meta name="description" content="Aurex is a desktop app that gives an AI agent hands on your own machine. It reads your screen, moves your mouse, types, edits files and runs commands. Your own Anthropic key, nothing stored on anyone else's server.">
+<title>Aurex: an AI that works your computer, and shows every step</title>
+<meta name="description" content="A desktop app that gives an AI agent hands on your own machine: it reads your screen, works your mouse and keyboard, and writes down every step so you can undo it.">
 <link rel="canonical" href="https://hassanriazch8-coder.github.io/aurex-app/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#171f22">
+<meta name="theme-color" content="#0a1012">
 <meta name="author" content="Hassan Riaz">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aurex">
 <meta property="og:url" content="https://hassanriazch8-coder.github.io/aurex-app/">
-<meta property="og:title" content="Aurex: a local AI assistant that uses your computer">
-<meta property="og:description" content="An AI agent with hands on your own machine. It reads your screen, moves your mouse, types and works in your apps. Your own key, nothing stored anywhere else.">
+<meta property="og:title" content="Aurex: an AI that works your computer, and shows every step">
+<meta property="og:description" content="An AI agent with hands on your own machine. It reads your screen, moves your mouse, types and works in your apps, and writes down every step so you can undo it. Your own key, nothing stored anywhere else.">
 <meta property="og:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Aurex window, with Eyes on and Hands stopped.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aurex: a local AI assistant that uses your computer">
+<meta name="twitter:title" content="Aurex: an AI that works your computer, and shows every step">
 <meta name="twitter:description" content="An AI agent with hands on your own machine. Your own key, nothing stored anywhere else.">
 <meta name="twitter:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
 
 <link rel="icon" type="image/svg+xml" href="assets/aurex.svg">
 <link rel="apple-touch-icon" href="assets/aurex-180.png">
 
-<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/jbmono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -42,8 +42,13 @@
       "operatingSystem": "Windows 10, Windows 11, Linux",
       "url": "https://hassanriazch8-coder.github.io/aurex-app/",
       "downloadUrl": "https://github.com/hassanriazch8-coder/aurex-app/releases/latest",
-      "softwareHelp": "https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md",
-      "description": "A desktop app that puts an AI agent on your own machine and gives it hands: it reads your screen, moves your mouse, types, works in your apps, runs commands and edits files. Built on Claude Code, running under your own Anthropic key.",
+      "softwareHelp": "https://hassanriazch8-coder.github.io/aurex-app/docs/guide.html",
+      "screenshot": [
+        "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-workspace-chat-activity-proof.webp",
+        "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-automations-switches.webp"
+      ],
+      "softwareVersion": "0.9.1",
+      "description": "A desktop app that puts an AI agent on your own machine and gives it hands: it reads your screen, moves your mouse, types, works in your apps, runs commands and edits files, and writes down every step so you can undo it. Built on Claude Code, running under your own Anthropic key.",
       "author": { "@type": "Person", "name": "Hassan Riaz" },
       "offers": [
         { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "category": "free" },
@@ -59,10 +64,34 @@
           "acceptedAnswer": { "@type": "Answer", "text": "You need either an Anthropic API key or a Claude plan. Aurex uses yours and takes no cut. It does not resell AI." } },
         { "@type": "Question", "name": "Is my screen being uploaded?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Eyes reads your screen on your machine and keeps what it finds on your machine. Pictures are held in memory and never saved." } },
+        { "@type": "Question", "name": "What happens if it does the wrong thing?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every file it reads, writes or runs is listed as it happens. Undo puts back the files it edited. A command that changed something without naming a file is marked as no undo, so you are never told a change can be reversed when it cannot. Esc stops it at any moment, and in Ask mode it waits for your OK before changing anything." } },
         { "@type": "Question", "name": "Does it work offline?",
           "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering. This version never contacts the Aurex website at all: the part that can read one small public settings file is switched off in the build you can download." } },
-        { "@type": "Question", "name": "Can it click things in my bank or my password manager?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Eyes refuses to look at those windows at all, and Hands has a per-app permission list that starts at Never." } }
+        { "@type": "Question", "name": "Is it a subscription?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. One payment covers twelve months of updates, and the version you have keeps working after that. The free tier needs no card and no account at all." } },
+        { "@type": "Question", "name": "Does it run on Windows?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Chat, files, the editor, memory, settings, Hands and Eyes are all tested on a real Windows desktop. The page lists exactly which parts have been tested on Windows and which are not ported yet." } }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to set up Aurex on your computer",
+      "description": "Install Aurex, give it Claude Code and your own Anthropic key, pick the one folder it may touch, and switch on only the parts you want.",
+      "totalTime": "PT10M",
+      "tool": [{ "@type": "HowToTool", "name": "A Windows 10 or 11 PC, or a Linux desktop" },
+               { "@type": "HowToTool", "name": "An Anthropic API key or a Claude plan" }],
+      "step": [
+        { "@type": "HowToStep", "name": "Install it, or just run it", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
+          "text": "The installer asks for nothing an administrator has to approve and shows you the licence and the privacy policy first. Or take the single file and run it from a folder, with nothing installed." },
+        { "@type": "HowToStep", "name": "Get Claude Code", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
+          "text": "One button on the Setup page. Aurex drives Claude Code, so without it Aurex cannot think. It comes from Anthropic and is checked against Anthropic's own checksum." },
+        { "@type": "HowToStep", "name": "Add your key", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
+          "text": "Your own Anthropic API key, or sign in to the Claude plan you already pay for. Aurex never has a key of its own." },
+        { "@type": "HowToStep", "name": "Choose the folder", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
+          "text": "The one folder Aurex is allowed to touch. Pick it, and nothing outside it is readable or writable." },
+        { "@type": "HowToStep", "name": "Switch on what you want", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
+          "text": "Everything is off until you turn it on. The Setup page has six short lessons that take a couple of minutes each." }
       ]
     }
   ]
@@ -70,589 +99,556 @@
 </script>
 
 <style>
-@font-face{font-family:Inter;src:url(assets/fonts/inter-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/inter-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/fonts/inter-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:'JetBrains Mono';src:url(assets/fonts/jbmono-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'JetBrains Mono';src:url(assets/fonts/jbmono-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-latin.woff2") format("woff2")}
+@font-face{font-family:"Geist Mono";font-weight:100 900;font-display:swap;src:url("assets/fonts/geist-mono-latin.woff2") format("woff2")}
 
 :root{
-  color-scheme:dark;
-  --frame:#171f22; --side:#1c2427; --bg:#222a2d; --surface:#2a3336; --raised:#343e41; --hover:#3c474a;
+  /* taken from the app's own tokens, so the site and the product are one thing */
+  /* three clear steps of value, so the sections still read apart in greyscale */
+  --ink:#0a1012; --panel:#141f23; --raised:#1d2b2f; --deep:#070c0d;
   --line:rgba(193,209,207,.10); --line2:rgba(193,209,207,.18);
-  --text:#e8efee; --muted:#b9c6c6; --dim:#93a2a4;
-  --eye:#c1d1cf; --add:#8fd8a0; --warn:#f2b84b; --rec:#ff7a70; --slate:#8ba1a7;
-  /* Page-only tokens. The app is dark throughout and has no light surface, so the
-     primary button needs one. --mint-wash is --add at 10%, used wherever a surface
-     has to read as "live" without a second accent colour. */
-  --btn:#e8efee; --btn-hi:#f5faf9; --mint-wash:rgba(143,216,160,.10); --mint-line:rgba(143,216,160,.34);
-  --hi:rgba(232,239,238,.045); --shade:rgba(12,17,19,.95); --shade2:rgba(12,17,19,.7);
-  --lit:rgba(193,209,207,.085); --lit2:rgba(193,209,207,.07); --steel:rgba(70,84,90,.30);
-  --glass:rgba(23,31,34,.86); --bandtop:rgba(23,31,34,.55);
-  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --pad:clamp(24px,5vw,48px);
-  --r:12px;
+  --text:#e8efee; --muted:#a9b8b9; --dim:#8b9fa1;
+  --amber:#f2b84b;            /* actions only */
+  --mint:#8fd8a0;             /* only ever means "on" or "yes" */
+  --rose:#ff9a8d;             /* only ever means "no" */
+  --font:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --r:12px; --pad:clamp(20px,5vw,64px); --max:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{
-  background:var(--bg); color:var(--text);
-  font:400 16px/1.62 var(--font); -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
-body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(900px 620px at 14% -8%, var(--lit), transparent 62%),
-    radial-gradient(1100px 760px at 92% 4%, var(--steel), transparent 60%);
-}
-main,header,footer{position:relative;z-index:1}
-a{color:var(--text);text-decoration:none}
-:focus-visible{outline:2px solid var(--eye);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.mono{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--ink);color:var(--text);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
 
-/* Type scale 13 / 16 / 20 / 31 / 39 / 61, from the app's own two families.
-   Display is set in JetBrains Mono on purpose: inside the app mono is reserved for machine
-   data, but on this page it is the one thing that is ownable, and setting every headline in
-   Inter would make the page look like every other AI tool's. Inter does all the reading. */
-h1{font:500 clamp(40px,6vw,61px)/1.05 var(--mono);letter-spacing:-.025em;text-wrap:balance}
-h2{font:500 clamp(29px,3.2vw,39px)/1.14 var(--mono);letter-spacing:-.02em;text-wrap:balance}
-h3{font:600 20px/1.3 var(--font);letter-spacing:-.005em;text-wrap:balance}
-p{color:var(--muted);text-wrap:pretty}
-.lede{font-size:20px;line-height:1.55;max-width:30em}
+/* one grain layer over everything, the only texture on the page */
+body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* ---- top bar ---- */
-header{
-  position:sticky;top:0;z-index:30;background:var(--glass);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line)
-}
-.bar{display:flex;align-items:center;gap:24px;height:62px}
-.brand{display:flex;align-items:center;gap:11px;font:500 16px/1 var(--mono);letter-spacing:-.01em}
-.brand svg{width:28px;height:28px;flex:none;border-radius:7px}
-nav{display:flex;gap:26px;margin-left:auto;font-size:16px}
-nav a{color:var(--muted)}
-nav a:hover{color:var(--text)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  height:46px;padding:0 22px;border-radius:10px;font:500 16px/1 var(--font);
-  border:1px solid transparent;white-space:nowrap;transition:background .15s,border-color .15s
+/* ---- nav ---- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,16,18,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:17px;text-decoration:none}
+.brand img{width:26px;height:26px}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.nav nav a{font-size:15px;color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--text)}
+/* .nav nav a is more specific than .btn-go, which left the Download text pale amber on amber */
+.nav nav a.btn-go{color:#1a1205}
+.nav nav a.btn-ghost{color:var(--text)}
+.nav .wrap .top-go{display:none}
+/* hiding every link on a page this long left a phone with no way to reach Price or the FAQ. A swipe
+   strip only moved the problem: the last link sat clipped at the edge. So they wrap, and all five show. */
+@media(max-width:900px){
+  .nav .wrap{height:auto;padding-top:9px;padding-bottom:7px;gap:12px;flex-wrap:wrap}
+  .nav nav{width:100%;order:3;margin-left:0;flex-wrap:wrap;column-gap:22px;row-gap:0;padding:0}
+  .nav nav a:not(.btn){flex:none;padding:12px 0;font-size:14px;white-space:nowrap}
+  .nav nav a.btn{display:none}
+  .brand{margin-right:auto}
+  .nav .wrap .top-go{display:inline-flex}
 }
-.btn-main{
-  background:var(--btn);color:var(--frame);font-weight:600
-}
-.btn-main:hover{background:var(--btn-hi)}
-.btn-ghost{background:var(--raised);border-color:var(--line2);color:var(--text)}
-.btn-ghost:hover{background:var(--hover)}
-.btn-sm{height:38px;padding:0 16px;font-size:16px}
-header .btn{margin-left:4px}
+@media(max-width:430px){.nav nav{column-gap:16px}.nav nav a:not(.btn){font-size:13px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 22px;border-radius:999px;
+  font:500 15px/1 var(--font);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn-go{background:var(--amber);color:#1a1205;font-weight:600}
+.btn-go:hover{background:#ffc960}
+.btn-ghost{border-color:var(--line2);color:var(--text)}
+.btn-ghost:hover{background:var(--raised)}
+.btn-sm{height:38px;padding:0 16px;font-size:14px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
 
 /* ---- hero ---- */
-.hero{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(48px,6vw,80px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
-.lede b{color:var(--text);font-weight:500}
-.hero p.lede{margin-top:24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.note{margin-top:18px;font-size:16px;color:var(--dim)}
-.note b{color:var(--muted);font-weight:500}
+.hero{position:relative;padding:clamp(56px,9vw,112px) 0 0;overflow:hidden}
+/* a cold slab of light off to one side, like a screen lighting a dark room. not a glow behind the words. */
+.hero::after{content:"";position:absolute;right:-180px;top:-120px;width:820px;height:900px;pointer-events:none;
+  background:linear-gradient(196deg,rgba(143,216,160,.07),rgba(143,216,160,0) 58%);
+  clip-path:polygon(34% 0,100% 0,100% 100%,0 100%)}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.03;letter-spacing:-.034em;font-weight:600;max-width:17ch;text-wrap:balance}
+.lede{margin-top:26px;font-size:clamp(17px,2vw,21px);line-height:1.55;color:var(--muted);max-width:60ch}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.free{margin-top:18px;font-size:15px;color:var(--dim);max-width:62ch}
+.free b{color:var(--text);font-weight:500}
+/* the page is sold on being straight about what is finished, so that note is not fine print */
+.honest{margin-top:16px;max-width:62ch;font-size:16px;line-height:1.55;color:var(--muted);
+  border-left:2px solid var(--amber);padding:2px 0 2px 16px}
+.honest b{color:var(--text);font-weight:600}
+.honest a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(242,184,75,.3)}
+.honest a:hover{border-bottom-color:var(--amber)}
 
-/* ---- the app panel (hero object) ---- */
-.panel{
-  position:relative;border-radius:16px;background:var(--frame);
-  border:1px solid var(--line2);overflow:hidden;
-  box-shadow:0 2px 0 var(--hi) inset,
-             0 38px 70px -36px var(--shade),
-             0 8px 18px -10px var(--shade2)
+/* the app's own status line, used as the page's one ownable motif */
+.status{margin-top:44px;display:flex;flex-wrap:wrap;gap:4px 26px;padding:13px 20px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel);font:400 13px/1 var(--mono);color:var(--dim);width:fit-content;max-width:100%}
+.status span{display:inline-flex;gap:7px;align-items:center;padding:3px 0}
+.status b{font-weight:500;color:var(--text)}
+.status .on{color:var(--mint)}
+.status .off{color:var(--amber)}
+@media(max-width:560px){.status{border-radius:var(--r)}}
+
+.shot{position:relative}
+.shot img{width:100%;border:1px solid var(--line2);border-radius:var(--r);
+  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 40px 80px -30px rgba(0,0,0,.9),0 10px 30px -12px rgba(0,0,0,.6)}
+.hero .shot{margin-top:clamp(40px,6vw,68px)}
+/* at its own 1400px the Activity list reads at the size the app draws it, not at 9px */
+.shot.full{width:min(1400px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+.shot.full .cap{max-width:66ch}
+@media(max-width:820px){.shot.full{width:auto;margin-left:0;transform:none}}
+/* one real crop lifted off the window, so the idea the page is selling is in the hero itself */
+@media(max-width:820px){
+  .shot .scroll{overflow-x:auto;overscroll-behavior-x:contain;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}
+  .shot .scroll img{min-width:720px}
+  .shot .scroll::-webkit-scrollbar{height:4px}
+  .shot .scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+  .cap::after{content:" Swipe the picture to read it.";color:var(--amber)}
 }
-.panel::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(152deg,var(--lit2),rgba(193,209,207,0) 46%)
+.plan{margin:6px 0 0;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:6px 11px;display:inline-block}
+.cap{margin-top:34px;font:400 13px/1.55 var(--mono);color:var(--dim);max-width:66ch}
+
+/* ---- section furniture ---- */
+section{padding:clamp(64px,9vw,116px) 0;scroll-margin-top:72px}
+/* below 900px the nav wraps to two rows, so an anchor jump has to clear both */
+@media(max-width:900px){section{scroll-margin-top:122px}html{scroll-padding-top:122px}}
+.band{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(29px,4.2vw,50px);line-height:1.07;letter-spacing:-.028em;font-weight:600;max-width:20ch;text-wrap:balance}
+.sub{margin-top:18px;color:var(--muted);font-size:17px;max-width:58ch}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:22px}
+
+/* ---- feature rows ---- */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(40px,6vw,68px)}
+.row h3{font-size:clamp(21px,2.5vw,29px);line-height:1.17;letter-spacing:-.02em;font-weight:600}
+.row p{margin-top:14px;color:var(--muted)}
+.row .note{margin-top:16px;font:400 13px/1.6 var(--mono);color:var(--dim);border-left:2px solid var(--line2);padding-left:14px}
+@media(max-width:820px){.row{grid-template-columns:1fr;gap:34px}}
+
+.list{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--line)}
+.list div{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.list dt{font:500 14px/1.5 var(--mono);color:var(--dim)}
+.list dd{color:var(--muted)}
+.list dd b{color:var(--text);font-weight:500}
+@media(max-width:700px){.list div{grid-template-columns:1fr;gap:8px}}
+
+/* ---- the switch section ---- */
+.switch{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:clamp(28px,4vw,44px)}
+.switch h2{margin:0}
+@media(min-width:901px){.switch>div:first-child{position:sticky;top:104px}}
+.shot.wide{margin-top:clamp(36px,5vw,56px)}
+.pull{margin-top:0;font-size:clamp(21px,2.6vw,30px);line-height:1.3;letter-spacing:-.02em;font-weight:500}
+.pull b{color:var(--text);font-weight:600}
+.vows{margin-top:30px;display:grid}
+.vows p{padding:18px 0;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+.vows p b{color:var(--text);font-weight:500;display:block;margin-bottom:5px}
+/* grid children default to min-width:auto, so a 720px-wide swipeable picture stretched the
+   whole page sideways on a phone until these were told they may shrink */
+.switch>*,.row>*{min-width:0}
+@media(max-width:900px){.switch{grid-template-columns:1fr}}
+
+/* ---- honest table ---- */
+table{width:100%;border-collapse:collapse;margin-top:34px;font-size:16px}
+caption{text-align:left;color:var(--dim);font:400 13px/1.6 var(--mono);padding-bottom:14px}
+th,td{padding:15px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom-color:var(--line2)}
+tbody th{font-weight:400;color:var(--text);width:46%}
+td{color:var(--muted);width:27%}
+.yes,.no,.soon{display:inline-flex;align-items:flex-start;gap:9px;line-height:1.5}
+.yes i,.no i,.soon i{flex:none;width:7px;height:7px;border-radius:50%;margin-top:9px}
+.yes{color:var(--text)} .yes i{background:var(--mint)}
+.no i{background:var(--rose);opacity:.75}
+.soon i{background:var(--amber);opacity:.85}
+.foot{margin-top:22px;font-size:15px;color:var(--dim)}
+.foot b{color:var(--muted);font-weight:500}
+
+/* ---- pricing ---- */
+.prices{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 22px;background:var(--raised);display:flex;flex-direction:column}
+.price.best{border-color:rgba(242,184,75,.45);background:linear-gradient(180deg,rgba(242,184,75,.07),rgba(242,184,75,0) 55%),var(--raised)}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.price.best .tag{color:var(--amber)}
+.amt{margin-top:14px;font-size:38px;line-height:1;letter-spacing:-.03em;font-weight:600}
+.per{margin-top:8px;font:400 13px/1.4 var(--mono);color:var(--dim)}
+.price ul{margin:22px 0 26px;list-style:none;display:grid;gap:12px;font-size:15px;color:var(--muted)}
+.price li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:start}
+.price li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);margin-top:8px;margin-left:4px}
+.price li.later::before{background:var(--amber);opacity:.7}
+.price li em{grid-column:2;font-style:normal;display:block;font:400 12px/1.4 var(--mono);color:var(--dim);margin-top:3px}
+.price .btn{margin-top:auto;width:100%}
+/* the table has one long cell ("In it, not yet confirmed on a real PC") that turns into five
+   words-per-line on a phone, so below 700px each row becomes a small stacked block instead */
+@media(max-width:700px){
+  table,thead,tbody,tr,th,td{display:block;width:auto}
+  thead{display:none}
+  caption{padding-bottom:10px}
+  tbody tr{padding:18px 0;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  tbody th{width:auto;padding:0 0 12px;border:0;font-weight:500;font-size:17px}
+  tbody td{width:auto;padding:5px 0;border:0;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}
+  tbody td::before{content:attr(data-os);font:500 11px/1.6 var(--mono);letter-spacing:.11em;
+    text-transform:uppercase;color:var(--dim)}
 }
-.p-top{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--side)}
-.p-top svg{width:19px;height:19px;border-radius:5px;flex:none}
-.p-top .t{font:500 13px/1 var(--mono);color:var(--muted);letter-spacing:.01em}
-.p-top .who{margin-left:auto;font:400 13px/1 var(--mono);color:var(--dim)}
-.p-body{padding:20px 18px 16px;display:grid;gap:16px}
-.said{
-  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
-  font-size:16px;line-height:1.5;color:var(--text)
-}
-.said span{display:block;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
-.steps{display:grid;gap:11px;padding:2px 2px 0}
-.step{display:flex;align-items:flex-start;gap:8px;font-size:16px;color:var(--muted)}
-.step i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none;margin-top:9px}
-.step.done{color:var(--dim)}
-.step.live i{background:var(--add);box-shadow:0 0 0 4px var(--mint-wash)}
-.step.live{color:var(--text)}
-.step.wait i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--slate)}
-.step .k{font-family:var(--mono);font-size:13px;color:var(--eye)}
-.p-rail{display:flex;flex-wrap:wrap;gap:8px;padding:14px 18px;border-top:1px solid var(--line);background:var(--frame)}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;
-  background:var(--raised);border:1px solid var(--line2);font:400 13px/1 var(--mono);color:var(--muted)
-}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--slate);flex:none}
-.chip.on{color:var(--text);background:var(--mint-wash);border-color:var(--mint-line)}
-.chip.on i{background:var(--add);box-shadow:0 0 0 4px var(--mint-wash)}
-.chip.off i{background:var(--dim)}
+@media(max-width:1000px){.prices{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.prices{grid-template-columns:1fr}}
+.buyline{margin-top:26px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px}
+.buyline p{max-width:70ch}
+.buyline a:not(.btn){color:var(--amber)}
 
-/* ---- sections ---- */
-section{padding:clamp(56px,7vw,92px) 0;border-top:1px solid var(--line);scroll-margin-top:70px}
-.band{background:linear-gradient(180deg,var(--bandtop),rgba(23,31,34,0))}
-.s-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
-  align-items:end;margin-bottom:clamp(36px,4vw,52px)}
-.s-head h2{max-width:13em}
-.s-head p{max-width:32em;padding-bottom:4px}
-@media (max-width:860px){.s-head{grid-template-columns:1fr;align-items:start;gap:16px}.s-head p{max-width:34em}}
+/* ---- steps ---- */
+/* five numbered cards across a strip is the giveaway on every generated page, and five items in a
+   three-column grid also left a dead sixth cell. A flowing two-column list reads better and has no hole. */
+.steps{margin-top:40px;columns:2;column-gap:72px;padding:0;margin-bottom:0}
+.steps li{list-style:none;break-inside:avoid;padding:24px 0 26px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px}
+.steps .n{font:500 13px/1.5 var(--mono);color:var(--dim);grid-row:1/span 2}
+.steps h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.012em}
+.steps p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--muted);max-width:44ch}
+@media(max-width:700px){.steps{columns:1}}
 
-/* the two that make it different lead the section */
-.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin-bottom:clamp(14px,1.6vw,20px)}
-.lcard{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:clamp(24px,2.6vw,32px);
-  display:flex;flex-direction:column;box-shadow:0 1px 0 var(--hi) inset}
-.lcard h3 .nm{font:500 20px/1.3 var(--mono);color:var(--eye);letter-spacing:-.01em}
-.lcard h3 .nm::after{content:"  ";white-space:pre}
-.lcard h3{font-size:20px;margin-bottom:12px;max-width:17em}
-.lcard p{font-size:16px}
-.lfoot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
-.lnote{font-size:13px;color:var(--dim)}
-@media (max-width:860px){.lead{grid-template-columns:1fr}}
+/* ---- faq ---- */
+.faq{margin-top:38px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;gap:20px;align-items:baseline;
+  font-size:19px;font-weight:500;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;color:var(--dim);font:400 22px/1 var(--mono)}
+.faq summary:hover::after,.faq details[open] summary::after{color:var(--amber)}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{padding:0 0 24px;color:var(--muted);max-width:74ch}
 
-/* capability rail */
-.rail{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:26px clamp(18px,2.6vw,30px);background:var(--bg)}
-.row .cmd{font:500 16px/1.5 var(--mono);color:var(--eye)}
-.row .cmd b{display:block;font:400 13px/1.45 var(--font);color:var(--muted);margin-top:6px}
-.row h3{margin-bottom:8px}
-.row p{font-size:16px}
-
-/* platform table */
-table{width:100%;border-collapse:collapse;font-size:16px}
-caption{text-align:left;color:var(--dim);font-size:13px;padding-bottom:16px}
-th,td{padding:15px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate);padding-bottom:12px}
-tbody th{font-weight:400;color:var(--text);width:52%}
-td{width:24%}
-.yes,.no{display:inline-flex;align-items:flex-start;gap:9px;font-size:16px;line-height:1.5}
-.yes{color:var(--text)} .no{color:var(--dim)}
-.yes i{width:8px;height:8px;border-radius:50%;background:var(--add);flex:none;margin-top:8px}
-.no i{width:10px;height:8px;border-radius:0;background:none;border-top:2px solid var(--dim);flex:none;margin-top:8px}
-
-/* privacy */
-.priv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
-.pcard.wide{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,48px);align-items:start;padding:clamp(28px,3vw,36px)}
-.pcard.wide h3{font-size:31px;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;line-height:1.14;margin:0;max-width:11em}
-.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
-  box-shadow:0 1px 0 var(--hi) inset}
-.pcard h3{margin-bottom:10px}
-.pcard p{font-size:16px}
-
-/* price */
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;height:100%}
-/* --mint-wash does two jobs: the live-state ring above, and this recommended-plan surface. */
-.plan.best{background-color:var(--surface);background-image:linear-gradient(180deg,var(--mint-wash),transparent 62%);
-  border-color:var(--mint-line);box-shadow:0 1px 0 var(--mint-line) inset}
-.plan .pn{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
-.plan.best .pn{color:var(--add)}
-.plan .pp{font:500 31px/1 var(--mono);margin:16px 0 4px;letter-spacing:-.02em}
-.plan .pd{font-size:13px;color:var(--muted);margin-bottom:18px}
-.plan ul{list-style:none;display:grid;gap:9px;font-size:16px;color:var(--muted)}
-.plan li{padding-left:18px;position:relative;line-height:1.45}
-.plan li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:2px;border-radius:2px;background:var(--slate)}
-.plan li em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}
-.pbtn{width:100%;margin-top:22px}
-.plan{display:flex;flex-direction:column}
-.plan ul{margin-bottom:auto}
-.buy{margin-top:30px;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
-.buy p{font-size:16px;margin:0;flex:1 1 360px}
-.buy a.mail{color:var(--eye);text-decoration:underline;text-underline-offset:3px}
-
-/* steps */
-.ol{counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);list-style:none}
-.ol li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;align-items:start}
-.ol li::before{
-  content:counter(s);width:38px;font:500 31px/1 var(--mono);color:var(--slate);letter-spacing:-.02em
-}
-.ol h3{margin-bottom:6px}
-.ol p{font-size:16px}
-
-/* close */
-.close{text-align:center;padding:clamp(64px,8vw,110px) 0}
-.close h2{max-width:14em;margin:0 auto}
-.close p{margin:22px auto 0;max-width:34em}
+/* ---- close ---- */
+.close{text-align:center;padding:clamp(72px,11vw,146px) 0}
+.close h2{margin:0 auto;max-width:16ch;font-size:clamp(31px,5.4vw,64px)}
+.close p{margin:22px auto 0;max-width:52ch;color:var(--muted)}
 .close .cta{justify-content:center}
 
-footer{border-top:1px solid var(--line);background:var(--frame);padding:40px 0 48px;font-size:16px}
-.fgrid{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
-footer a{color:var(--muted)} footer a:hover{color:var(--text)}
-footer .fend{flex-basis:100%;color:var(--dim);font-size:16px}
-
-@media (max-width:1100px){
-  .hero-grid{grid-template-columns:1fr;gap:44px}
-  .priv{grid-template-columns:1fr}
-  .pcard.wide{grid-template-columns:1fr;gap:14px}
-  .pcard.wide h3{font-size:25px}
-  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ol{grid-template-columns:1fr}
-}
-@media (max-width:620px){
-  nav{display:none}
-  .bar{height:58px;gap:12px}
-  .brand{margin-right:auto}
-  .row{grid-template-columns:1fr;gap:14px;padding:22px 18px}
-  .plans{grid-template-columns:1fr}
-  tbody th{width:50%}
-  caption{line-height:1.5}
-  th,td{padding:13px 10px}
-  .cta .btn-main{flex:1 1 100%}
-}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--text)}
+footer .made{width:100%;color:var(--dim);margin-top:4px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46545a"/><stop offset="1" stop-color="#171f22"/></linearGradient></defs>
-        <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#lg)" stroke="#c1d1cf" stroke-opacity=".2" stroke-width="2"/>
-        <g transform="translate(53 53) scale(2.34375)">
-          <path d="M15 52 32 11 49 52" fill="none" stroke="#e8efee" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="32" cy="39.5" r="6.4" fill="#c1d1cf"/>
-        </g>
-      </svg>
-      Aurex
-    </a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
     <nav>
-      <a href="#does">What it does</a>
-      <a href="#platforms">What runs where</a>
-      <a href="#privacy">Your data</a>
+      <a href="#does">Features</a>
+      <a href="#yours">Your machine</a>
+      <a href="#where">Windows</a>
       <a href="#price">Price</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-go btn-sm" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
     </nav>
-    <a class="btn btn-main btn-sm" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
+    <a class="btn btn-go btn-sm top-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
   </div>
 </header>
 
-<main id="top">
+<main>
 
-  <!-- hero -->
-  <div class="hero wrap">
-    <div class="hero-grid">
+<section class="hero">
+  <div class="wrap">
+    <h1>An AI that works your computer, and shows every step.</h1>
+    <p class="lede">Aurex reads your screen, moves your mouse, types in the apps you already have, edits your
+      files and runs your commands. Every one of those steps is written down as it happens, so you can read it,
+      stop it, or put it back.</p>
+    <div class="cta">
+      <a class="btn btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
+      <a class="btn btn-ghost" href="docs/guide.html">Run it on Linux</a>
+    </div>
+    <p class="free"><b>Free to try.</b> Chat and your files, thirty answers a week. No account, no card, no
+      licence key. You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
+    <p class="honest"><b>Linux is the finished one.</b> Every part of Aurex works there today, but it is not
+      packaged yet, so you run it from source. Windows has the installer and is missing a few parts.
+      <a href="#where">The table below says exactly which.</a></p>
+
+    <div class="status" aria-label="The status line along the bottom of the Aurex window">
+      <span>Eyes <b class="on">on</b></span>
+      <span>Hands <b class="off">stopped</b></span>
+      <span>Voice <b>muted</b></span>
+      <span>Brain <b>ready</b></span>
+      <span>Safety <b class="on">on</b></span>
+      <span><b>Local only</b></span>
+    </div>
+
+    <figure class="shot full">
+      <div class="scroll">
+        <img src="assets/aurex-workspace-chat-activity-proof.webp" width="1400" height="844" fetchpriority="high"
+             alt="Aurex part way through a task: it has read two files, and is holding a README it wants to write, asking Allow or Deny. The Activity panel on the right lists read prices.py done, read server.py done, write README.md waiting.">
+      </div>
+      <figcaption class="cap">A real task, stopped mid-way. It has read two files, and it will not write the
+        third until you press Allow. Every step is listed on the right as it happens, and Undo puts back
+        anything it edited.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="does">
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2>It works the machine, in front of you.</h2>
+    <p class="sub">Not a chat window you copy answers out of. Each of these is a page in the app with a switch
+      of its own, and nothing turns itself on.</p>
+
+    <div class="row">
       <div>
-        <h1>An assistant that uses your computer.</h1>
-        <p class="lede"><b>And stops the moment you touch the mouse.</b> It reads your screen, moves your mouse, types
-        and works in the apps you already have open. Your own Anthropic key, nothing stored anywhere else.</p>
-        <div class="cta">
-          <a class="btn btn-main" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
-          <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
-        </div>
-        <p class="note"><b>Free to try.</b> Chat and your files, thirty answers a week. No account, no licence key, no card.
-        An installer that needs no administrator, or one file with nothing to install.
-        You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
+        <h3>Hands: real clicking and typing, at human pace</h3>
+        <p class="plan">Agency plan</p>
+        <p>It opens apps, fills forms and works in software that has no API. Permission runs per app, from Never
+          to Full, and starts at Never. It stops the instant you touch the mouse, and starts again only when you
+          say so.</p>
+        <p class="note">hands stopped · mouse and keyboard · you moved the mouse</p>
       </div>
+      <div>
+        <h3>Eyes: it already knows what you were looking at</h3>
+        <p class="plan">Pro plan and up</p>
+        <p>It reads the window in front through the accessibility layer, and reads a picture of it when that is
+          all there is. Private windows, banking and password managers are skipped outright. What it sees stays
+          on your machine and is cleared after seven days.</p>
+        <p class="note">eyes on · screen context · cleared after seven days</p>
+      </div>
+    </div>
 
-      <div class="panel" data-mock role="img" aria-label="The Aurex window working through a job: fourteen invoices read, nine renamed, and one question waiting for you.">
-        <div class="p-top">
-          <svg viewBox="0 0 256 256" aria-hidden="true" focusable="false">
-            <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46545a"/><stop offset="1" stop-color="#171f22"/></linearGradient></defs>
-            <rect x="8" y="8" width="240" height="240" rx="54" fill="url(#lg2)" stroke="#c1d1cf" stroke-opacity=".2" stroke-width="2"/>
-            <g transform="translate(53 53) scale(2.34375)">
-              <path d="M15 52 32 11 49 52" fill="none" stroke="#e8efee" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="32" cy="39.5" r="6.4" fill="#c1d1cf"/>
-            </g>
-          </svg>
-          <span class="t">Aurex &nbsp;/&nbsp; invoices</span>
-          <span class="who">Your Claude plan</span>
-        </div>
-        <div class="p-body">
-          <div class="said"><span>You said</span>Open last month's invoices, rename each one to the client code, and
-          put the three that are unpaid in a list for me.</div>
-          <div class="steps">
-            <div class="step done"><i></i><span>Read 14 files in</span><span class="k">~/work/invoices/nov</span></div>
-            <div class="step done"><i></i>Matched 14 of 14 to a client code</div>
-            <div class="step live"><i></i>Renaming in Files, 9 of 14</div>
-            <div class="step wait"><i></i>Waiting on you: two look like the same client</div>
-          </div>
-        </div>
-        <div class="p-rail">
-          <span class="chip on"><i></i>Eyes on</span>
-          <span class="chip"><i></i>Hands ready</span>
-          <span class="chip"><i></i>Flow ready</span>
+    <dl class="list">
+      <div><dt>Files and the editor</dt><dd><b>One folder, a real tree, a real editor.</b> You pick the single
+        folder Aurex is allowed to touch. It reads, writes and refactors inside it, and nowhere else. Every
+        change is listed, and every change can be undone.</dd></div>
+      <div><dt>Terminal</dt><dd><b>A shell in the window.</b> It runs the commands it needs and shows you the
+        output, in the same window, in the folder you chose.</dd></div>
+      <div><dt>Ears and Flow</dt><dd><b>Talk instead of typing, and have audio read back.</b> Hold one key and
+        your words land in whatever you were typing in. Voice notes and meeting audio are transcribed on the
+        machine, in English and Urdu. Nothing is uploaded to do it.</dd></div>
+      <div><dt>Memory</dt><dd><b>It learns how you work, and you can read the file.</b> What it keeps is one
+        short note per fact, in plain text, on your disk. Open them, edit them, delete them. There is no hidden
+        profile.</dd></div>
+      <div><dt>Automations</dt><dd><b>Scheduled work, clients, leads, departments.</b> Jobs that run on a timer
+        with a switch each, and the pages for running a small agency: who you work for, who you are talking to,
+        and what each part of the business is doing.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="yours" class="band">
+  <div class="wrap">
+    <p class="kicker">Your machine</p>
+    <div class="switch">
+      <h2>Nothing moves until you move it.</h2>
+      <div>
+        <p class="pull">Everything Aurex runs on its own has one switch. <b>Off stays off, also after a
+          restart,</b> until you turn it on here.</p>
+        <div class="vows">
+          <p><b>Your screen is not uploaded.</b> Eyes reads it locally and keeps what it finds in a local
+            database that is never backed up and is cleared after seven days. Card numbers, ID numbers,
+            one-time codes and keys are blanked out before anything is written down. Pictures are held in
+            memory and never saved.</p>
+          <p><b>There is no Aurex account.</b> No sign-up, no telemetry, no crash reports and no analytics.
+            The only thing that leaves the machine is the text of your question, going to Anthropic under your
+            own key, the same way it would if you used Claude yourself.</p>
+          <p><b>The licence check is offline.</b> A key is tied to one computer and is checked on your machine.
+            This version fetches nothing at all from the people who sold it to you.</p>
         </div>
       </div>
+    </div>
+    <figure class="shot wide full">
+      <div class="scroll">
+        <img src="assets/aurex-automations-switches.webp" width="1400" height="844" loading="lazy"
+             alt="The Automations page in Aurex: a list of scheduled jobs, each with its own on and off switch, with the daily brief switched off and mail sorting switched on.">
+      </div>
+      <figcaption class="cap">The Automations page. One switch each, a Pause all that stops the lot, and a
+        count of what is on and what is off.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="where">
+  <div class="wrap">
+    <p class="kicker">Windows and Linux</p>
+    <h2>What is tested, and what is not.</h2>
+    <p class="sub">Aurex was built on Linux and the Windows build is newer. Anything that has not run on a real
+      Windows machine is not called working here. The rest is being ported, in this order.</p>
+
+    <table>
+      <caption>Last checked 16 December 2026. Hands and Eyes were tested on a real Windows desktop.</caption>
+      <thead><tr><th scope="col">Part of the app</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Chat, files, code editor, memory, settings</th>
+            <td data-os="Windows"><span class="yes"><i></i>Yes</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Hands, the mouse and keyboard control</th>
+            <td data-os="Windows"><span class="yes"><i></i>Yes</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Eyes, the screen context</th>
+            <td data-os="Windows"><span class="yes"><i></i>Yes</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Flow, hold a key and talk</th>
+            <td data-os="Windows"><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Ears, reads voice notes</th>
+            <td data-os="Windows"><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Automations and the job queue</th>
+            <td data-os="Windows"><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Built-in terminal</th>
+            <td data-os="Windows"><span class="no"><i></i>Not yet</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">Backups, the phone link, meetings</th>
+            <td data-os="Windows"><span class="no"><i></i>Not yet</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+        <tr><th scope="row">The built-in browser</th>
+            <td data-os="Windows"><span class="no"><i></i>Not yet</span></td><td data-os="Linux"><span class="yes"><i></i>Yes</span></td></tr>
+      </tbody>
+    </table>
+    <p class="foot"><b>Windows:</b> 10 or 11, 64-bit. An installer, or the single .exe. &nbsp;&nbsp;
+      <b>Linux:</b> Zorin OS 18 or Ubuntu 24.04, 64-bit, Python 3.12. Installer not in this release yet.</p>
+  </div>
+</section>
+
+<section id="price" class="band">
+  <div class="wrap">
+    <p class="kicker">Price</p>
+    <h2>One payment, not a subscription.</h2>
+    <p class="sub">Twelve months of updates, and the version you have keeps working after that. The AI itself is
+      billed to you by Anthropic under your own key, at their prices. Aurex takes no cut and adds no markup.</p>
+
+    <div class="prices">
+      <div class="price">
+        <p class="tag">Free</p>
+        <p class="amt">$0</p>
+        <p class="per">1 computer</p>
+        <ul>
+          <li>Chat and your files</li>
+          <li class="later">Flow, hold a key and talk<em>Windows untested</em></li>
+          <li class="later">The built-in browser<em>Linux only</em></li>
+          <li class="later">Meetings<em>Linux only</em></li>
+          <li>Thirty answers a week</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
+      </div>
+      <div class="price">
+        <p class="tag">Starter</p>
+        <p class="amt">$19</p>
+        <p class="per">1 computer, one payment</p>
+        <ul>
+          <li>Everything in Free, no weekly limit</li>
+          <li>The code editor</li>
+          <li>Proof, undo and task lists</li>
+          <li>Memory, logins and usage</li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Starter">Email to buy Starter</a>
+      </div>
+      <div class="price best">
+        <p class="tag">Pro</p>
+        <p class="amt">$59</p>
+        <p class="per">2 computers, one payment</p>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Eyes and speaking</li>
+          <li class="later">Ears, reads voice notes<em>Windows untested</em></li>
+          <li>Content, site checks, many chats at once</li>
+          <li class="later">Jobs and Automations<em>Windows untested</em></li>
+        </ul>
+        <a class="btn btn-go" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Pro">Email to buy Pro</a>
+      </div>
+      <div class="price">
+        <p class="tag">Agency</p>
+        <p class="amt">$149</p>
+        <p class="per">5 computers, one payment</p>
+        <ul>
+          <li>Everything in Pro</li>
+          <li>Hands, the mouse and keyboard</li>
+          <li>Clients, Leads, Departments</li>
+          <li class="later">Backups and the phone link<em>Linux only</em></li>
+        </ul>
+        <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Agency">Email to buy Agency</a>
+      </div>
+    </div>
+
+    <div class="buyline">
+      <p>To buy: email <a href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a> with the plan you want.
+        Card checkout is being set up and this page will carry the link when it is live.</p>
+      <a class="btn btn-ghost btn-sm" href="#faq">Read the FAQ</a>
     </div>
   </div>
+</section>
 
-  <!-- what it does -->
-  <section id="does" class="band">
-    <div class="wrap">
-      <div class="s-head">
-        <h2>It works the machine, in front of you.</h2>
-        <p>Every one of these is a page in the app with a switch of its own. Nothing turns itself on.</p>
-      </div>
+<section id="install">
+  <div class="wrap">
+    <p class="kicker">Getting started</p>
+    <h2>Five steps, about ten minutes.</h2>
+    <p class="sub">Nothing is switched on when it opens. You decide what it may touch before it touches
+      anything.</p>
+    <ol class="steps">
+      <li><p class="n">01</p><h3>Install it, or just run it</h3>
+        <p>The installer asks for nothing an administrator has to approve and shows you the licence and the
+          privacy policy first. Or take the single file and run it from a folder, with nothing installed.</p></li>
+      <li><p class="n">02</p><h3>Get Claude Code</h3>
+        <p>One button on the Setup page. Aurex drives Claude Code, so without it Aurex cannot think. It comes
+          from Anthropic and is checked against Anthropic's own checksum.</p></li>
+      <li><p class="n">03</p><h3>Add your key</h3>
+        <p>Your own Anthropic API key, or sign in to the Claude plan you already pay for. Aurex never has a key
+          of its own.</p></li>
+      <li><p class="n">04</p><h3>Choose the folder</h3>
+        <p>The one folder Aurex is allowed to touch. Pick it, and nothing outside it is readable or
+          writable.</p></li>
+      <li><p class="n">05</p><h3>Switch on what you want</h3>
+        <p>Everything is off until you turn it on. The Setup page has six short lessons that take a couple of
+          minutes each.</p></li>
+    </ol>
+  </div>
+</section>
 
-      <div class="lead">
-        <div class="lcard">
-          <h3><b class="nm">Hands</b>Real clicking and typing, at human pace</h3>
-          <p>It opens apps, fills forms and works in software that has no API. Permissions run per app, from Never
-          to Full, and start at Never. It stops the instant you touch the mouse and only starts again when you
-          say so.</p>
-          <div class="lfoot"><span class="chip off"><i></i>Hands stopped</span><span class="lnote">mouse and keyboard &middot; you moved the mouse</span></div>
-        </div>
-        <div class="lcard">
-          <h3><b class="nm">Eyes</b>It already knows what you were doing</h3>
-          <p>It reads the window in front through the accessibility layer, and reads a picture of it when that is
-          all there is. Private windows, banking and password managers are skipped outright. What it sees stays
-          on your machine and is deleted after a week.</p>
-          <div class="lfoot"><span class="chip on"><i></i>Eyes on</span><span class="lnote">screen context &middot; cleared after seven days</span></div>
-        </div>
-      </div>
-
-      <div class="rail">
-        <div class="row">
-          <div class="cmd"><span>Files</span><b>and the editor</b></div>
-          <div>
-            <h3>One folder, a real tree, a real editor</h3>
-            <p>You pick the single folder Aurex is allowed to touch. It reads, writes and refactors inside it, and
-            nowhere else. Every change is listed, and every change can be undone.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="cmd"><span>Terminal</span><b>in your work folder</b></div>
-          <div>
-            <h3>A shell in the window</h3>
-            <p>It runs the commands it needs and shows you the output, in the same window, in the folder you chose.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="cmd"><span>Ears / Flow</span><b>voice, both ways</b></div>
-          <div>
-            <h3>Talk instead of typing, and have audio read back</h3>
-            <p>Hold one key and your words land in whatever you were typing in. Voice notes and meeting audio are
-            transcribed on the machine, in English and Urdu. Nothing is uploaded to do it.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="cmd"><span>Memory</span><b>plain text</b></div>
-          <div>
-            <h3>It learns how you work, and you can read the file</h3>
-            <p>What it keeps is one short note per fact, in plain text, on your disk. Open them, edit them, delete
-            them. There is no hidden profile.</p>
-          </div>
-        </div>
-        <div class="row">
-          <div class="cmd"><span>Automations</span><b>and the agency pages</b></div>
-          <div>
-            <h3>Scheduled work, clients, leads, departments</h3>
-            <p>Jobs that run on a timer with a switch each, and the pages for running a small agency: who you work
-            for, who you are talking to, and what each part of the business is doing.</p>
-          </div>
-        </div>
-      </div>
+<section id="faq">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>The things people ask first.</h2>
+    <div class="faq">
+      <details open><summary>Do I need to pay for Claude as well?</summary>
+        <p>You need either an Anthropic API key or a Claude plan. Aurex uses yours and takes no cut. It does not
+          resell AI. A normal working day is cents, and you can see what you have spent on the Usage page.</p></details>
+      <details><summary>Is my screen being uploaded?</summary>
+        <p>No. Eyes reads your screen on your machine and keeps what it finds on your machine. Pictures are held
+          in memory and never saved. Private windows, banking and password managers are skipped outright.</p></details>
+      <details><summary>What happens if it does the wrong thing?</summary>
+        <p>Every file it reads, writes or runs is listed as it happens. Undo puts back the files it edited. A
+          command that changed something without naming a file is marked as no undo, so you are never told a
+          change can be reversed when it cannot. Esc stops it at any moment, and in Ask mode it waits for your
+          OK before it changes anything.</p></details>
+      <details><summary>Does it work offline?</summary>
+        <p>The app, your files and the licence check work with no internet. The thinking does not, because that
+          is Anthropic's model answering. This version never contacts the Aurex website at all: the part that
+          can read one small public settings file is switched off in the build you can download.</p></details>
+      <details><summary>Is it a subscription?</summary>
+        <p>No. One payment covers twelve months of updates, and the version you have keeps working after that.
+          A key is tied to one computer and checked on your machine, with no server involved. The free tier
+          needs no card and no account at all.</p></details>
+      <details><summary>Does it run on Windows?</summary>
+        <p>Yes. Chat, files, the editor, memory, settings, Hands and Eyes are all tested on a real Windows
+          desktop on every change. The table above lists exactly what is tested and what is not ported yet, and
+          the app says the same thing in the page itself rather than half-working.</p></details>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- platforms -->
-  <section id="platforms">
-    <div class="wrap">
-      <div class="s-head">
-        <h2>What is tested, and what is not.</h2>
-        <p>Aurex was built on Linux and the Windows build is new. Anything that has not run on a real Windows
-        machine is not called working here. The rest is being ported, in this order.</p>
-      </div>
-
-      <table>
-        <caption>Last checked 16 December 2026. Hands and Eyes were tested on a real Windows desktop.</caption>
-        <thead>
-          <tr><th scope="col">Part of the app</th><th scope="col">Windows</th><th scope="col">Linux</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Chat, files, code editor, memory, settings</th>
-              <td><span class="yes"><i></i>Yes</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">Hands, the mouse and keyboard control</th>
-              <td><span class="yes"><i></i>Yes</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">Eyes, the screen context</th>
-              <td><span class="yes"><i></i>Yes</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">Flow, hold a key and talk</th>
-              <td><span class="no"><i></i>In it, not yet confirmed on a real PC</span></td>
-              <td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">Ears, reads voice notes</th>
-              <td><span class="no"><i></i>In it, not yet confirmed on a real PC</span></td>
-              <td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">Built-in terminal</th>
-              <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">Backups, the phone link, meetings</th>
-              <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
-          <tr><th scope="row">The built-in browser</th>
-              <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
-        </tbody>
-      </table>
-
-      <p class="note" style="margin-top:26px">
-        <b>Windows:</b> 10 or 11, 64-bit. An installer, or the single .exe. &nbsp;·&nbsp;
-        <b>Linux:</b> Zorin OS 18 or Ubuntu 24.04, 64-bit, Python 3.12. Installer not in this release yet.
-      </p>
+<section class="close band">
+  <div class="wrap">
+    <h2>Stop copying answers out of a chat window.</h2>
+    <p>Download it, point it at one folder, and ask it to do something small. It will show you every step it
+      takes.</p>
+    <div class="cta">
+      <a class="btn btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
+      <a class="btn btn-ghost" href="docs/guide.html">The full guide</a>
     </div>
-  </section>
-
-  <!-- privacy -->
-  <section id="privacy" class="band">
-    <div class="wrap">
-      <div class="s-head">
-        <h2>Your work stays on your machine.</h2>
-        <p>There is no Aurex account, no sign-up, no telemetry, no crash reports and no analytics. The only thing
-        that leaves the machine is the text of your question, going to Anthropic under your own key, the same way
-        it would if you used Claude yourself.</p>
-      </div>
-      <div class="priv">
-        <div class="pcard wide">
-          <h3>Your screen is not uploaded</h3>
-          <div>
-          <p>Eyes reads the screen locally and keeps what it finds in a local database that is never backed up and
-          is cleared after seven days. Card numbers, ID numbers, one-time codes and keys are blanked out before
-          anything is written down. Pictures are held in memory and never saved.</p>
-          </div>
-        </div>
-        <div class="pcard">
-          <h3>Nothing moves without a switch</h3>
-          <p>Hands has a per-app permission list that starts at Never. It never types on LinkedIn and never presses
-          send on a proposal. You do that. Eyes refuses to look at banking windows, password managers, private
-          browsing and sign-in prompts at all.</p>
-        </div>
-        <div class="pcard">
-          <h3>The licence check is offline</h3>
-          <p>A key is tied to one computer and is checked on your machine. Nothing of yours is uploaded to check
-          it. The app, your files and that check all work with no internet. Only the thinking needs a connection, because that is
-          Anthropic's model answering.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- price -->
-  <section id="price">
-    <div class="wrap">
-      <div class="s-head">
-        <h2>One payment, not a subscription.</h2>
-        <p>Twelve months of updates, and the version you have keeps working after that. The AI itself is billed to
-        you by Anthropic, under your own key, at their prices. Aurex takes no cut and adds no
-        markup.</p>
-      </div>
-
-      <div class="plans">
-        <div class="plan">
-          <div class="pn">Free</div>
-          <div class="pp">$0</div>
-          <div class="pd">1 computer</div>
-          <ul>
-            <li>Chat and your files</li>
-            <li>The built-in browser <em>Linux for now</em></li>
-            <li>Flow, hold a key and talk <em>new on Windows</em></li>
-            <li>Meetings <em>Linux for now</em></li>
-            <li>Thirty answers a week</li>
-          </ul>
-          <a class="btn btn-ghost btn-sm pbtn" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
-        </div>
-        <div class="plan">
-          <div class="pn">Starter</div>
-          <div class="pp">$19</div>
-          <div class="pd">1 computer, one payment</div>
-          <ul>
-            <li>Everything in Free, no weekly limit</li>
-            <li>The code editor</li>
-            <li>Proof, undo and task lists</li>
-            <li>Memory, logins and usage</li>
-          </ul>
-          <a class="btn btn-ghost btn-sm pbtn" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Starter">Buy Starter</a>
-        </div>
-        <div class="plan best">
-          <div class="pn">Pro</div>
-          <div class="pp">$59</div>
-          <div class="pd">2 computers, one payment</div>
-          <ul>
-            <li>Everything in Starter</li>
-            <li>Eyes and speaking</li>
-            <li>Ears, reads voice notes <em>new on Windows</em></li>
-            <li>Jobs, and Automations <em>Linux for now</em></li>
-            <li>Content, site checks, many chats at once</li>
-          </ul>
-          <a class="btn btn-main btn-sm pbtn" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Pro">Buy Pro</a>
-        </div>
-        <div class="plan">
-          <div class="pn">Agency</div>
-          <div class="pp">$149</div>
-          <div class="pd">5 computers, one payment</div>
-          <ul>
-            <li>Everything in Pro</li>
-            <li>Hands, the mouse and keyboard</li>
-            <li>Clients, Leads, Departments <em>Linux for now</em></li>
-            <li>Backups and the phone link <em>Linux for now</em></li>
-          </ul>
-          <a class="btn btn-ghost btn-sm pbtn" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Agency">Buy Agency</a>
-        </div>
-      </div>
-
-      <div class="buy">
-        <p><b style="color:var(--text);font-weight:600">To buy:</b> email
-        <a class="mail" href="mailto:hassanriazch@gmail.com?subject=Aurex%20licence">hassanriazch@gmail.com</a>
-        with the plan you want. Card checkout is being set up and this page will carry the link when it is live.</p>
-        <a class="btn btn-ghost btn-sm" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/faq.md">Read the FAQ</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- getting started -->
-  <section class="band">
-    <div class="wrap">
-      <div class="s-head">
-        <h2>Five steps, about ten minutes.</h2>
-        <p>Nothing is switched on when it opens, so the order matters. You decide what it may touch before it
-        touches anything.</p>
-      </div>
-      <ol class="ol">
-        <li><div><h3>Install it, or just run it</h3><p>The installer asks for nothing an administrator has to
-        approve and shows you the licence and the privacy policy first. Or take the single file and run it from a
-        folder, with nothing installed and no account to make. Windows SmartScreen will warn you about a new
-        publisher; the install guide shows exactly what it says and why.</p></div></li>
-        <li><div><h3>Get Claude Code</h3><p>One button on the Setup page. Aurex drives Claude Code, so without it
-        Aurex cannot think. It comes from Anthropic and is checked against Anthropic's own checksum.</p></div></li>
-        <li><div><h3>Add your key</h3><p>Your own Anthropic API key, or sign in to the Claude plan you already pay
-        for. Aurex never sees a key of its own.</p></div></li>
-        <li><div><h3>Choose the folder</h3><p>One folder is all Aurex is allowed to touch. Pick it, and nothing
-        outside it is readable or writable.</p></div></li>
-        <li><div><h3>Switch on what you want</h3><p>Everything is off until you turn it on. The Setup page has six
-        short lessons that take a couple of minutes each.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="close">
-    <div class="wrap">
-      <h2>Stop copying answers out of a chat window.</h2>
-      <p>Download it, point it at one folder, and ask it to do something small. It will show you every step before
-      it takes it.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows</a>
-        <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">The full guide</a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <div class="wrap fgrid">
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/install-windows.md">Install guide</a>
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/guide.md">The full guide</a>
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/docs/faq.md">FAQ</a>
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/PRIVACY.md">Privacy</a>
-    <a href="https://github.com/hassanriazch8-coder/aurex-app/blob/main/LICENCE-AGREEMENT.md">Licence</a>
+  <div class="wrap">
+    <a href="docs/install-windows.html">Install guide</a>
+    <a href="docs/guide.html">The full guide</a>
+    <a href="docs/faq.html">FAQ</a>
+    <a href="PRIVACY.md">Privacy</a>
+    <a href="LICENCE-AGREEMENT.md">Licence</a>
+    <a href="NOTICES.md">Notices</a>
     <a href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a>
-    <span class="fend">Made by Hassan Riaz. Built on Claude Code.</span>
+    <p class="made">Made by Hassan Riaz. Built on Claude Code.</p>
   </div>
 </footer>
 

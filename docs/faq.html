@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurex FAQ | Aurex</title>
+<meta name="description" content="Straight answers about Aurex: what it can reach, what it cannot, how to stop it, where your data goes, what the key costs, and what is not finished on Windows yet.">
+<link rel="canonical" href="https://hassanriazch8-coder.github.io/aurex-app/docs/faq.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1012">
+<meta name="author" content="Hassan Riaz">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aurex">
+<meta property="og:url" content="https://hassanriazch8-coder.github.io/aurex-app/docs/faq.html">
+<meta property="og:title" content="Aurex FAQ | Aurex">
+<meta property="og:description" content="Straight answers about Aurex: what it can reach, what it cannot, how to stop it, where your data goes, what the key costs, and what is not finished on Windows yet.">
+<meta property="og:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/aurex.svg">
+<link rel="apple-touch-icon" href="../assets/aurex-180.png">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle",
+ "headline":"Aurex FAQ","description":"Straight answers about Aurex: what it can reach, what it cannot, how to stop it, where your data goes, what the key costs, and what is not finished on Windows yet.",
+ "url":"https://hassanriazch8-coder.github.io/aurex-app/docs/faq.html",
+ "author":{"@type":"Person","name":"Hassan Riaz"},
+ "dateModified":"2026-12-16",
+ "about":{"@type":"SoftwareApplication","name":"Aurex","operatingSystem":"Windows 10, Windows 11, Linux"},
+ "isPartOf":{"@type":"WebSite","name":"Aurex","url":"https://hassanriazch8-coder.github.io/aurex-app/"}}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
+    <nav>
+      <a href="install-windows.html">Install</a>
+      <a href="guide.html">Guide</a>
+      <a class="here" href="faq.html">FAQ</a>
+      <a class="btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <article>
+    <h1 id="aurex-faq">Aurex FAQ</h1>
+    <h2 id="cost-and-licensing">Cost and licensing<a class="hash" href="#cost-and-licensing" aria-label="Link to this section">#</a></h2>
+    <p><strong>How much is it?</strong> One payment, not a subscription.
+    Free $0, Starter $19, Pro $59, Agency $149. Twelve months of updates,
+    and the version you have keeps working after that. The tier table is on
+    the <a href="../README.md#what-it-costs">main page</a>.</p>
+    <p><strong>Do I pay for the AI separately?</strong> Yes, and directly to
+    Anthropic, not to Aurex. You use your own Anthropic API key or your own
+    Claude plan. Aurex takes no cut and adds no markup, and bills you at
+    Anthropic's own prices.</p>
+    <p><strong>Is there a free version?</strong> Yes. With no licence key at
+    all, Aurex runs as Free: chat and your files, thirty answers a week,
+    reset every Monday. No card, no sign-up. You still need your own
+    Anthropic key or Claude plan, the same as every other plan. It is enough
+    to see what the app is and too capped to run a business on.</p>
+    <p><strong>How do I buy it?</strong> Email <strong><a
+    href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a></strong>
+    with the plan you want and the machine code from your Setup page. Card
+    checkout is being set up and the main page will carry the link when it
+    is live.</p>
+    <p><strong>Can I use one key on two computers?</strong> A key names one
+    computer. Pro covers two and Agency covers five, which means two or five
+    keys. Ask and you get the extra keys for the same purchase.</p>
+    <p><strong>I am getting a new laptop.</strong> Send the new machine code
+    and ask for a replacement key.</p>
+    <p><strong>Does it phone home to check my licence?</strong> No. The key
+    is signed and is checked on your own machine. There is no licence
+    server, so Aurex works with no internet except for the AI itself.</p>
+    <h2 id="privacy-and-security">Privacy and security<a class="hash" href="#privacy-and-security" aria-label="Link to this section">#</a></h2>
+    <p><strong>What leaves my computer?</strong> The text of your question,
+    to Anthropic, under your own key. That is all. No telemetry, no crash
+    reports, no analytics, no account.</p>
+    <p><strong>Are my files uploaded?</strong> No. Aurex reads and writes
+    them on your machine. The contents of a file go to Anthropic only when
+    that is what you asked about, the same as pasting it into Claude
+    yourself.</p>
+    <p><strong>Is my screen uploaded?</strong> No. Eyes reads your screen
+    locally. Pictures are held in memory, not written to disk.</p>
+    <p><strong>What does Eyes write down?</strong> Which app and window was
+    in front, where you clicked and the word under the click, and that you
+    typed, as a count only, never which keys. It blanks out card numbers, ID
+    numbers, one-time codes, passwords and API keys first. It is stored in a
+    local database that is never backed up and is deleted after seven
+    days.</p>
+    <p><strong>Can it see my bank or my password manager?</strong> No. Eyes
+    refuses to look at password managers, banking and payment windows,
+    private browsing, and sign-in and password prompts. Nothing from those
+    windows is read or stored.</p>
+    <p><strong>Can it click things in those apps?</strong> Hands permissions
+    are per app and start at Never. Nothing can be driven until you set that
+    app yourself.</p>
+    <p><strong>Where is my API key kept?</strong> On your machine, in your
+    own user folder, and it is sent to nobody but Anthropic.</p>
+    <p><strong>Is it open source?</strong> No. Aurex is a paid product. This
+    repository holds the release and the documentation. The open-source
+    components inside it keep their own licences and their full texts ship
+    with the app.</p>
+    <h2 id="running-it">Running it<a class="hash" href="#running-it" aria-label="Link to this section">#</a></h2>
+    <p><strong>Windows says it protected my PC.</strong> That is SmartScreen
+    saying it has not seen this program often enough yet, not a virus
+    warning. Click More info, then Run anyway. Aurex has no code signing
+    certificate; they cost a few hundred dollars a year. Check the file on
+    VirusTotal if you would rather be sure.</p>
+    <p><strong>Does it need admin rights?</strong> No. It is one file you
+    run as yourself.</p>
+    <p><strong>Does it install anything or change my system?</strong> No.
+    Nothing in Program Files, nothing in your startup, no services, no
+    registry changes. Delete the exe and the program is gone.</p>
+    <p><strong>Will it slow my machine down?</strong> Eyes is the only part
+    that works continuously, and it looks a few times a second at most and
+    reads a window's text at most once every eight seconds. If you would
+    rather it did not, turn it off.</p>
+    <p><strong>What does it need installed?</strong> On Windows, nothing.
+    Microsoft Edge WebView2, which draws its pages, is already part of
+    Windows 10 and 11.</p>
+    <p><strong>Does it work offline?</strong> The app, your files and the
+    licence check work with no internet. The thinking does not, because that
+    is Anthropic answering.</p>
+    <p><strong>Which languages?</strong> English and Urdu, in chat and in
+    voice.</p>
+    <h2 id="what-it-can-and-cannot-do">What it can and cannot do<a class="hash" href="#what-it-can-and-cannot-do" aria-label="Link to this section">#</a></h2>
+    <p><strong>Can it use websites I am signed in to?</strong> Yes, through
+    Hands, by driving your own browser the way you would. It does not store
+    or ask for your passwords.</p>
+    <p><strong>Will it post or send things on my behalf?</strong> Only what
+    you asked for in that conversation. It never types on LinkedIn, and it
+    never presses the final send on a proposal or an application: it fills
+    the form and you press the button.</p>
+    <p><strong>Can I stop it mid-way?</strong> Move the mouse. It stops and
+    will not resume until you say so.</p>
+    <p><strong>Can it run while I am away from the machine?</strong> Yes,
+    with Automations, and the Lid closed setting keeps it going when you
+    shut the laptop.</p>
+    <p><strong>Is everything working on Windows?</strong> Not yet. Chat,
+    files, the editor, memory, Hands and Eyes are tested on Windows. The
+    built-in terminal, Automations, backups, the phone link, Ears, the
+    built-in browser and Flow are still being ported. The <a
+    href="../README.md#platform-support">platform table</a> is kept honest
+    and updated as each one lands.</p>
+    <p><strong>What is it built on?</strong> Claude Code, by Anthropic.</p>
+    <h2 id="getting-help">Getting help<a class="hash" href="#getting-help" aria-label="Link to this section">#</a></h2>
+    <p>Email <strong><a
+    href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a></strong>.
+    If the app would not start, attach the startup log, which is at
+    <code>%LOCALAPPDATA%\Aurex\aurex-startup.log</code> on Windows. It says
+    exactly where it stopped.</p>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#cost-and-licensing">Cost and licensing</a></li>
+      <li><a href="#privacy-and-security">Privacy and security</a></li>
+      <li><a href="#running-it">Running it</a></li>
+      <li><a href="#what-it-can-and-cannot-do">What it can and cannot do</a></li>
+      <li><a href="#getting-help">Getting help</a></li>
+    </ul>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="install-windows.html">Install guide</a>
+    <a href="guide.html">The full guide</a>
+    <a href="faq.html">FAQ</a>
+    <a href="../PRIVACY.md">Privacy</a>
+    <a href="../LICENCE-AGREEMENT.md">Licence</a>
+    <a href="../NOTICES.md">Notices</a>
+    <a href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a>
+    <p class="made">Made by Hassan Riaz. Built on Claude Code.</p>
+  </div>
+</footer>
+
+</body>
+</html>

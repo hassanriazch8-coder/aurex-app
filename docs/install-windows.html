@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install Aurex on
+Windows | Aurex</title>
+<meta name="description" content="Step by step: download Aurex for Windows, what SmartScreen will say, what it asks for on first run, how long the one-time setup takes, and how to remove it.">
+<link rel="canonical" href="https://hassanriazch8-coder.github.io/aurex-app/docs/install-windows.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1012">
+<meta name="author" content="Hassan Riaz">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aurex">
+<meta property="og:url" content="https://hassanriazch8-coder.github.io/aurex-app/docs/install-windows.html">
+<meta property="og:title" content="How to install Aurex on
+Windows | Aurex">
+<meta property="og:description" content="Step by step: download Aurex for Windows, what SmartScreen will say, what it asks for on first run, how long the one-time setup takes, and how to remove it.">
+<meta property="og:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/aurex.svg">
+<link rel="apple-touch-icon" href="../assets/aurex-180.png">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle",
+ "headline":"How to install Aurex on\nWindows","description":"Step by step: download Aurex for Windows, what SmartScreen will say, what it asks for on first run, how long the one-time setup takes, and how to remove it.",
+ "url":"https://hassanriazch8-coder.github.io/aurex-app/docs/install-windows.html",
+ "author":{"@type":"Person","name":"Hassan Riaz"},
+ "dateModified":"2026-12-16",
+ "about":{"@type":"SoftwareApplication","name":"Aurex","operatingSystem":"Windows 10, Windows 11, Linux"},
+ "isPartOf":{"@type":"WebSite","name":"Aurex","url":"https://hassanriazch8-coder.github.io/aurex-app/"}}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
+    <nav>
+      <a class="here" href="install-windows.html">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <article>
+    <h1 id="how-to-install-aurex-on-windows">How to install Aurex on
+    Windows</h1>
+    <p>Two ways: the installer, or the single file. The installer shows you
+    the privacy notice and the licence, asks which permissions you are
+    giving, and puts Aurex in your own user folder. Nothing goes into
+    Program Files, nothing is added to your startup, and Uninstall takes it
+    all out again. The single <code>Aurex.exe</code> is the same program
+    with none of that: download, run, delete when you are done.</p>
+    <p><strong>Time: about ten minutes, most of it downloads.</strong></p>
+    <h2 id="1-check-your-machine">1. Check your machine<a class="hash" href="#1-check-your-machine" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li>Windows 10 or Windows 11, 64-bit.</li>
+    <li>About 2 GB of free space while you set it up. The program is 100 MB,
+    but Claude Code lands twice while it installs, so Aurex asks for 1.5 GB
+    free before it will fetch it. Once it is in, Aurex and Claude Code
+    together sit at roughly 450 MB, plus 350 MB if you add the speech files
+    for Flow and Ears.</li>
+    <li>An internet connection, for the AI itself.</li>
+    </ul>
+    <h2 id="2-download-it">2. Download it<a class="hash" href="#2-download-it" aria-label="Link to this section">#</a></h2>
+    <p>Go to <a
+    href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">the
+    latest release</a> and download either:</p>
+    <ul>
+    <li>The file that starts <code>Aurex-Setup</code>, the installer. Run
+    it, read the two notices, tick the permissions you are happy with, and
+    it installs for your user only. No administrator password. The number on
+    the end is the version, so it changes.</li>
+    <li><code>Aurex.exe</code>, the single file. Put it anywhere you like.
+    Your Desktop is fine, so is a folder of its own.</li>
+    </ul>
+    <p>About 100 MB of space for either. Claude Code is another 320 MB,
+    fetched on first run, and the speech files for Flow and Ears are 350 MB
+    more, fetched only if you ask for them.</p>
+    <h2 id="3-windows-will-warn-you-this-is-expected">3. Windows will warn
+    you. This is expected<a class="hash" href="#3-windows-will-warn-you-this-is-expected" aria-label="Link to this section">#</a></h2>
+    <p>The first time you run it, Windows SmartScreen shows a blue box
+    saying <strong>"Windows protected your PC"</strong>.</p>
+    <p>That is not a virus warning. It is Windows saying it has not seen
+    this program often enough yet. Code signing certificates cost a few
+    hundred dollars a year and Aurex does not have one.</p>
+    <p>To run it anyway: click <strong>More info</strong>, then <strong>Run
+    anyway</strong>.</p>
+    <p>If you would rather check first, that is reasonable. Upload the file
+    to <a href="https://www.virustotal.com/">VirusTotal</a> and see for
+    yourself.</p>
+    <h2 id="4-first-run">4. First run<a class="hash" href="#4-first-run" aria-label="Link to this section">#</a></h2>
+    <p>Double-click <code>Aurex.exe</code>. The window takes a few seconds
+    the first time, because it unpacks itself, and is quick after that. It
+    opens on its <strong>Setup</strong> page.</p>
+    <p>Work down that page:</p>
+    <ol type="1">
+    <li><strong>Your machine code.</strong> The first card shows a code like
+    <code>AX-4GQ7-K2M9</code>. You only need it to buy a plan. Without a
+    key, Aurex runs free: chat and your files, thirty answers a week.</li>
+    <li><strong>Your work folder.</strong> Pick the one folder Aurex is
+    allowed to read and write. It cannot touch anything outside it. Choose a
+    real project folder, not your whole drive.</li>
+    <li><strong>Claude Code.</strong> Press <strong>Install Claude
+    Code</strong>. Aurex thinks by driving Claude Code and cannot do
+    anything without it, so this is not optional. It downloads about 320 MB
+    from Anthropic and the button counts as it goes. The app will not ship
+    Claude Code itself: Anthropic's terms do not allow passing it on.</li>
+    <li><strong>Your AI access.</strong> Either paste an Anthropic API key,
+    or sign in to the Claude plan you already pay for. See the next section
+    if you have neither.</li>
+    <li><strong>Switches.</strong> Turn on the parts you want. Everything is
+    off until you say otherwise.</li>
+    <li><strong>The six lessons.</strong> Short, worth reading. They cover
+    how to stop it, what it can reach, and what it never touches.</li>
+    <li><strong>Check everything.</strong> The last button runs the app's
+    own self-test and tells you what is not set up yet.</li>
+    </ol>
+    <h3 id="flow-and-ears-talking-instead-of-typing">Flow and Ears (talking
+    instead of typing)<a class="hash" href="#flow-and-ears-talking-instead-of-typing" aria-label="Link to this section">#</a></h3>
+    <p>Flow lets you hold <strong>Right Ctrl</strong>, talk, and have your
+    words land in whatever box the cursor is in. Ears reads a voice note or
+    any audio file. Both listen on your own machine and send nothing
+    anywhere.</p>
+    <p>They need Whisper on your PC, which is a one-time 350 MB
+    download:</p>
+    <ol type="1">
+    <li>Setup page, <strong>Install speech</strong>. The button counts as it
+    downloads.</li>
+    <li>For voice notes that are not wav, mp3, flac or ogg (a WhatsApp note
+    is Opus), also press <strong>Install ffmpeg</strong>. That is 119 MB and
+    only Ears needs it.</li>
+    <li>Automations page, turn <strong>Flow</strong> on. Off closes the
+    microphone again.</li>
+    <li>Open Notepad, hold Right Ctrl, say a sentence, let go.</li>
+    </ol>
+    <p>Urdu and mixed speech come out as English in Flow. Ears keeps a note
+    in the language it was said in. Meetings, Aurex's own speaking voice,
+    and listening to what Chrome plays are Linux only for now, and the app
+    says so rather than half-working.</p>
+    <h2 id="5-getting-an-anthropic-key">5. Getting an Anthropic key<a class="hash" href="#5-getting-an-anthropic-key" aria-label="Link to this section">#</a></h2>
+    <p>If you already pay for Claude, sign in on the Setup page instead and
+    skip this.</p>
+    <ol type="1">
+    <li>Go to <a
+    href="https://console.anthropic.com/">console.anthropic.com</a> and make
+    an account. This is Anthropic's developer console, which is a separate
+    thing from a claude.ai subscription.</li>
+    <li>Add a small amount of credit. Five dollars goes a long way.</li>
+    <li>Create an API key and copy it.</li>
+    <li>Paste it into the Setup page.</li>
+    </ol>
+    <p>Anthropic bills you directly for what you use. Aurex takes no cut and
+    adds no markup. A normal working day is cents.</p>
+    <p>Keep that key private. Aurex stores it on your machine and sends it
+    to nobody but Anthropic.</p>
+    <h2 id="6-putting-in-a-licence-key">6. Putting in a licence key<a class="hash" href="#6-putting-in-a-licence-key" aria-label="Link to this section">#</a></h2>
+    <p>If you bought a plan, you will have one long line of text.</p>
+    <ol type="1">
+    <li>Open the Setup page.</li>
+    <li>Paste the line into the licence card.</li>
+    <li>Press <strong>Use this key</strong>.</li>
+    </ol>
+    <p>The key is tied to the one computer whose code you sent, and it is
+    checked on your machine with no server involved. If you move to a new
+    computer, send the new machine code and ask for a replacement.</p>
+    <h2 id="if-something-goes-wrong">If something goes wrong<a class="hash" href="#if-something-goes-wrong" aria-label="Link to this section">#</a></h2>
+    <p><strong>The window opens and closes again.</strong> Run it from a
+    terminal so you can see what it says. Open PowerShell in the folder and
+    run:</p>
+    <pre><code>.\Aurex.exe</code></pre>
+    <p>It also writes a log of its own startup every time it runs. Find it
+    at:</p>
+    <pre><code>%LOCALAPPDATA%\Aurex\aurex-startup.log</code></pre>
+    <p>Send that file to <strong><a
+    href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a></strong>
+    and it will say exactly where it stopped.</p>
+    <p><strong>The window is blank.</strong> Aurex uses Microsoft Edge
+    WebView2 to draw its pages. It is part of Windows 10 and 11 already, but
+    on a machine where it has been removed, install the <a
+    href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2
+    runtime</a> and try again.</p>
+    <p><strong>It says the key is for a different computer.</strong> A key
+    names one machine. Send your machine code from the Setup page and ask
+    for a replacement.</p>
+    <p><strong>It will not touch my files.</strong> Check the work folder on
+    the Setup page. Aurex can only read and write inside that one
+    folder.</p>
+    <h2 id="uninstalling">Uninstalling<a class="hash" href="#uninstalling" aria-label="Link to this section">#</a></h2>
+    <p>If you used the installer: Settings, Apps, find
+    <strong>Aurex</strong>, Uninstall. Or run <code>unins000.exe</code> from
+    the folder it installed into. That takes out the program, the Start menu
+    entry and the shortcuts.</p>
+    <p>If you used the single file: delete <code>Aurex.exe</code>. That is
+    the program gone.</p>
+    <p>Either way, the settings and notes are kept, in case you come back.
+    To remove those as well, delete these folders:</p>
+    <pre><code>%LOCALAPPDATA%\Aurex
+    %USERPROFILE%\.config\aurex-ui
+    %USERPROFILE%\.config\aurex-eyes
+    %USERPROFILE%\.local\share\aurex</code></pre>
+    <p>Claude Code is a separate program that Aurex only fetched for you. It
+    stays in <code>%USERPROFILE%\.claude</code> and uninstalling Aurex
+    leaves it alone. Delete that folder too if you want the 320 MB back and
+    nothing else on the machine uses it.</p>
+    <p>Your own work stays where it is. Aurex never puts anything in your
+    work folder except what you asked it to.</p>
+    <hr />
+    <p>Stuck on something this page does not cover: <strong><a
+    href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a></strong>.</p>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#1-check-your-machine">1. Check your machine</a></li>
+      <li><a href="#2-download-it">2. Download it</a></li>
+      <li><a href="#3-windows-will-warn-you-this-is-expected">3. Windows will warn
+you. This is expected</a></li>
+      <li><a href="#4-first-run">4. First run</a></li>
+      <li><a href="#5-getting-an-anthropic-key">5. Getting an Anthropic key</a></li>
+      <li><a href="#6-putting-in-a-licence-key">6. Putting in a licence key</a></li>
+      <li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+      <li><a href="#uninstalling">Uninstalling</a></li>
+    </ul>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="install-windows.html">Install guide</a>
+    <a href="guide.html">The full guide</a>
+    <a href="faq.html">FAQ</a>
+    <a href="../PRIVACY.md">Privacy</a>
+    <a href="../LICENCE-AGREEMENT.md">Licence</a>
+    <a href="../NOTICES.md">Notices</a>
+    <a href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a>
+    <p class="made">Made by Hassan Riaz. Built on Claude Code.</p>
+  </div>
+</footer>
+
+</body>
+</html>
