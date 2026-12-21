@@ -108,7 +108,8 @@ Yes, with Automations, and the Lid closed setting keeps it going when you shut t
 
 **Is everything working on Windows?**
 Not yet. Chat, files, the editor, memory, Hands and Eyes are tested on Windows. The built-in terminal,
-Automations, backups, the phone link, Ears, the built-in browser and Flow are still being ported. The
+Automations, backups, the phone link, meetings, Ears and the built-in browser are in the Windows build
+and not yet confirmed on a real PC. Flow is switched off on Windows for now. The
 [platform table](../README.md#platform-support) is kept honest and updated as each one lands.
 
 **What is it built on?**

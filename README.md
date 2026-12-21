@@ -57,15 +57,15 @@ build is new.
 | Chat, files, code editor, memory, settings | Yes | Yes |
 | Hands, the mouse and keyboard control | Yes | Yes, tested on a real Windows desktop |
 | Eyes, the screen context | Yes | Yes, tested on a real Windows desktop |
-| Flow, hold a key and talk | Yes | In this build, not yet confirmed on a real Windows PC |
+| Flow, hold a key and talk | Yes | Switched off on Windows for now: it once froze the keyboard |
 | Ears, reads voice notes | Yes | In this build, not yet confirmed on a real Windows PC |
-| Built-in terminal | Yes | Not yet |
-| Backups, the phone link, meetings | Yes | Not yet |
-| The built-in browser | Yes | Not yet |
+| Built-in terminal | Yes | In this build, not yet confirmed on a real Windows PC |
+| Backups, the phone link, meetings | Yes | In this build, not yet confirmed on a real Windows PC |
+| The built-in browser | Yes | In this build, not yet confirmed on a real Windows PC |
 
-Windows features marked "not yet" are being ported, in that order. Flow and Ears are in this build and their
-parts are checked on a Windows machine on every change, but a build machine has no microphone and nobody
-pressing a key, so they are not claimed as confirmed until a person has used them.
+Everything marked "not yet confirmed" is in the Windows build and passes on GitHub's Windows machine, but
+that machine has no microphone and nobody pressing a key, so none of it is claimed as confirmed until a
+person has used it on a real PC.
 
 - **Windows:** Windows 10 or 11, 64-bit. An installer, or the single .exe.
 - **Linux:** Zorin OS 18 or Ubuntu 24.04, 64-bit, Python 3.12. Packaged installer, not yet in this release.

@@ -47,7 +47,7 @@
         "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-workspace-chat-activity-proof.webp",
         "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-automations-switches.webp"
       ],
-      "softwareVersion": "0.9.1",
+      "softwareVersion": "0.9.2",
       "description": "A desktop app that gives Claude hands on your own machine, memory of how you work and sight of your screen, so you stop writing prompts. It moves each job onto the cheapest model that can do it, so the Claude plan you already pay for goes further, and writes down every step so you can undo it. Built on Claude Code, running under your own Anthropic key.",
       "author": { "@type": "Person", "name": "Hassan Riaz" },
       "offers": [
@@ -445,11 +445,11 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       <a class="btn btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows<i aria-hidden="true">&darr;</i></a>
       <a class="btn btn-ghost" href="docs/guide.html">Run it on Linux</a>
     </div>
-    <p class="check"><span>Aurex-Setup-0.9.1.exe</span> <span>42.5 MB</span>
-      <span>SHA256 2a64228e&hellip;68d8ce8d1a00</span>
+    <p class="check"><span>Aurex-Setup-0.9.2.exe</span> <span>43.0 MB</span>
+      <span>SHA256 2d3ed952&hellip;45305c5dc017</span>
       <a href="docs/install-windows.html">Unsigned, so Windows will warn you. Here is why.</a></p>
-    <p class="free"><b>Free to try.</b> Chat and your files, thirty answers a week. No account, no card, no
-      licence key. You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
+    <p class="free"><b>Free to try.</b> Chat and your files, thirty answers a week. No card, no licence key
+      and nothing to sign up for online. You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
     <p class="honest"><b>Linux is the finished one.</b> Every part of Aurex works there today, but it is not
       packaged yet, so you run it from source. Windows has the installer and is missing a few parts.
       <a href="#where">The table below says exactly which.</a></p>
@@ -540,8 +540,8 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
         <p class="body">Start recording, do the job the way you do it, stop. Aurex turns what it watched into a
           draft it can run again, and you approve or throw away the draft. Nobody writes a specification, and
           nobody writes a prompt.</p>
-        <p class="body">This is the one on the list that is not on Windows yet, and it is near the top of the
-          queue.</p>
+        <p class="body">It is in the Windows build too, and nobody has recorded a real lesson with it on a
+          Windows PC yet.</p>
       </div>
       <div class="media">
         <div class="dark">
@@ -549,10 +549,10 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           <ul class="skips">
             <li>Record yourself doing the job <b class="ok">Linux</b></li>
             <li>It writes the draft, you approve it <b class="ok">Linux</b></li>
-            <li>On Windows <b>not yet</b></li>
+            <li>On Windows <b>in it, not yet confirmed</b></li>
           </ul>
-          <p class="pfoot">Why: it runs on the system Python, and a Windows Aurex is one compiled file with no
-            Python inside it. Same reason as Backups.</p>
+          <p class="pfoot">It used to need the system Python, which a Windows PC does not have. It now runs
+            inside the one Aurex program, the same way as Backups.</p>
         </div>
       </div>
     </div>
@@ -764,13 +764,13 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
         <tr><th scope="row">Automations and the job queue</th>
             <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">Built-in terminal</th>
-            <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
+            <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">Teach by doing, and learning from corrections</th>
-            <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
+            <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">Backups, the phone link, meetings</th>
-            <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
+            <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">The built-in browser</th>
-            <td><span class="no"><i></i>Not yet</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
+            <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
       </tbody>
     </table>
     <p class="foot flow-note"><b>Flow on Windows is switched off, and that is deliberate.</b> On 16 December
@@ -804,8 +804,8 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
         <ul>
           <li>Chat and your files</li>
           <li class="no"><div>Flow, hold a key and talk<em>Switched off on Windows</em></div></li>
-          <li class="later"><div>The built-in browser<em>Linux only</em></div></li>
-          <li class="later"><div>Meetings<em>Linux only</em></div></li>
+          <li class="later"><div>The built-in browser<em>Windows untested</em></div></li>
+          <li class="later"><div>Meetings<em>Windows untested</em></div></li>
           <li>Thirty answers a week</li>
         </ul>
         <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
@@ -844,7 +844,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           <li>Everything in Pro</li>
           <li>Hands, the mouse and keyboard</li>
           <li>Clients, Leads, Departments</li>
-          <li class="later"><div>Backups and the phone link<em>Linux only</em></div></li>
+          <li class="later"><div>Backups and the phone link<em>Windows untested</em></div></li>
         </ul>
         <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Agency">Email to buy Agency</a>
       </div>

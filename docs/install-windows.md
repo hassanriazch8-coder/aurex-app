@@ -75,8 +75,9 @@ They need Whisper on your PC, which is a one-time 350 MB download:
 4. Open Notepad, hold Right Ctrl, say a sentence, let go.
 
 Urdu and mixed speech come out as English in Flow. Ears keeps a note in the language it was said in.
-Meetings, Aurex's own speaking voice, and listening to what Chrome plays are Linux only for now, and the app
-says so rather than half-working.
+Meetings record your microphone and what the computer plays, and are not yet confirmed on a real PC.
+Aurex's own speaking voice and listening to what Chrome plays are Linux only for now, and the app says so
+rather than half-working.
 
 ## 5. Getting an Anthropic key
 
