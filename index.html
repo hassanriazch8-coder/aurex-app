@@ -47,7 +47,7 @@
         "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-workspace-chat-activity-proof.webp",
         "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-automations-switches.webp"
       ],
-      "softwareVersion": "0.9.2",
+      "softwareVersion": "0.9.3",
       "description": "A desktop app that gives Claude hands on your own machine, memory of how you work and sight of your screen, so you stop writing prompts. It moves each job onto the cheapest model that can do it, so the Claude plan you already pay for goes further, and writes down every step so you can undo it. Built on Claude Code, running under your own Anthropic key.",
       "author": { "@type": "Person", "name": "Hassan Riaz" },
       "offers": [
@@ -77,7 +77,7 @@
         { "@type": "Question", "name": "Is it a subscription?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. $19, $59 or $149 a month, or ten months' price for a year. Stop whenever you like. A key is tied to your computers and checked on your machine, with no server involved, so the check still works with no internet. The free tier needs no card and no account at all, and stays free." } },
         { "@type": "Question", "name": "Does Flow work on Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No, and it is switched off rather than left to fail. Turning it on used to freeze the keyboard for every application on the machine. The cause was ours and it is fixed, but it stays off until it has run on a real Windows desktop again. Flow works on Linux." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, from 0.9.3. Turn on the Flow switch on the Automations page, or open Aurex Flow from the Start menu, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app. It runs as its own small program, so it keeps working with the window closed. It has passed end to end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed with a real microphone on a real PC." } },
         { "@type": "Question", "name": "Does it run on Windows?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Chat, files, the editor, memory, settings, Hands and Eyes are all tested on a real Windows desktop. The page lists exactly which parts have been tested on Windows and which are not ported yet." } }
       ]
@@ -412,8 +412,8 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
 <div class="announce">
   <div class="wrap">
     <b>NEW</b>
-    <span class="long">Flow is switched off on Windows: it could lock the keyboard. Fixed, and shut until proven.</span>
-    <span class="short">Flow is off on Windows. Here is why.</span>
+    <span class="long">Flow is back on Windows, as its own tool: hold Right Ctrl, talk, and it types anywhere.</span>
+    <span class="short">Flow is back on Windows.</span>
     <a href="#where">Read the table</a>
   </div>
 </div>
@@ -445,8 +445,8 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       <a class="btn btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows<i aria-hidden="true">&darr;</i></a>
       <a class="btn btn-ghost" href="docs/guide.html">Run it on Linux</a>
     </div>
-    <p class="check"><span>Aurex-Setup-0.9.2.exe</span> <span>43.0 MB</span>
-      <span>SHA256 2d3ed952&hellip;45305c5dc017</span>
+    <p class="check"><span>Aurex-Setup-0.9.3.exe</span> <span>43.1 MB</span>
+      <span>SHA256 9478d8e2&hellip;d0bb370f6bf5</span>
       <a href="docs/install-windows.html">Unsigned, so Windows will warn you. Here is why.</a></p>
     <p class="free"><b>Free to try.</b> Chat and your files, thirty answers a week. No card, no licence key
       and nothing to sign up for online. You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
@@ -748,7 +748,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       Windows machine is not called working here. The rest is being ported, in this order.</p>
 
     <table>
-      <caption>Last checked 16 December 2026. Hands and Eyes were tested on a real Windows desktop.</caption>
+      <caption>Last checked 21 December 2026. Hands and Eyes were tested on a real Windows desktop.</caption>
       <thead><tr><th scope="col">Part of the app</th><th scope="col">Windows</th><th scope="col">Linux</th></tr></thead>
       <tbody>
         <tr><th scope="row">Chat, files, code editor, memory, settings</th>
@@ -758,7 +758,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
         <tr><th scope="row">Eyes, the screen context</th>
             <td><span class="yes"><i></i>Yes</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">Flow, hold a key and talk</th>
-            <td><span class="no"><i></i>Switched off on purpose, see below</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
+            <td><span class="soon"><i></i>In it, not yet confirmed on a real PC, see below</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">Ears, reads voice notes</th>
             <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
         <tr><th scope="row">Automations and the job queue</th>
@@ -773,11 +773,14 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
             <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
       </tbody>
     </table>
-    <p class="foot flow-note"><b>Flow on Windows is switched off, and that is deliberate.</b> On 16 December
-      2026 turning it on froze the keyboard for every application on the machine, not just Aurex. The cause
-      was ours: a Windows low-level keyboard hook holds every keystroke on the machine until it hands it
-      back, and Aurex was doing too much work inside it. That is fixed. It stays switched off until it has
-      run on a real Windows desktop again, because a fix nobody has run is not a fix.</p>
+    <p class="foot flow-note"><b>Flow is back on Windows, as its own tool.</b> On 16 December 2026 turning it
+      on froze the keyboard for every application on the machine, not just Aurex. The cause was ours: a
+      Windows low-level keyboard hook holds every keystroke on the machine until it hands it back, and Aurex
+      was doing too much work inside it. Flow no longer uses that hook. It reads the keyboard through Windows
+      raw input, which only gets a copy of each key and never holds one back, and it runs as its own small
+      program beside the window. On the build machine we froze Aurex on purpose while typing went on in
+      Notepad, then held Right Ctrl, played a spoken sentence into it, and the words were typed into Notepad.
+      That machine has no microphone, so it is not yet confirmed with a real one on a real PC.</p>
     <p class="foot"><b>Why anything is Linux only:</b> Aurex was written on Linux as one GTK application.
       Windows has no GTK, so the Windows build is a different window around the same Python. Everything that
       is plain Python came across for nothing. Everything that reached for a Linux thing, a GTK widget, a
@@ -803,7 +806,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
         <p class="per">1 computer &middot; free forever</p>
         <ul>
           <li>Chat and your files</li>
-          <li class="no"><div>Flow, hold a key and talk<em>Switched off on Windows</em></div></li>
+          <li class="later"><div>Flow, hold a key and talk<em>Windows untested</em></div></li>
           <li class="later"><div>The built-in browser<em>Windows untested</em></div></li>
           <li class="later"><div>Meetings<em>Windows untested</em></div></li>
           <li>Thirty answers a week</li>
@@ -909,9 +912,11 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           tied to your computers and checked on your machine, with no server involved, so the check still
           works with no internet. The free tier needs no card and no account at all, and stays free.</p></details>
       <details><summary>Does Flow work on Windows?</summary>
-        <p>No, and it is switched off rather than left to fail. Turning it on used to freeze the keyboard for
-          every application on the machine. The cause was ours and it is fixed, but it stays off until it has
-          run on a real Windows desktop again. Flow works on Linux. The table above lists every other part.</p></details>
+        <p>Yes, from 0.9.3. Turn on the Flow switch on the Automations page, or open Aurex Flow from the
+          Start menu, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app.
+          It runs as its own small program, so it keeps working with the window closed. It has passed end to
+          end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed
+          with a real microphone on a real PC. The table above lists every other part.</p></details>
       <details><summary>Does it run on Windows?</summary>
         <p>Yes. Chat, files, the editor, memory, settings, Hands and Eyes are all tested on a real Windows
           desktop on every change. The table above lists exactly what is tested and what is not ported yet, and

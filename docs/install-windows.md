@@ -71,7 +71,9 @@ They need Whisper on your PC, which is a one-time 350 MB download:
 1. Setup page, **Install speech**. The button counts as it downloads.
 2. For voice notes that are not wav, mp3, flac or ogg (a WhatsApp note is Opus), also press
    **Install ffmpeg**. That is 119 MB and only Ears needs it.
-3. Automations page, turn **Flow** on. Off closes the microphone again.
+3. Automations page, turn **Flow** on, or open **Aurex Flow** from the Start menu. Off closes the
+   microphone again. Flow runs as its own small program, so it keeps working with the Aurex window
+   closed, and starts again when you sign in until you turn it off.
 4. Open Notepad, hold Right Ctrl, say a sentence, let go.
 
 Urdu and mixed speech come out as English in Flow. Ears keeps a note in the language it was said in.

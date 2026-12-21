@@ -57,7 +57,7 @@ build is new.
 | Chat, files, code editor, memory, settings | Yes | Yes |
 | Hands, the mouse and keyboard control | Yes | Yes, tested on a real Windows desktop |
 | Eyes, the screen context | Yes | Yes, tested on a real Windows desktop |
-| Flow, hold a key and talk | Yes | Switched off on Windows for now: it once froze the keyboard |
+| Flow, hold a key and talk | Yes | In it, not yet confirmed on a real PC |
 | Ears, reads voice notes | Yes | In this build, not yet confirmed on a real Windows PC |
 | Built-in terminal | Yes | In this build, not yet confirmed on a real Windows PC |
 | Backups, the phone link, meetings | Yes | In this build, not yet confirmed on a real Windows PC |
