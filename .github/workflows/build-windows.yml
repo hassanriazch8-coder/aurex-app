@@ -106,6 +106,25 @@ jobs:
           python -c "import aurex_ui; print('handlers ok:', hasattr(aurex_ui, 'Handlers'))"
           python -c "import win_app; print('windows shell ok')"
 
+      # The aurex-* commands. Each is a shim that runs Aurex.exe against its script, so the script has to be
+      # inside the exe as a file, and until 0.9.3 none were: every exe had `hands` and nothing else. The list
+      # comes from commands.py itself, so the exe and the table cannot drift apart.
+      - name: The scripts the aurex commands run
+        shell: bash
+        working-directory: staged/ui-app
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, ".")
+          import commands as c
+          inside = {"core/skills/desktop-control/scripts/hands.py", "bin/usage-report"}   # already data files
+          rels = sorted({rel for kind, rel, *_ in c.shims().values()
+                         if kind == "python" and rel not in inside and (Path("..") / rel).is_file()})
+          print("COMMAND_FILES=" + " ".join(f"--include-data-files=../{r}={r}" for r in rels))
+          print(f"{len(rels)} command scripts go inside the exe", file=sys.stderr)
+          PY
+
       # aurex_paths sits one folder up and every module reaches it with a sys.path.insert at runtime, so
       # Nuitka cannot see it and the exe died on `No module named 'aurex_paths'` after a clean compile.
       # Putting the Aurex folder on PYTHONPATH and naming the module is what makes it compile in.
@@ -134,7 +153,7 @@ jobs:
           --include-module=clients --include-module=billing --include-module=analytics
           --include-module=assets --include-module=aurex_mail --include-module=aurex_gateway
           --include-module=zbook
-          --include-module=flow_host
+          --include-module=flow_host --include-module=commands
           --include-module=wave --include-module=winsound --include-module=secrets --include-module=struct
           --include-module=queue --include-module=difflib --include-module=zipfile --include-module=numpy
           --include-module=argparse --include-module=atexit --include-module=math --include-module=random --include-module=shlex --include-module=signal --include-module=socket --include-module=ctypes.wintypes --include-module=glob --include-module=datetime --include-module=collections
@@ -156,6 +175,7 @@ jobs:
           --include-data-files=icons/aurex.ico=icons/aurex.ico
           --output-filename=Aurex.exe
           --output-dir=../../dist
+          @($env:COMMAND_FILES -split ' ')
           win_app.py
 
       # --check stops short of the window: handlers build, the licence gate answers, the pages are inside,
@@ -197,6 +217,26 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Error "the window did not come up, code $LASTEXITCODE"; exit 1 }
           if ($out -notmatch "side buttons") { Write-Error "the window said nothing useful"; exit 1 }
           if ($out -notmatch "the browser window opened beside it") { Write-Error "the browser window did not open"; exit 1 }
+
+      # Every aurex-* command the exe carries, run through its own shim the way the agent's shell runs it.
+      - name: Every aurex command in the exe runs
+        working-directory: dist
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          & .\Aurex.exe --commands-check 2>&1 | Tee-Object -Variable out | Write-Host
+          if ($LASTEXITCODE -ne 0) { Write-Error "an aurex command in the exe does not run"; exit 1 }
+          if (($out | Out-String) -notmatch "commands: ok aurex-leads") { Write-Error "the commands never ran"; exit 1 }
+
+      # Aurex Flow as the exe runs it: Aurex.exe --flow started by the switch, Right Ctrl held, a recorded
+      # sentence where the microphone would be, and the words have to come out typed in Notepad. The same
+      # check also freezes Aurex's Python while another program types, and installs speech the Setup way.
+      - name: Aurex Flow in the exe, end to end
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python -I voice/flow_runner_check.py --exe dist/Aurex.exe
+          if ($LASTEXITCODE -ne 0) { Write-Error "Aurex Flow in the exe does not work end to end"; exit 1 }
 
       - name: Nothing of the owner's may be inside it
         run: python phone/check-private.py dist/Aurex.exe
