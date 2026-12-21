@@ -160,7 +160,7 @@ jobs:
           --company-name=Aurex --product-name=Aurex --file-version=${{ inputs.version }} --product-version=${{ inputs.version }}
           --windows-icon-from-ico=icons/aurex.ico
           --include-data-dir=ui=ui
-          --include-data-dir=vendor=vendor
+          --include-data-dir=vendor=ui/vendor
           --include-data-dir=../core/skills/desktop-control=core/skills/desktop-control
           --include-data-files=../core/skills/desktop-control/scripts/hands.py=core/skills/desktop-control/scripts/hands.py
           --include-data-files=../core/skills/desktop-control/scripts/hands_win.py=core/skills/desktop-control/scripts/hands_win.py
