@@ -1,0 +1,68 @@
+# Flow and Eyes on GitHub's own Windows machine, from source, before an exe with them in it ships.
+# Here in the public repo because Actions cost nothing here. The code stays in the private repo: the job pulls
+# it with the read-only deploy key and masks every private name before anything prints.
+#
+#   gh workflow run windows-flow.yml -R hassanriazch8-coder/aurex-app
+name: windows-flow
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  flow:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hassanriazch8-coder/aurex
+          ssh-key: ${{ secrets.AUREX_SRC_KEY }}
+          persist-credentials: false
+
+      - name: Mask private names in this log
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          words = {"Hassan", "Riaz"}
+          for ln in Path("learn/denylist.txt").read_text(encoding="utf-8").splitlines():
+              ln = ln.strip()
+              if ln and not ln.startswith("#") and len(ln) > 2:
+                  words.add(ln)
+          for w in sorted(words, key=len, reverse=True):
+              for v in {w, w.lower(), w.upper(), w.title()}:
+                  print("::add-mask::" + v)
+          print(f"{len(words)} names masked")
+          PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install numpy pillow
+
+      # Eyes watches the mouse and keyboard through raw input now. Its own check moves the mouse for real.
+      - name: Eyes on Windows
+        shell: pwsh
+        run: |
+          python -I eyes/eyes_win.py --check
+          if ($LASTEXITCODE -ne 0) { Write-Error "Eyes does not work on Windows"; exit 1 }
+
+      - name: Flow's microphone and key watcher load and stop cleanly
+        shell: pwsh
+        run: |
+          python -I voice/flow_win.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "flow_win's self-test failed"; exit 1 }
+
+      # The whole of Flow: a frozen Aurex cannot hold the keyboard, speech installs, and Aurex Flow as its own
+      # program types a held-Right-Ctrl sentence into Notepad.
+      - name: Flow end to end
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          python -I voice/flow_runner_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "Flow does not work end to end on Windows"; exit 1 }
