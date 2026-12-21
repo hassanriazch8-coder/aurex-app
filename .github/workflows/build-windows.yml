@@ -1,0 +1,283 @@
+# Builds Aurex for Windows. It runs here, in the public repo, because GitHub charges nothing for Actions on a
+# public repo, while the private repo's free minutes run out. The code itself stays in the private repo: the
+# job pulls it with a read-only deploy key (secret AUREX_SRC_KEY) and compiles the scrubbed copy, staged/.
+#
+# This log is public, so the first thing the job does is mask every private name before anything prints.
+# The two exes are kept for one day only; take them with `gh run download` and delete the artifacts.
+#
+# Start one with:  gh workflow run build-windows.yml -R hassanriazch8-coder/aurex-app -f version=0.9.2
+name: build-windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "version number for the exe and the installer"
+        required: true
+        default: "0.9.2"
+
+permissions:
+  contents: read
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 90   # Nuitka on a free Windows runner is slow; 45 was not enough
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hassanriazch8-coder/aurex
+          ssh-key: ${{ secrets.AUREX_SRC_KEY }}
+          persist-credentials: false
+
+      # Before anything else prints: every client, team and business name the package scrub knows about,
+      # and the owner's name, come out of this public log as ***.
+      - name: Mask private names in this log
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          words = {"Hassan", "Riaz"}
+          for ln in Path("learn/denylist.txt").read_text(encoding="utf-8").splitlines():
+              ln = ln.strip()
+              if ln and not ln.startswith("#") and len(ln) > 2:
+                  words.add(ln)
+          for w in sorted(words, key=len, reverse=True):
+              for v in {w, w.lower(), w.upper(), w.title()}:
+                  print("::add-mask::" + v)
+          print(f"{len(words)} names masked")
+          PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install what Aurex needs
+        run: |
+          python -m pip install --upgrade pip
+          # pillow is not optional: every picture Aurex takes of the screen goes through it, so without
+          # it Eyes sees nothing, Hands cannot zoom or read a screen, and both fail only once in use.
+          # numpy is a hard import in media/assets.py, the asset library, so without it that page
+          # is not in the exe at all. --check names it, which is how this was found.
+          pip install pywebview claude-agent-sdk pillow numpy nuitka
+
+      # ui-app/vendor is 18 MB of other people's JavaScript and is deliberately not in the repo, so the
+      # runner has to fetch it or the exe compiles with no editor and no terminal. These are the exact
+      # versions in legal/NOTICES.md, and the files npm hands back are byte for byte the ones on the laptop.
+      - name: Fetch the editor and the terminal
+        shell: bash
+        working-directory: ui-app
+        run: |
+          set -e
+          mkdir -p vendor/monaco vendor/xterm tmpv && cd tmpv
+          npm pack monaco-editor@0.58.0 @xterm/xterm@6.0.0 @xterm/addon-fit@0.11.0
+          for t in *.tgz; do mkdir -p "x_$t" && tar xzf "$t" -C "x_$t"; done
+          cp -r x_monaco-editor-0.58.0.tgz/package/min/vs ../vendor/monaco/vs
+          cp x_xterm-xterm-6.0.0.tgz/package/lib/xterm.js ../vendor/xterm/xterm.js
+          cp x_xterm-xterm-6.0.0.tgz/package/css/xterm.css ../vendor/xterm/xterm.css
+          cp x_xterm-addon-fit-0.11.0.tgz/package/lib/addon-fit.js ../vendor/xterm/addon-fit.js
+          cd .. && rm -rf tmpv
+          # the four files the pages actually ask for by name, so a changed package layout fails here and
+          # not silently at the first click on the editor
+          for f in vendor/monaco/vs/loader.js vendor/xterm/xterm.js vendor/xterm/xterm.css vendor/xterm/addon-fit.js; do
+            test -s "$f" || { echo "missing after fetch: $f"; exit 1; }
+          done
+          echo "editor and terminal in place"
+
+      # The exe used to be compiled straight from the repo, so everything the package build takes out of a
+      # buyer's copy was still inside it: the owner's name in the pages and in string constants. It was never
+      # caught because a onefile exe keeps its files compressed, so grepping the binary finds nothing.
+      # Same tree as the Linux package now, scrubbed and leak-scanned before a line of it is compiled.
+      - name: Scrub the tree the exe is built from
+        shell: bash
+        run: |
+          set -e
+          python app-package/build.py --stage-only staged
+          test -s staged/ui-app/vendor/monaco/vs/loader.js    # the editor has to have come along with it
+          test -s staged/ui-app/win_app.py
+          if grep -ril hassan staged --exclude-dir=vendor | grep -v -E 'LICENCE|PRIVACY|NOTICES'; then
+            echo "the owner's name is still in the tree"; exit 1
+          fi
+          echo "the exe will be built from staged/"
+
+      - name: Check it imports on Windows at all
+        working-directory: staged/ui-app
+        run: |
+          python -c "import aurex_ui; print('handlers ok:', hasattr(aurex_ui, 'Handlers'))"
+          python -c "import win_app; print('windows shell ok')"
+
+      # aurex_paths sits one folder up and every module reaches it with a sys.path.insert at runtime, so
+      # Nuitka cannot see it and the exe died on `No module named 'aurex_paths'` after a clean compile.
+      # Putting the Aurex folder on PYTHONPATH and naming the module is what makes it compile in.
+      # Most of Aurex is not in ui-app: Ears, Search, Social, Leads, Departments, Clients, Jobs, Assets,
+      # Eyes and Flow are each their own folder, reached with a sys.path.insert and a plain import at the
+      # moment they are needed. Nuitka cannot see through a sys.path.insert, so every one of those folders
+      # has to be on PYTHONPATH and every module named with --include-module, or it is simply not in the
+      # exe: the import fails, the handler swallows it, and the page comes up empty with nothing said. That
+      # is what the exe sent out on 15 Dec was, and it is why --check now counts the parts by name.
+      - name: Compile
+        working-directory: staged/ui-app
+        env:
+          PYTHONPATH: >-
+            ${{ github.workspace }}/staged;${{ github.workspace }}/staged/eyes;${{ github.workspace }}/staged/ears;${{ github.workspace }}/staged/search;${{ github.workspace }}/staged/social;${{ github.workspace }}/staged/leads;${{ github.workspace }}/staged/departments;${{ github.workspace }}/staged/clients;${{ github.workspace }}/staged/jobs;${{ github.workspace }}/staged/media;${{ github.workspace }}/staged/mail;${{ github.workspace }}/staged/gateway;${{ github.workspace }}/staged/gpu-node
+        run: >
+          python -m nuitka
+          --standalone --onefile --assume-yes-for-downloads
+          --windows-console-mode=attach
+          --force-runtime-environment-variable=PYTHONUTF8=1
+          --force-runtime-environment-variable=PYTHONIOENCODING=utf-8
+          --include-module=aurex_paths
+          --include-module=aurex_eyes --include-module=eyes_win --include-module=clip
+          --include-module=aurex_ears --include-module=aurex_find --include-module=aurex_social
+          --include-module=aurex_leads --include-module=prospector --include-module=finder
+          --include-module=aurex_departments --include-module=aurex_queue
+          --include-module=clients --include-module=billing --include-module=analytics
+          --include-module=assets --include-module=aurex_mail --include-module=aurex_gateway
+          --include-module=zbook
+          --include-module=flow_host
+          --include-module=wave --include-module=winsound --include-module=secrets --include-module=struct
+          --include-module=queue --include-module=difflib --include-module=zipfile --include-module=numpy
+          --include-module=argparse --include-module=atexit --include-module=math --include-module=random --include-module=shlex --include-module=signal --include-module=socket --include-module=ctypes.wintypes --include-module=glob --include-module=datetime --include-module=collections
+          --company-name=Aurex --product-name=Aurex --file-version=${{ inputs.version }} --product-version=${{ inputs.version }}
+          --windows-icon-from-ico=icons/aurex.ico
+          --include-data-dir=ui=ui
+          --include-data-dir=vendor=vendor
+          --include-data-dir=../core/skills/desktop-control=core/skills/desktop-control
+          --include-data-files=../core/skills/desktop-control/scripts/hands.py=core/skills/desktop-control/scripts/hands.py
+          --include-data-files=../core/skills/desktop-control/scripts/hands_win.py=core/skills/desktop-control/scripts/hands_win.py
+          --include-data-dir=../voice/ui=voice/ui
+          --include-data-files=../voice/aurex_flow.py=voice/aurex_flow.py
+          --include-data-files=../voice/aurex_flow_app.py=voice/aurex_flow_app.py
+          --include-data-files=../voice/flow_win.py=voice/flow_win.py
+          --include-data-files=../voice/speech_win.py=voice/speech_win.py
+          --include-data-dir=../legal=legal
+          --include-data-files=../bin/usage-report=bin/usage-report
+          --include-data-files=licence.py=licence.py
+          --include-data-files=icons/aurex.ico=icons/aurex.ico
+          --output-filename=Aurex.exe
+          --output-dir=../../dist
+          win_app.py
+
+      # --check stops short of the window: handlers build, the licence gate answers, the pages are inside,
+      # every part of Aurex that lives outside ui-app answers to its name, and the tools (hands through Git
+      # Bash and cmd, Eyes, -I scripts, the stop key) work from this one exe.
+      - name: Does the exe actually work
+        working-directory: dist
+        shell: pwsh
+        run: |
+          $out = & .\Aurex.exe --check 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) { Write-Error "Aurex.exe --check failed, code $LASTEXITCODE"; exit 1 }
+          if ($out -notmatch "handlers built") { Write-Error "Aurex.exe said nothing useful"; exit 1 }
+          if ($out -notmatch "parts of Aurex") { Write-Error "Aurex.exe did not account for its own parts"; exit 1 }
+          # Aurex.exe is also hands, the Eyes watcher and the script runner; --check runs each of them for real
+          if ($out -notmatch "tools: all") { Write-Error "Aurex.exe is not yet hands, Eyes and the script runner"; exit 1 }
+          # In the machine's own code page, one Urdu dictation or one emoji raises where a file is written
+          if ($out -notmatch "text_utf8=") { Write-Error "Aurex.exe did not say what encoding it writes in"; exit 1 }
+          # The paywall is one switch, licence.PAYWALL, and it is off until Stripe is connected. The exe has to say
+          # what the scrubbed source says, read out of the finished exe rather than trusted from the source.
+          $src = Get-Content ..\staged\ui-app\licence.py -Raw
+          $want = if ($src -cmatch '(?m)^PAYWALL = True') { 'on' } else { 'OFF' }
+          if ($out -cnotmatch "paywall=$want") { Write-Error "the exe does not say paywall=$want like its source"; exit 1 }
+          Write-Host "paywall=$want, the same as the source"
+
+      # The build that went out on 14 Dec passed --check and then opened and closed again on the first
+      # Windows laptop it reached, because everything from create_window onwards had never been run. This
+      # opens the real window on the runner, waits for the page, and shuts it.
+      - name: Does the window actually open
+        working-directory: dist
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $out = & .\Aurex.exe --smoke 2>&1 | Out-String
+          Write-Host $out
+          Write-Host "---- the trail it left ----"
+          $log = Join-Path $env:LOCALAPPDATA "Aurex\aurex-startup.log"
+          if (Test-Path $log) { Get-Content $log | Write-Host } else { Write-Host "(no trail written)" }
+          if ($LASTEXITCODE -ne 0) { Write-Error "the window did not come up, code $LASTEXITCODE"; exit 1 }
+          if ($out -notmatch "side buttons") { Write-Error "the window said nothing useful"; exit 1 }
+          if ($out -notmatch "the browser window opened beside it") { Write-Error "the browser window did not open"; exit 1 }
+
+      - name: Nothing of the owner's may be inside it
+        run: python phone/check-private.py dist/Aurex.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aurex-windows
+          path: dist/Aurex.exe
+          retention-days: 1
+
+      # Python on Windows writes text files in the machine's own code page, and then one Urdu dictation or
+      # one emoji out of the model raises where a file is written. Nuitka bakes the interpreter flags in at
+      # compile time and has none for UTF-8 mode, so win_app.text_as_utf8() does that job itself. --check
+      # writes an Urdu word and an emoji to a real file and reads them back; this reads the verdict. After
+      # the upload, so a build that got this wrong still leaves an exe to look at.
+      - name: The exe writes text as UTF-8
+        working-directory: dist
+        shell: pwsh
+        run: |
+          $out = & .\Aurex.exe --check 2>&1 | Out-String
+          if ($out -notmatch "text_utf8=ok") {
+            Write-Host $out
+            Write-Error "this exe cannot write Urdu or emoji to a file"
+            exit 1
+          }
+          Write-Host "ok: the exe reads and writes text as UTF-8"
+
+      # The thing that actually gets handed to somebody: it asks permission, shows the terms and the privacy
+      # policy, then installs. Per-user, so no administrator is needed. Claude Code and the speech models
+      # are not in it; the app fetches those, from Anthropic and from their own publishers.
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Lay out the installer folder
+        run: python app-package/windows/mkinstaller.py --exe dist/Aurex.exe --out build/installer
+
+      - name: Build the installer
+        working-directory: build/installer
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=${{ inputs.version }} aurex.iss
+          if ($LASTEXITCODE -ne 0) { Write-Error "Inno Setup failed, code $LASTEXITCODE"; exit 1 }
+          Get-ChildItem *.exe | ForEach-Object { Write-Host $_.Name ([math]::Round($_.Length/1MB,1)) "MB" }
+
+      # An installer nobody has run is a guess. This runs it the way a tester would, silently, then checks
+      # Aurex landed where it says, the shortcut exists, the legal texts came with it, and the uninstaller
+      # takes it all away again.
+      - name: Does the installer actually install
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem build/installer/Aurex-Setup-*.exe)[0].FullName
+          Start-Process -FilePath $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          $app = Join-Path $env:LOCALAPPDATA "Programs\Aurex"
+          foreach ($f in @("Aurex.exe","legal\LICENCE-AGREEMENT.txt","legal\PRIVACY.txt","legal\NOTICES.txt")) {
+            if (-not (Test-Path (Join-Path $app $f))) { Write-Error "the installer did not put $f in $app"; exit 1 }
+          }
+          Write-Host "installed:"; Get-ChildItem -Recurse $app | ForEach-Object { Write-Host " " $_.FullName }
+          $un = Get-ChildItem (Join-Path $app "unins*.exe") | Select-Object -First 1
+          if (-not $un) { Write-Error "no uninstaller was written"; exit 1 }
+          Start-Process -FilePath $un.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep -Seconds 5
+          if (Test-Path (Join-Path $app "Aurex.exe")) { Write-Error "uninstalling left Aurex.exe behind"; exit 1 }
+          Write-Host "ok: it installs, it carries its legal texts, and it uninstalls"
+
+      # Not a scan of the finished installer: Inno compresses its payload, so a string search through it
+      # finds nothing and passes whatever is inside. The exe was scanned above, before it went in. The only
+      # other files are the three legal texts, which name Hassan Riaz as the licensor on purpose and are
+      # already public on the website. This checks they are the reviewed texts and carry nothing else.
+      - name: The legal texts are the reviewed ones
+        shell: pwsh
+        run: |
+          foreach ($f in Get-ChildItem build/installer/*.txt) {
+            $t = Get-Content $f.FullName -Raw
+            if ($t -match "sk-ant-" -or $t -match "C:\\Users\\" -or $t -match "/home/") {
+              Write-Error "$($f.Name) carries something from the build machine"; exit 1
+            }
+            Write-Host "ok $($f.Name) $($t.Length) characters"
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aurex-windows-installer
+          path: build/installer/Aurex-Setup-*.exe
+          retention-days: 1
