@@ -43,7 +43,15 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install numpy pillow mcp
+        run: pip install numpy pillow mcp pywebview claude-agent-sdk
+
+      # Aurex.exe has no console, so every console program it starts (Claude Code first) would get a window
+      # of its own. quiet_children() stops that; this checks it the way the Agent SDK starts Claude.
+      - name: Programs Aurex starts open no console window
+        shell: pwsh
+        run: |
+          python -I ui-app/tests/quiet_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "programs Aurex starts still open a console window"; exit 1 }
 
       # Eyes watches the mouse and keyboard through raw input now. Its own check moves the mouse for real.
       - name: Eyes on Windows
