@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install Aurex on
+Linux | Aurex</title>
+<meta name="description" content="Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its Setup page, switch on the screen features, and how to update or remove it.">
+<link rel="canonical" href="https://hassanriazch8-coder.github.io/aurex-app/docs/install-linux.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1012">
+<meta name="author" content="Hassan Riaz">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aurex">
+<meta property="og:url" content="https://hassanriazch8-coder.github.io/aurex-app/docs/install-linux.html">
+<meta property="og:title" content="How to install Aurex on
+Linux | Aurex">
+<meta property="og:description" content="Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its Setup page, switch on the screen features, and how to update or remove it.">
+<meta property="og:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/aurex.svg">
+<link rel="apple-touch-icon" href="../assets/aurex-180.png">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/docs.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle",
+ "headline":"How to install Aurex on\nLinux","description":"Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its Setup page, switch on the screen features, and how to update or remove it.",
+ "url":"https://hassanriazch8-coder.github.io/aurex-app/docs/install-linux.html",
+ "author":{"@type":"Person","name":"Hassan Riaz"},
+ "dateModified":"2026-12-22",
+ "about":{"@type":"SoftwareApplication","name":"Aurex","operatingSystem":"Windows 10, Windows 11, Linux"},
+ "isPartOf":{"@type":"WebSite","name":"Aurex","url":"https://hassanriazch8-coder.github.io/aurex-app/"}}
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
+    <nav>
+      <a href="install-windows.html">Windows</a>
+      <a class="here" href="install-linux.html">Linux</a>
+      <a href="guide.html">Guide</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <article>
+    <h1 id="how-to-install-aurex-on-linux">How to install Aurex on
+    Linux</h1>
+    <p>One file, one command. The installer puts Aurex in your own home
+    folder, adds it to your app menu, and fetches the few system packages it
+    needs. Nothing goes outside your home folder except those packages, and
+    removing it is four commands.</p>
+    <p><strong>Time: about ten minutes, most of it downloads.</strong></p>
+    <h2 id="1-check-your-machine">1. Check your machine<a class="hash" href="#1-check-your-machine" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li>Zorin OS 18 or Ubuntu 24.04, 64-bit (Intel or AMD). Other
+    Ubuntu-based systems with Python 3.12 should work too, but these two are
+    the ones it is tested on.</li>
+    <li>About 1.5 GB of free space while it installs. Aurex itself is about
+    25 MB; Claude Code, Node.js and the app runtime are the rest.</li>
+    <li>Your normal user account with the right to use <code>sudo</code>. It
+    asks for your password once, for the system packages.</li>
+    <li>An internet connection, for the AI itself.</li>
+    </ul>
+    <h2 id="2-download-it">2. Download it<a class="hash" href="#2-download-it" aria-label="Link to this section">#</a></h2>
+    <p>Go to <a
+    href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">the
+    latest release</a> and download the file that ends
+    <code>-linux.run</code>, for example <code>Aurex-0.9.6-linux.run</code>.
+    The number is the version, so it changes.</p>
+    <p>To check the file is the one we built, compare its fingerprint with
+    the one on the release page:</p>
+    <pre><code>sha256sum Aurex-*-linux.run</code></pre>
+    <h2 id="3-run-the-installer">3. Run the installer<a class="hash" href="#3-run-the-installer" aria-label="Link to this section">#</a></h2>
+    <p>Open a terminal in the folder you saved it to (in Files, right click
+    the empty space, <strong>Open in Terminal</strong>) and run:</p>
+    <pre><code>bash Aurex-*-linux.run</code></pre>
+    <p>It goes through five steps and says what each one does:</p>
+    <ol type="1">
+    <li><strong>System packages.</strong> Python's GTK and WebKit parts,
+    <code>xdotool</code> and <code>curl</code>. If they are already there it
+    says so and skips the password.</li>
+    <li><strong>Node.js and Claude Code.</strong> Node.js 24 if you have
+    nothing newer than 20, then Claude Code into your own home folder (not
+    system wide).</li>
+    <li><strong>The Aurex files</strong> into
+    <code>~/.local/share/aurex</code>.</li>
+    <li><strong>The app runtime</strong>, a private Python environment in
+    <code>~/.venvs/aurex-ui</code>.</li>
+    <li><strong>The menu entry</strong>, so Aurex shows up in your app menu
+    like any other app.</li>
+    </ol>
+    <p>It ends with "The Aurex app is installed".</p>
+    <h2 id="4-open-it">4. Open it<a class="hash" href="#4-open-it" aria-label="Link to this section">#</a></h2>
+    <p>Open <strong>Aurex</strong> from your app menu, or type
+    <code>aurex-ui</code> in a terminal. It opens on its Setup page and
+    walks you through the rest:</p>
+    <ul>
+    <li>Your name and email, so your copy knows whose it is.</li>
+    <li>The one folder Aurex may read and write in. Everything outside it is
+    off limits.</li>
+    <li>Your own Anthropic credentials: an API key, or your Claude plan by
+    signing in to Claude Code. Anthropic bills you directly for the AI.</li>
+    <li>Which parts to switch on, and a short lesson on each.</li>
+    </ul>
+    <p>Press <strong>Check everything</strong> at the bottom when you are
+    done. It tests each part and tells you in plain words what is not
+    working and why.</p>
+    <h2 id="5-the-summon-bar-needs-xorg">5. The summon bar needs Xorg<a class="hash" href="#5-the-summon-bar-needs-xorg" aria-label="Link to this section">#</a></h2>
+    <p>The summon bar, which reads the window in front of you, needs the
+    Xorg desktop session. Ubuntu and Zorin start on Wayland, which does not
+    let any app read other windows.</p>
+    <p>To switch: log out, click your name, then the gear icon at the bottom
+    right, pick <strong>Zorin Desktop on Xorg</strong> (on Ubuntu:
+    <strong>Ubuntu on Xorg</strong>) and log in. You only do this once; it
+    remembers.</p>
+    <p>Chat, your files and the terminal work on Wayland too.</p>
+    <p>The Eyes watcher, Flow, voice and Ears run as background services on
+    Linux and are not in this installer yet.</p>
+    <h2 id="6-shortcuts">6. Shortcuts<a class="hash" href="#6-shortcuts" aria-label="Link to this section">#</a></h2>
+    <p>Aurex sets these up in your desktop's own keyboard settings the first
+    time it opens:</p>
+    <table>
+    <thead>
+    <tr>
+    <th>Shortcut</th>
+    <th>What it does</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Ctrl+Alt+O</td>
+    <td>Open the Aurex window</td>
+    </tr>
+    <tr>
+    <td>Ctrl+Alt+Space</td>
+    <td>The summon bar: ask Aurex about what is on your screen</td>
+    </tr>
+    </tbody>
+    </table>
+    <p>Change any of them in Aurex: <strong>Settings</strong>,
+    <strong>Shortcuts</strong>, click the key, press the new one. If your
+    desktop already uses that key for something else, Aurex says so and
+    keeps the old one.</p>
+    <h2 id="7-free-and-the-licence-key">7. Free, and the licence key<a class="hash" href="#7-free-and-the-licence-key" aria-label="Link to this section">#</a></h2>
+    <p>Without a key Aurex runs free: chat and your files, thirty answers a
+    week. When the week's answers are used up, a box tells you so and how to
+    get a key. The first card on the Setup page shows a code like
+    <code>AX-4GQ7-K2M9</code>; send that code when you ask for a key. It
+    names your computer and nothing else. Paste the key you get back into
+    the same card.</p>
+    <h2 id="8-update-to-a-new-version">8. Update to a new version<a class="hash" href="#8-update-to-a-new-version" aria-label="Link to this section">#</a></h2>
+    <p>Download the new <code>-linux.run</code> and run it the same way. It
+    replaces the app files and keeps your settings, chats and keys.</p>
+    <h2 id="9-remove-it">9. Remove it<a class="hash" href="#9-remove-it" aria-label="Link to this section">#</a></h2>
+    <pre><code>rm -rf ~/.local/share/aurex ~/.venvs/aurex-ui
+    rm -f ~/.local/bin/aurex-ui ~/.local/share/applications/aurex-app.desktop
+    rm -f ~/.local/share/icons/hicolor/scalable/apps/aurex.svg
+    rm -rf ~/.config/aurex-ui</code></pre>
+    <p>The last line removes your Aurex settings and chats too; leave it out
+    if you might come back. Claude Code stays in <code>~/.npm-global</code>;
+    remove it with
+    <code>npm uninstall -g --prefix ~/.npm-global @anthropic-ai/claude-code</code>
+    if you do not use it on its own.</p>
+    <h2 id="if-something-goes-wrong">If something goes wrong<a class="hash" href="#if-something-goes-wrong" aria-label="Link to this section">#</a></h2>
+    <ul>
+    <li><strong>"Aurex needs Python 3.12"</strong>: you are on an older or
+    newer system than Zorin OS 18 or Ubuntu 24.04.</li>
+    <li><strong>"already holds a full Aurex"</strong>: there is a hand-made
+    Aurex in <code>~/.local/share/aurex</code>. The installer stops rather
+    than overwrite it.</li>
+    <li><strong>The window does not open</strong>: run <code>aurex-ui</code>
+    in a terminal and read what it prints. That text, and what <strong>Check
+    everything</strong> on the Setup page says, is what to send when you ask
+    for help.</li>
+    </ul>
+  </article>
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#1-check-your-machine">1. Check your machine</a></li>
+      <li><a href="#2-download-it">2. Download it</a></li>
+      <li><a href="#3-run-the-installer">3. Run the installer</a></li>
+      <li><a href="#4-open-it">4. Open it</a></li>
+      <li><a href="#5-the-summon-bar-needs-xorg">5. The summon bar needs Xorg</a></li>
+      <li><a href="#6-shortcuts">6. Shortcuts</a></li>
+      <li><a href="#7-free-and-the-licence-key">7. Free, and the licence key</a></li>
+      <li><a href="#8-update-to-a-new-version">8. Update to a new version</a></li>
+      <li><a href="#9-remove-it">9. Remove it</a></li>
+      <li><a href="#if-something-goes-wrong">If something goes wrong</a></li>
+    </ul>
+  </nav>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="install-windows.html">Install on Windows</a>
+    <a href="install-linux.html">Install on Linux</a>
+    <a href="guide.html">The full guide</a>
+    <a href="faq.html">FAQ</a>
+    <a href="../PRIVACY.md">Privacy</a>
+    <a href="../LICENCE-AGREEMENT.md">Licence</a>
+    <a href="../NOTICES.md">Notices</a>
+    <a href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a>
+    <p class="made">Made by Hassan Riaz. Built on Claude Code.</p>
+  </div>
+</footer>
+
+</body>
+</html>

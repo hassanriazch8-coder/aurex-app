@@ -26,9 +26,14 @@ RELEASE = "https://github.com/hassanriazch8-coder/aurex-app/releases/latest"
 # slug -> (nav label, meta description, og image alt)
 PAGES = {
     "install-windows": (
-        "Install",
+        "Windows",
         "Step by step: download Aurex for Windows, what SmartScreen will say, "
         "what it asks for on first run, how long the one-time setup takes, and how to remove it.",
+    ),
+    "install-linux": (
+        "Linux",
+        "Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its "
+        "Setup page, switch on the screen features, and how to update or remove it.",
     ),
     "guide": (
         "Guide",
@@ -120,7 +125,8 @@ def shell(slug: str, title: str, desc: str, body: str, toc: str) -> str:
 
 <footer>
   <div class="wrap">
-    <a href="install-windows.html">Install guide</a>
+    <a href="install-windows.html">Install on Windows</a>
+    <a href="install-linux.html">Install on Linux</a>
     <a href="guide.html">The full guide</a>
     <a href="faq.html">FAQ</a>
     <a href="../PRIVACY.md">Privacy</a>

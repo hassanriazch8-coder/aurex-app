@@ -73,8 +73,9 @@ Check the file on VirusTotal if you would rather be sure.
 No. It is one file you run as yourself.
 
 **Does it install anything or change my system?**
-No. Nothing in Program Files, nothing in your startup, no services, no registry changes. Delete the exe and
-the program is gone.
+Very little. Nothing in Program Files and no services. It adds one entry to your sign-in, so it runs in the
+tray from the moment you sign in; turn that off in Task Manager, Startup apps. Quit it from the tray icon,
+delete the exe, and the program is gone.
 
 **Will it slow my machine down?**
 Eyes is the only part that works continuously, and it looks a few times a second at most and reads a window's

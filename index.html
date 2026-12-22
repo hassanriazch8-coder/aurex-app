@@ -47,7 +47,7 @@
         "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-workspace-chat-activity-proof.webp",
         "https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-automations-switches.webp"
       ],
-      "softwareVersion": "0.9.5",
+      "softwareVersion": "0.9.6",
       "description": "A desktop app that gives Claude hands on your own machine, memory of how you work and sight of your screen, so you stop writing prompts. It moves each job onto the cheapest model that can do it, so the Claude plan you already pay for goes further, and writes down every step so you can undo it. Built on Claude Code, running under your own Anthropic key.",
       "author": { "@type": "Person", "name": "Hassan Riaz" },
       "offers": [
@@ -77,7 +77,7 @@
         { "@type": "Question", "name": "Is it a subscription?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. $19, $59 or $149 a month, or ten months' price for a year. Stop whenever you like. A key is tied to your computers and checked on your machine, with no server involved, so the check still works with no internet. The free tier needs no card and no account at all, and stays free." } },
         { "@type": "Question", "name": "Does Flow work on Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, from 0.9.3. Turn on the Flow switch on the Automations page, or open Aurex Flow from the Start menu, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app. It runs as its own small program, so it keeps working with the window closed. It has passed end to end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed with a real microphone on a real PC." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, from 0.9.3. Turn on the Flow switch on the Automations page, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app. Flow is part of Aurex, and Aurex keeps running in the tray when you close its window, so Flow keeps working. It has passed end to end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed with a real microphone on a real PC." } },
         { "@type": "Question", "name": "Does it run on Windows?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Chat, files, the editor, memory, settings, Hands and Eyes are all tested on a real Windows desktop. The page lists exactly which parts have been tested on Windows and which are not ported yet." } }
       ]
@@ -443,15 +443,18 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       And it moves each job onto the cheapest model that can do it, so the plan you already pay for lasts.</p>
     <div class="cta">
       <a class="btn btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Windows<i aria-hidden="true">&darr;</i></a>
-      <a class="btn btn-ghost" href="docs/guide.html">Run it on Linux</a>
+      <a class="btn btn-ghost" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download for Linux</a>
     </div>
-    <p class="check"><span>Aurex-Setup-0.9.5.exe</span> <span>43.1 MB</span>
-      <span>SHA256 91172acd&hellip;a7db07c4eb30</span>
+    <p class="check"><span>Aurex-Setup-0.9.6.exe</span> <span>43.3 MB</span>
+      <span>SHA256 5cdbadca&hellip;8f95ff510</span>
       <a href="docs/install-windows.html">Unsigned, so Windows will warn you. Here is why.</a></p>
+    <p class="check"><span>Aurex-0.9.6-linux.run</span> <span>22.1 MB</span>
+      <span>SHA256 33852ce4&hellip;c83caff05</span>
+      <a href="docs/install-linux.html">One command to install. Here is how.</a></p>
     <p class="free"><b>Free to try.</b> Chat and your files, thirty answers a week. No card, no licence key
       and nothing to sign up for online. You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
-    <p class="honest"><b>Linux is the finished one.</b> Every part of Aurex works there today, but it is not
-      packaged yet, so you run it from source. Windows has the installer and is missing a few parts.
+    <p class="honest"><b>Linux is the finished one.</b> Every part of Aurex works there, and it now has its own
+      installer for Zorin OS and Ubuntu: one file, one command. Windows has the installer and is missing a few parts.
       <a href="#where">The table below says exactly which.</a></p>
   </div>
 
@@ -777,8 +780,8 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       on froze the keyboard for every application on the machine, not just Aurex. The cause was ours: a
       Windows low-level keyboard hook holds every keystroke on the machine until it hands it back, and Aurex
       was doing too much work inside it. Flow no longer uses that hook. It reads the keyboard through Windows
-      raw input, which only gets a copy of each key and never holds one back, and it runs as its own small
-      program beside the window. On the build machine we froze Aurex on purpose while typing went on in
+      raw input, which only gets a copy of each key and never holds one back, and since 0.9.6 it runs inside
+      Aurex itself, so it keeps working with the window closed. On the build machine we froze Aurex on purpose while typing went on in
       Notepad, then held Right Ctrl, played a spoken sentence into it, and the words were typed into Notepad.
       That machine has no microphone, so it is not yet confirmed with a real one on a real PC.</p>
     <p class="foot"><b>Why anything is Linux only:</b> Aurex was written on Linux as one GTK application.
@@ -787,7 +790,10 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       systemd service, PipeWire, or the system Python, has to be written a second time. That is the list
       above, and nothing else is behind it.</p>
     <p class="foot"><b>Windows:</b> 10 or 11, 64-bit. An installer, or the single .exe. &nbsp;&nbsp;
-      <b>Linux:</b> Zorin OS 18 or Ubuntu 24.04, 64-bit, Python 3.12. Installer not in this release yet.</p>
+      <b>Linux:</b> Zorin OS 18 or Ubuntu 24.04, 64-bit, Python 3.12. One installer file,
+      <a href="docs/install-linux.html">step by step here</a>. It carries the app, chat, files, the terminal and
+      the summon bar. The Eyes watcher, Flow, voice and Ears on Linux are their own background services and
+      still come from the source for now.</p>
   </div>
 </section>
 
@@ -912,9 +918,9 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           tied to your computers and checked on your machine, with no server involved, so the check still
           works with no internet. The free tier needs no card and no account at all, and stays free.</p></details>
       <details><summary>Does Flow work on Windows?</summary>
-        <p>Yes, from 0.9.3. Turn on the Flow switch on the Automations page, or open Aurex Flow from the
-          Start menu, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app.
-          It runs as its own small program, so it keeps working with the window closed. It has passed end to
+        <p>Yes, from 0.9.3. Turn on the Flow switch on the Automations page, then hold Right Ctrl and talk:
+          the words are typed wherever your cursor is, in any app. Flow is part of Aurex, and Aurex keeps
+          running in the tray when you close its window, so Flow keeps working. It has passed end to
           end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed
           with a real microphone on a real PC. The table above lists every other part.</p></details>
       <details><summary>Does it run on Windows?</summary>
@@ -946,7 +952,8 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
 
 <footer>
   <div class="wrap">
-    <a href="docs/install-windows.html">Install guide</a>
+    <a href="docs/install-windows.html">Install on Windows</a>
+    <a href="docs/install-linux.html">Install on Linux</a>
     <a href="docs/guide.html">The full guide</a>
     <a href="docs/faq.html">FAQ</a>
     <a href="PRIVACY.md">Privacy</a>

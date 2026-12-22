@@ -2,8 +2,10 @@
 
 Two ways: the installer, or the single file. The installer shows you the privacy notice and the licence,
 asks which permissions you are giving, and puts Aurex in your own user folder. Nothing goes into Program
-Files, nothing is added to your startup, and Uninstall takes it all out again. The single `Aurex.exe` is the
-same program with none of that: download, run, delete when you are done.
+Files, and Uninstall takes it all out again. The single `Aurex.exe` is the same program with none of that:
+download, run, delete when you are done. Either way Aurex adds one entry to your sign-in, so it is already
+running in the tray when you start the PC. Turn that off in Task Manager, **Startup apps**, if you would
+rather open it yourself.
 
 **Time: about ten minutes, most of it downloads.**
 
@@ -48,7 +50,9 @@ quick after that. It opens on its **Setup** page.
 Work down that page:
 
 1. **Your machine code.** The first card shows a code like `AX-4GQ7-K2M9`. You only need it to buy a plan.
-   Without a key, Aurex runs free: chat and your files, thirty answers a week.
+   Without a key, Aurex runs free: chat and your files, thirty answers a week. When those are used up, or
+   when a subscription key's month ends, Aurex stops and asks for a key: send it the machine code and paste
+   the key you get back into the box it shows.
 2. **Your work folder.** Pick the one folder Aurex is allowed to read and write. It cannot touch anything
    outside it. Choose a real project folder, not your whole drive.
 3. **Claude Code.** Press **Install Claude Code**. Aurex thinks by driving Claude Code and cannot do
@@ -71,13 +75,28 @@ They need Whisper on your PC, which is a one-time 350 MB download:
 1. Setup page, **Install speech**. The button counts as it downloads.
 2. For voice notes that are not wav, mp3, flac or ogg (a WhatsApp note is Opus), also press
    **Install ffmpeg**. That is 119 MB and only Ears needs it.
-3. Automations page, turn **Flow** on, or open **Aurex Flow** from the Start menu. Off closes the
-   microphone again. Flow runs as its own small program, so it keeps working with the Aurex window
-   closed, and starts again when you sign in until you turn it off.
+3. Automations page, turn **Flow** on. Off closes the microphone again. Flow is part of Aurex, so it
+   keeps working with the window closed, and comes back with Aurex when you sign in until you turn it off.
 4. Open Notepad, hold Right Ctrl, say a sentence, let go.
 
 Urdu and mixed speech come out as English in Flow. Ears keeps a note in the language it was said in.
 Meetings record your microphone and what the computer plays, and are not yet confirmed on a real PC.
+
+### Closing and opening Aurex
+
+Closing the window does not stop Aurex. It hides the window and keeps Eyes, Flow, meetings and the phone
+link running, the way a messaging app does. The Aurex icon by the clock shows it is still on.
+
+- **Ctrl+Alt+O**, or a click on the tray icon, opens the window again.
+- Right-click the tray icon and pick **Quit Aurex** to stop all of it.
+- **Ctrl+Alt+Space** from any app brings up the summon bar: a small Aurex over the app you are in, with that
+  window attached so you can ask about it or tell Aurex what to do. **Esc** closes it, the **x** leaves the
+  window out, and **Open in Aurex** carries the chat on in the main window. Windows on Eyes' private list
+  are never attached.
+- Every shortcut can be changed on **Settings, Shortcuts**: press Change, then the keys you want.
+- Aurex's notifications show in the corner of the screen and stay in the notification centre: a reply
+  that finished while you were in another app, a question waiting for your OK, what Flow heard, and Hands
+  starting or stopping. If you see none, check that Windows notifications are on and Focus is off.
 Aurex's own speaking voice and listening to what Chrome plays are Linux only for now, and the app says so
 rather than half-working.
 
@@ -138,9 +157,11 @@ Check the work folder on the Setup page. Aurex can only read and write inside th
 ## Uninstalling
 
 If you used the installer: Settings, Apps, find **Aurex**, Uninstall. Or run `unins000.exe` from the folder
-it installed into. That takes out the program, the Start menu entry and the shortcuts.
+it installed into. That takes out the program, the Start menu entry, the shortcuts and the sign-in entry.
 
-If you used the single file: delete `Aurex.exe`. That is the program gone.
+If you used the single file: right-click the tray icon, **Quit Aurex**, then delete `Aurex.exe`. That is the
+program gone. Turn its line off in Task Manager, **Startup apps**, too, or Windows keeps looking for it at
+sign-in.
 
 Either way, the settings and notes are kept, in case you come back. To remove those as well, delete these
 folders:

@@ -27,7 +27,7 @@ Windows | Aurex">
  "headline":"How to install Aurex on\nWindows","description":"Step by step: download Aurex for Windows, what SmartScreen will say, what it asks for on first run, how long the one-time setup takes, and how to remove it.",
  "url":"https://hassanriazch8-coder.github.io/aurex-app/docs/install-windows.html",
  "author":{"@type":"Person","name":"Hassan Riaz"},
- "dateModified":"2026-12-21",
+ "dateModified":"2026-12-22",
  "about":{"@type":"SoftwareApplication","name":"Aurex","operatingSystem":"Windows 10, Windows 11, Linux"},
  "isPartOf":{"@type":"WebSite","name":"Aurex","url":"https://hassanriazch8-coder.github.io/aurex-app/"}}
 </script>
@@ -38,7 +38,8 @@ Windows | Aurex">
   <div class="wrap">
     <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
     <nav>
-      <a class="here" href="install-windows.html">Install</a>
+      <a class="here" href="install-windows.html">Windows</a>
+      <a href="install-linux.html">Linux</a>
       <a href="guide.html">Guide</a>
       <a href="faq.html">FAQ</a>
       <a class="btn-go" href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">Download</a>
@@ -53,9 +54,12 @@ Windows | Aurex">
     <p>Two ways: the installer, or the single file. The installer shows you
     the privacy notice and the licence, asks which permissions you are
     giving, and puts Aurex in your own user folder. Nothing goes into
-    Program Files, nothing is added to your startup, and Uninstall takes it
-    all out again. The single <code>Aurex.exe</code> is the same program
-    with none of that: download, run, delete when you are done.</p>
+    Program Files, and Uninstall takes it all out again. The single
+    <code>Aurex.exe</code> is the same program with none of that: download,
+    run, delete when you are done. Either way Aurex adds one entry to your
+    sign-in, so it is already running in the tray when you start the PC.
+    Turn that off in Task Manager, <strong>Startup apps</strong>, if you
+    would rather open it yourself.</p>
     <p><strong>Time: about ten minutes, most of it downloads.</strong></p>
     <h2 id="1-check-your-machine">1. Check your machine<a class="hash" href="#1-check-your-machine" aria-label="Link to this section">#</a></h2>
     <ul>
@@ -102,7 +106,10 @@ Windows | Aurex">
     <ol type="1">
     <li><strong>Your machine code.</strong> The first card shows a code like
     <code>AX-4GQ7-K2M9</code>. You only need it to buy a plan. Without a
-    key, Aurex runs free: chat and your files, thirty answers a week.</li>
+    key, Aurex runs free: chat and your files, thirty answers a week. When
+    those are used up, or when a subscription key's month ends, Aurex stops
+    and asks for a key: send it the machine code and paste the key you get
+    back into the box it shows.</li>
     <li><strong>Your work folder.</strong> Pick the one folder Aurex is
     allowed to read and write. It cannot touch anything outside it. Choose a
     real project folder, not your whole drive.</li>
@@ -135,18 +142,40 @@ Windows | Aurex">
     <li>For voice notes that are not wav, mp3, flac or ogg (a WhatsApp note
     is Opus), also press <strong>Install ffmpeg</strong>. That is 119 MB and
     only Ears needs it.</li>
-    <li>Automations page, turn <strong>Flow</strong> on, or open
-    <strong>Aurex Flow</strong> from the Start menu. Off closes the
-    microphone again. Flow runs as its own small program, so it keeps
-    working with the Aurex window closed, and starts again when you sign in
-    until you turn it off.</li>
+    <li>Automations page, turn <strong>Flow</strong> on. Off closes the
+    microphone again. Flow is part of Aurex, so it keeps working with the
+    window closed, and comes back with Aurex when you sign in until you turn
+    it off.</li>
     <li>Open Notepad, hold Right Ctrl, say a sentence, let go.</li>
     </ol>
     <p>Urdu and mixed speech come out as English in Flow. Ears keeps a note
     in the language it was said in. Meetings record your microphone and what
-    the computer plays, and are not yet confirmed on a real PC. Aurex's own
-    speaking voice and listening to what Chrome plays are Linux only for
-    now, and the app says so rather than half-working.</p>
+    the computer plays, and are not yet confirmed on a real PC.</p>
+    <h3 id="closing-and-opening-aurex">Closing and opening Aurex<a class="hash" href="#closing-and-opening-aurex" aria-label="Link to this section">#</a></h3>
+    <p>Closing the window does not stop Aurex. It hides the window and keeps
+    Eyes, Flow, meetings and the phone link running, the way a messaging app
+    does. The Aurex icon by the clock shows it is still on.</p>
+    <ul>
+    <li><strong>Ctrl+Alt+O</strong>, or a click on the tray icon, opens the
+    window again.</li>
+    <li>Right-click the tray icon and pick <strong>Quit Aurex</strong> to
+    stop all of it.</li>
+    <li><strong>Ctrl+Alt+Space</strong> from any app brings up the summon
+    bar: a small Aurex over the app you are in, with that window attached so
+    you can ask about it or tell Aurex what to do. <strong>Esc</strong>
+    closes it, the <strong>x</strong> leaves the window out, and
+    <strong>Open in Aurex</strong> carries the chat on in the main window.
+    Windows on Eyes' private list are never attached.</li>
+    <li>Every shortcut can be changed on <strong>Settings,
+    Shortcuts</strong>: press Change, then the keys you want.</li>
+    <li>Aurex's notifications show in the corner of the screen and stay in
+    the notification centre: a reply that finished while you were in another
+    app, a question waiting for your OK, what Flow heard, and Hands starting
+    or stopping. If you see none, check that Windows notifications are on
+    and Focus is off. Aurex's own speaking voice and listening to what
+    Chrome plays are Linux only for now, and the app says so rather than
+    half-working.</li>
+    </ul>
     <h2 id="5-getting-an-anthropic-key">5. Getting an Anthropic key<a class="hash" href="#5-getting-an-anthropic-key" aria-label="Link to this section">#</a></h2>
     <p>If you already pay for Claude, sign in on the Setup page instead and
     skip this.</p>
@@ -199,9 +228,11 @@ Windows | Aurex">
     <p>If you used the installer: Settings, Apps, find
     <strong>Aurex</strong>, Uninstall. Or run <code>unins000.exe</code> from
     the folder it installed into. That takes out the program, the Start menu
-    entry and the shortcuts.</p>
-    <p>If you used the single file: delete <code>Aurex.exe</code>. That is
-    the program gone.</p>
+    entry, the shortcuts and the sign-in entry.</p>
+    <p>If you used the single file: right-click the tray icon, <strong>Quit
+    Aurex</strong>, then delete <code>Aurex.exe</code>. That is the program
+    gone. Turn its line off in Task Manager, <strong>Startup apps</strong>,
+    too, or Windows keeps looking for it at sign-in.</p>
     <p>Either way, the settings and notes are kept, in case you come back.
     To remove those as well, delete these folders:</p>
     <pre><code>%LOCALAPPDATA%\Aurex
@@ -237,7 +268,8 @@ you. This is expected</a></li>
 
 <footer>
   <div class="wrap">
-    <a href="install-windows.html">Install guide</a>
+    <a href="install-windows.html">Install on Windows</a>
+    <a href="install-linux.html">Install on Linux</a>
     <a href="guide.html">The full guide</a>
     <a href="faq.html">FAQ</a>
     <a href="../PRIVACY.md">Privacy</a>
