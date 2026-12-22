@@ -60,6 +60,13 @@ jobs:
           python -I eyes/eyes_win.py --check
           if ($LASTEXITCODE -ne 0) { Write-Error "Eyes does not work on Windows"; exit 1 }
 
+      # Aurex stays in the tray when its window is closed, and shows every notice there (its own, Flow's, Hands').
+      - name: The tray icon and Windows notifications
+        shell: pwsh
+        run: |
+          python -I ui-app/tests/tray_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "the tray icon or its notifications do not work"; exit 1 }
+
       - name: Flow's microphone and key watcher load and stop cleanly
         shell: pwsh
         run: |
@@ -76,6 +83,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Error "Flow does not work end to end on Windows"; exit 1 }
 
       - name: The Google connection sets itself up on Windows and offers Google's sign-in
+        if: ${{ !cancelled() }}
         shell: pwsh
         timeout-minutes: 15
         run: |
@@ -85,6 +93,7 @@ jobs:
       # After the Google check, so its connection is in the list too. Claude Code is the copy inside the Agent SDK
       # package, which Aurex finds the same way (firstrun._claude_cli) when nothing else is installed.
       - name: The apps Aurex adds connect on Windows
+        if: ${{ !cancelled() }}
         shell: pwsh
         timeout-minutes: 15
         run: |
