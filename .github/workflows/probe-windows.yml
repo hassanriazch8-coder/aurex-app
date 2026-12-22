@@ -1,0 +1,71 @@
+name: probe-windows
+
+# A few minutes on a real Windows desktop with a released Aurex.exe: start it the way a person does, then
+# list every process it started and every window on screen. Used to see what a tester sees, without a
+# 45-minute compile. By hand only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "release tag to probe, e.g. v0.9.5"
+        required: true
+        default: "v0.9.5"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the released exe
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download ${{ inputs.tag }} -R ${{ github.repository }} -p Aurex.exe -D $env:RUNNER_TEMP
+          Get-Item "$env:RUNNER_TEMP\Aurex.exe" | Format-List Name, Length
+
+      - name: Claude Code, the way a tester has it
+        shell: pwsh
+        run: |
+          npm install -g @anthropic-ai/claude-code 2>&1 | Select-Object -Last 3
+          Get-Command claude -ErrorAction SilentlyContinue | Format-List Source
+
+      - name: Start Aurex like a person, then look
+        shell: pwsh
+        run: |
+          Add-Type @"
+          using System; using System.Text; using System.Runtime.InteropServices;
+          public class W {
+            public delegate bool P(IntPtr h, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool EnumWindows(P p, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+          }
+          "@
+          $p = Start-Process -FilePath "$env:RUNNER_TEMP\Aurex.exe" -PassThru
+          Write-Host "started pid $($p.Id)"
+          foreach ($wait in 20, 25, 30) {
+            Start-Sleep $wait
+            Write-Host "==== processes, $wait s later"
+            Get-CimInstance Win32_Process |
+              Where-Object { $_.Name -match 'aurex|claude|node|conhost|openconsole|windowsterminal|cmd|msedgewebview2|bash' } |
+              ForEach-Object { "{0,-24} pid {1,-6} parent {2,-6} {3}" -f $_.Name, $_.ProcessId, $_.ParentProcessId, (($_.CommandLine -replace '\s+', ' ') + '').Substring(0, [Math]::Min(170, (($_.CommandLine + '').Length))) }
+            Write-Host "==== visible windows"
+            [W]::EnumWindows({ param($h, $l)
+              if ([W]::IsWindowVisible($h)) {
+                $t = New-Object Text.StringBuilder 256; $c = New-Object Text.StringBuilder 256; $id = 0
+                [void][W]::GetWindowText($h, $t, 256); [void][W]::GetClassName($h, $c, 256); [void][W]::GetWindowThreadProcessId($h, [ref]$id)
+                if ($t.Length -gt 0) { Write-Host ("{0,-40} class {1,-36} pid {2}" -f $t, $c, $id) }
+              }
+              return $true }, [IntPtr]::Zero) | Out-Null
+          }
+          Write-Host "==== startup trail"
+          $log = Join-Path $env:LOCALAPPDATA "Aurex\aurex-startup.log"
+          if (Test-Path $log) { Get-Content $log -Tail 40 }
+          Get-Process | Where-Object { $_.Name -match 'aurex|claude' } | Stop-Process -Force -ErrorAction SilentlyContinue
