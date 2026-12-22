@@ -153,7 +153,7 @@ jobs:
           --include-module=clients --include-module=billing --include-module=analytics
           --include-module=assets --include-module=aurex_mail --include-module=aurex_gateway
           --include-module=zbook
-          --include-module=flow_host --include-module=commands
+          --include-module=flow_host --include-module=commands --include-module=mcp.client.stdio
           --include-module=wave --include-module=winsound --include-module=secrets --include-module=struct
           --include-module=queue --include-module=difflib --include-module=zipfile --include-module=numpy
           --include-module=argparse --include-module=atexit --include-module=math --include-module=random --include-module=shlex --include-module=signal --include-module=socket --include-module=ctypes.wintypes --include-module=glob --include-module=datetime --include-module=collections
