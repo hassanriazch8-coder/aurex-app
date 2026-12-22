@@ -1,0 +1,124 @@
+# Builds the Aurex package for Linux (Zorin OS 18, Ubuntu 24.04) and proves it on a clean machine: the
+# self-installing .run is built from the private repo the same way the Windows exe is (read-only deploy key,
+# scrubbed, leak-scanned, compiled), then installed for real on a fresh Ubuntu 24.04 runner, opened on a
+# virtual screen, and photographed. The picture and the .run are kept for one day.
+#
+# Start one with:  gh workflow run build-linux.yml -R hassanriazch8-coder/aurex-app -f version=0.9.6
+name: build-linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "version number for the package"
+        required: true
+        default: "0.9.6"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hassanriazch8-coder/aurex
+          ssh-key: ${{ secrets.AUREX_SRC_KEY }}
+          persist-credentials: false
+
+      - name: Mask private names in this log
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          words = {"Hassan", "Riaz"}
+          for ln in Path("learn/denylist.txt").read_text(encoding="utf-8").splitlines():
+              ln = ln.strip()
+              if ln and not ln.startswith("#") and len(ln) > 2:
+                  words.add(ln)
+          for w in sorted(words, key=len, reverse=True):
+              for v in {w, w.lower(), w.upper(), w.title()}:
+                  print("::add-mask::" + v)
+          print(f"{len(words)} names masked")
+          PY
+
+      - name: What the build and its own tests need
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb xdotool imagemagick x11-utils
+          python3 --version
+
+      - name: Fetch the editor and the terminal
+        shell: bash
+        working-directory: ui-app
+        run: |
+          set -e
+          mkdir -p vendor/monaco vendor/xterm tmpv && cd tmpv
+          npm pack monaco-editor@0.58.0 @xterm/xterm@6.0.0 @xterm/addon-fit@0.11.0
+          for t in *.tgz; do mkdir -p "x_$t" && tar xzf "$t" -C "x_$t"; done
+          cp -r x_monaco-editor-0.58.0.tgz/package/min/vs ../vendor/monaco/vs
+          cp x_xterm-xterm-6.0.0.tgz/package/lib/xterm.js ../vendor/xterm/xterm.js
+          cp x_xterm-xterm-6.0.0.tgz/package/css/xterm.css ../vendor/xterm/xterm.css
+          cp x_xterm-addon-fit-0.11.0.tgz/package/lib/addon-fit.js ../vendor/xterm/addon-fit.js
+          cd .. && rm -rf tmpv
+          # the four files the pages actually ask for by name, so a changed package layout fails here and
+          # not silently at the first click on the editor
+          for f in vendor/monaco/vs/loader.js vendor/xterm/xterm.js vendor/xterm/xterm.css vendor/xterm/addon-fit.js; do
+            test -s "$f" || { echo "missing after fetch: $f"; exit 1; }
+          done
+          echo "editor and terminal in place"
+
+      - name: Build the package (scrubbed, leak-scanned, compiled, then opened and tested)
+        run: |
+          mkdir -p out
+          xvfb-run -a python3 -I app-package/build.py --out out 2>&1 | tee build.log
+          test "${PIPESTATUS[0]}" -eq 0
+          ls -la out
+          f=$(ls out/aurex-app_v*.run | head -1)
+          mv "$f" "out/Aurex-${{ inputs.version }}-linux.run"
+          sha256sum out/*.run
+
+      # A real install on a machine that has never seen Aurex: real apt, real Node and Claude Code from npm,
+      # the real venv. The runner's sudo needs no password, which is the only thing a person does differently.
+      - name: Install it for real on a clean Ubuntu 24.04
+        run: |
+          bash out/Aurex-${{ inputs.version }}-linux.run 2>&1 | tee install.log
+          test "${PIPESTATUS[0]}" -eq 0
+          grep -q "The Aurex app is installed" install.log
+          test -x "$HOME/.local/bin/aurex-ui"
+          test -f "$HOME/.local/share/applications/aurex-app.desktop"
+          "$HOME/.npm-global/bin/claude" --version
+
+      - name: Open it from the menu entry's command, on a screen
+        run: |
+          export DISPLAY=:91
+          Xvfb :91 -screen 0 1600x1000x24 &
+          sleep 2
+          "$HOME/.local/bin/aurex-ui" > app.log 2>&1 &
+          APP=$!
+          for i in $(seq 1 60); do
+            sleep 1
+            if xdotool search --class aurex >/dev/null 2>&1; then break; fi
+          done
+          sleep 15                                   # let the page load and Setup draw
+          import -window root aurex-linux.png
+          if ! kill -0 $APP 2>/dev/null; then echo "the app is gone"; cat app.log; exit 1; fi
+          xdotool search --class aurex | head -3
+          xdotool search --class aurex >/dev/null || { echo "no Aurex window"; cat app.log; exit 1; }
+          echo "---- app log ----"; cat app.log | tail -40
+          if grep -E "Traceback|Error" app.log | grep -v -E "Gdk-CRITICAL|libEGL|MESA|dbind" ; then echo "errors in the app log"; exit 1; fi
+          kill $APP || true
+          echo "Aurex opened its window on a clean Ubuntu 24.04"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: aurex-linux-${{ inputs.version }}
+          retention-days: 1
+          path: |
+            out/*.run
+            aurex-linux.png
+            app.log
+            install.log
