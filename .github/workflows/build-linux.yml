@@ -47,7 +47,7 @@ jobs:
       - name: What the build and its own tests need
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb xdotool imagemagick x11-utils
+          sudo apt-get install -y -q python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb xdotool imagemagick python3-pil dbus-x11 x11-utils
           python3 --version
 
       - name: Fetch the editor and the terminal
@@ -96,19 +96,28 @@ jobs:
           export DISPLAY=:91
           Xvfb :91 -screen 0 1600x1000x24 &
           sleep 2
-          "$HOME/.local/bin/aurex-ui" > app.log 2>&1 &
+          # A desktop session always has its own session bus; the runner has none, and without one the page stays black.
+          dbus-run-session -- "$HOME/.local/bin/aurex-ui" > app.log 2>&1 &
           APP=$!
           for i in $(seq 1 60); do
             sleep 1
             if xdotool search --class aurex >/dev/null 2>&1; then break; fi
           done
-          sleep 15                                   # let the page load and Setup draw
-          import -window root aurex-linux.png
+          drawn=0
+          for i in $(seq 1 24); do                   # wait until the Setup page is really drawn, up to 2 minutes
+            sleep 5
+            import -display :91 -window root aurex-linux.png
+            n=$(python3 -c "from PIL import Image; im=Image.open('aurex-linux.png').convert('RGB'); print(len(im.getcolors(1<<22) or []))" 2>/dev/null || echo 0)
+            echo "colours on screen: $n"
+            if [ "$n" -gt 200 ]; then drawn=1; break; fi
+          done
           if ! kill -0 $APP 2>/dev/null; then echo "the app is gone"; cat app.log; exit 1; fi
           xdotool search --class aurex | head -3
           xdotool search --class aurex >/dev/null || { echo "no Aurex window"; cat app.log; exit 1; }
-          echo "---- app log ----"; cat app.log | tail -40
-          if grep -E "Traceback|Error" app.log | grep -v -E "Gdk-CRITICAL|libEGL|MESA|dbind" ; then echo "errors in the app log"; exit 1; fi
+          echo "---- app log ----"; grep -v "^dbus-daemon\|^dbus\[" app.log | tail -40
+          [ "$drawn" = 1 ] || { echo "the window never drew its page"; exit 1; }
+          if grep -E "unavailable" app.log; then echo "a part of Aurex did not load"; exit 1; fi
+          if grep -E "Traceback|Error" app.log | grep -v -E "Gdk-CRITICAL|libEGL|MESA|dbind|dbus|fuse|portal" ; then echo "errors in the app log"; exit 1; fi
           kill $APP || true
           echo "Aurex opened its window on a clean Ubuntu 24.04"
 
