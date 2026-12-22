@@ -81,3 +81,12 @@ jobs:
         run: |
           python -I ui-app/tests/google_win_check.py
           if ($LASTEXITCODE -ne 0) { Write-Error "the Google connection does not set up on Windows"; exit 1 }
+
+      # After the Google check, so its connection is in the list too. Claude Code is the copy inside the Agent SDK
+      # package, which Aurex finds the same way (firstrun._claude_cli) when nothing else is installed.
+      - name: The apps Aurex adds connect on Windows
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python -I ui-app/tests/connectors_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "the apps Aurex adds do not all connect on Windows"; exit 1 }
