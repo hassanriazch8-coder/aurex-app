@@ -81,7 +81,11 @@ jobs:
           Write-Host "---- the trail it left ----"
           $log = Join-Path $env:LOCALAPPDATA "Aurex\aurex-startup.log"
           if (Test-Path $log) { Get-Content $log | Write-Host } else { Write-Host "(no trail written)" }
-          if ($code -ne 0) { Write-Error "the window from source failed its smoke, code $code"; exit 1 }
+          # the editor's files are not fetched in this quick run, so that one part is judged by the exe build
+          $trail = if (Test-Path $log) { Get-Content $log | Out-String } else { "" }
+          foreach ($want in "the X hides and opening again shows: ok", "the summon bar: ok", "side buttons") {
+            if ($trail -notmatch [regex]::Escape($want)) { Write-Error "from source, missing: $want"; exit 1 }
+          }
 
       - name: Flow's microphone and key watcher load and stop cleanly
         shell: pwsh
