@@ -19,7 +19,7 @@ removing it is four commands.
 ## 2. Download it
 
 Go to [the latest release](https://github.com/hassanriazch8-coder/aurex-app/releases/latest) and download the
-file that ends `-linux.run`, for example `Aurex-0.9.6-linux.run`. The number is the version, so it changes.
+file that ends `-linux.run`, for example `Aurex-0.9.7-linux.run`. The number is the version, so it changes.
 
 To check the file is the one we built, compare its fingerprint with the one on the release page:
 
