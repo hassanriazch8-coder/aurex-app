@@ -7,6 +7,15 @@ name: windows-flow
 
 on:
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "branch of the private repo to test"
+        required: false
+        default: "main"
+      extra:
+        description: "one more check to run at the end, e.g. python -I ui-app/tests/teach_win_check.py"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -19,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: hassanriazch8-coder/aurex
+          ref: ${{ inputs.ref || 'main' }}
           ssh-key: ${{ secrets.AUREX_SRC_KEY }}
           persist-credentials: false
 
@@ -123,3 +133,13 @@ jobs:
         run: |
           python -I ui-app/tests/connectors_win_check.py
           if ($LASTEXITCODE -ne 0) { Write-Error "the apps Aurex adds do not all connect on Windows"; exit 1 }
+
+      - name: Extra check for this branch
+        if: ${{ !cancelled() && inputs.extra != '' }}
+        shell: pwsh
+        timeout-minutes: 15
+        env:
+          EXTRA: ${{ inputs.extra }}
+        run: |
+          Invoke-Expression $env:EXTRA
+          if ($LASTEXITCODE -ne 0) { Write-Error "the extra check failed"; exit 1 }
