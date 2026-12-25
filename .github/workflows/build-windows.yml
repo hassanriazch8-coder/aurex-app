@@ -170,6 +170,7 @@ jobs:
           --include-data-files=../voice/flow_win.py=voice/flow_win.py
           --include-data-files=../voice/speech_win.py=voice/speech_win.py
           --include-data-files=../voice/wasapi_win.py=voice/wasapi_win.py
+          --include-data-files=../voice/talk.py=voice/talk.py
           --include-data-dir=../legal=legal
           --include-data-files=../bin/usage-report=bin/usage-report
           --include-data-files=licence.py=licence.py
