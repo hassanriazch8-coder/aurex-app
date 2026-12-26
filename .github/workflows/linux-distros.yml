@@ -33,6 +33,8 @@ jobs:
     container: quay.io/pypa/manylinux_2_28_${{ matrix.arch }}
     timeout-minutes: 120
     steps:
+      - name: ssh, so the private repo can be checked out
+        run: dnf install -y -q openssh-clients
       - uses: actions/checkout@v4
         with:
           repository: hassanriazch8-coder/aurex
