@@ -1,0 +1,121 @@
+# The Linux package on many Linuxes: built once per processor on old glibc for Python 3.10 to 3.14 (one .run
+# for Ubuntu 22.04 and Debian 12 as well as Fedora, Arch and openSUSE), then installed as a normal user inside
+# clean containers of each distro, opened on a virtual screen with a session bus, and every part checked:
+# the page draws, the log has no tracebacks, aurex-check reports each part, the commands answer, speech and
+# voice install from their pinned lists and hear a spoken line, and the uninstaller removes everything.
+# The code stays in the private repo: it is pulled with the read-only deploy key, private names masked.
+#
+#   gh workflow run linux-distros.yml -R hassanriazch8-coder/aurex-app -f ref=qa/linux-all
+name: linux-distros
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "branch of the private repo to build and test"
+        required: false
+        default: "qa/linux-all"
+      version:
+        description: "version stamped into the test package"
+        required: false
+        default: "0.9.99"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64]
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    container: quay.io/pypa/manylinux_2_28_${{ matrix.arch }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hassanriazch8-coder/aurex
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.AUREX_SRC_KEY }}
+          persist-credentials: false
+      - name: Mask private names in this log
+        run: |
+          /opt/python/cp312-cp312/bin/python - <<'PY'
+          from pathlib import Path
+          words = {"Hassan", "Riaz"}
+          for ln in Path("learn/denylist.txt").read_text(encoding="utf-8").splitlines():
+              ln = ln.strip()
+              if ln and not ln.startswith("#") and len(ln) > 2:
+                  words.add(ln)
+          for w in sorted(words, key=len, reverse=True):
+              for v in {w, w.lower(), w.upper(), w.title()}:
+                  print("::add-mask::" + v)
+          print(f"{len(words)} names masked")
+          PY
+      - name: Build for Python 3.10 to 3.14 (scrubbed, leak-scanned, compiled)
+        run: bash app-package/ci_build.sh "${{ inputs.version }}" 2>&1 | tee build.log; test "${PIPESTATUS[0]}" -eq 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: run-${{ matrix.arch }}
+          retention-days: 2
+          path: |
+            out/*.run
+            out/SHA256SUMS
+
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: "ubuntu:24.04", arch: x86_64, flags: "--voice --wayland" }
+          - { image: "ubuntu:22.04", arch: x86_64, flags: "--speech" }
+          - { image: "debian:12", arch: x86_64, flags: "--speech" }
+          - { image: "fedora:latest", arch: x86_64, flags: "--voice" }
+          - { image: "archlinux:latest", arch: x86_64, flags: "--speech" }
+          - { image: "opensuse/tumbleweed", arch: x86_64, flags: "--speech" }
+          - { image: "ubuntu:24.04", arch: aarch64, flags: "--speech" }
+          - { image: "fedora:latest", arch: aarch64, flags: "" }
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    container:
+      image: ${{ matrix.image }}
+      options: --shm-size=1g
+    timeout-minutes: 60
+    steps:
+      - name: Git and ssh, so the private test script can be checked out
+        run: |
+          if command -v apt-get >/dev/null; then apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q git openssh-client ca-certificates
+          elif command -v dnf >/dev/null; then dnf install -y -q git-core openssh-clients
+          elif command -v pacman >/dev/null; then pacman -Syu --noconfirm --needed git openssh
+          elif command -v zypper >/dev/null; then zypper -n -q install git-core openssh-clients tar gzip; fi
+      - uses: actions/checkout@v4
+        with:
+          repository: hassanriazch8-coder/aurex
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.AUREX_SRC_KEY }}
+          persist-credentials: false
+          sparse-checkout: |
+            app-package/test_distro.sh
+            learn/denylist.txt
+          sparse-checkout-cone-mode: false
+      - name: Mask private names in this log
+        shell: bash
+        run: |
+          echo "::add-mask::Hassan"; echo "::add-mask::hassan"; echo "::add-mask::Riaz"; echo "::add-mask::riaz"
+          grep -v '^#' learn/denylist.txt | while read -r w; do [ ${#w} -gt 2 ] && echo "::add-mask::$w"; done; true
+      - uses: actions/download-artifact@v4
+        with:
+          name: run-${{ matrix.arch }}
+          path: pkg
+      - name: Install as a user and check every part
+        shell: bash
+        run: |
+          cd pkg && sha256sum -c SHA256SUMS && cd ..
+          bash app-package/test_distro.sh pkg/Aurex-*-linux-${{ matrix.arch }}.run ${{ matrix.flags }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: result-${{ matrix.arch }}-${{ strategy.job-index }}
+          retention-days: 3
+          path: /tmp/aurex-ci
