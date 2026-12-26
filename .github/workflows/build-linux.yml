@@ -80,16 +80,16 @@ jobs:
           mv "$f" "out/Aurex-${{ inputs.version }}-linux.run"
           sha256sum out/*.run
 
-      # A real install on a machine that has never seen Aurex: real apt, real Node and Claude Code from npm,
+      # A real install on a machine that has never seen Aurex: real apt, Claude Code from the pinned SDK,
       # the real venv. The runner's sudo needs no password, which is the only thing a person does differently.
       - name: Install it for real on a clean Ubuntu 24.04
         run: |
-          bash out/Aurex-${{ inputs.version }}-linux.run 2>&1 | tee install.log
+          bash out/Aurex-${{ inputs.version }}-linux.run --deps 2>&1 | tee install.log
           test "${PIPESTATUS[0]}" -eq 0
           grep -q "The Aurex app is installed" install.log
           test -x "$HOME/.local/bin/aurex-ui"
           test -f "$HOME/.local/share/applications/aurex-app.desktop"
-          "$HOME/.npm-global/bin/claude" --version
+          "$HOME"/.venvs/aurex-ui/lib/python3*/site-packages/claude_agent_sdk/_bundled/claude --version
 
       - name: Open it from the menu entry's command, on a screen
         run: |
