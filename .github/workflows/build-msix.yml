@@ -34,6 +34,10 @@ on:
         description: "Package/Properties/PublisherDisplayName from Partner Center (blank: repo variable)"
         required: false
         default: ""
+      exe_run:
+        description: "take Aurex.exe from this earlier build-msix or build-windows run instead of building (artifacts last 1 day)"
+        required: false
+        default: ""
       wack:
         description: "run the Windows App Certification Kit too (slow)"
         type: boolean
@@ -42,9 +46,11 @@ on:
 
 permissions:
   contents: read
+  actions: read     # to take Aurex.exe from an earlier run (exe_run)
 
 jobs:
   exe:
+    if: ${{ inputs.exe_run == '' }}
     uses: ./.github/workflows/build-windows.yml
     with:
       version: ${{ inputs.version }}
@@ -53,6 +59,7 @@ jobs:
 
   msix:
     needs: exe
+    if: ${{ !cancelled() && (needs.exe.result == 'success' || needs.exe.result == 'skipped') }}
     runs-on: windows-latest
     timeout-minutes: 75
     env:
@@ -95,6 +102,8 @@ jobs:
         with:
           name: Aurex-windows
           path: dist
+          run-id: ${{ inputs.exe_run || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Lay out and pack the msix
         shell: pwsh
