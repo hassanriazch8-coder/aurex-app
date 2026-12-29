@@ -95,8 +95,8 @@ Aurex is not for anyone under 18.
 On Linux, delete `~/.config/aurex-ui`, `~/.local/share/aurex`, `~/.local/state/aurex`, `~/.venvs/aurex-ui`
 and your work folder. On Windows, uninstall Aurex, then delete `.config\aurex-ui`, `.local\share\aurex` and
 `.local\state\aurex` in your user folder, `%LOCALAPPDATA%\Aurex`, `%LOCALAPPDATA%\aurex-ui` and your work
-folder. The Microsoft Store copy keeps its `%LOCALAPPDATA%` files inside its own package folder, and Windows
-deletes those when you uninstall it. That is all of it. There is nothing of yours anywhere else to delete.
+folder. The Microsoft Store copy keeps those `%LOCALAPPDATA%` files in `.local\share\aurex\local` in your
+user folder instead. That is all of it. There is nothing of yours anywhere else to delete.
 
 ## Changes
 
