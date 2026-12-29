@@ -134,6 +134,16 @@ jobs:
           python -I ui-app/tests/connectors_win_check.py
           if ($LASTEXITCODE -ne 0) { Write-Error "the apps Aurex adds do not all connect on Windows"; exit 1 }
 
+      # Any AI, not only Claude Code: keys in Windows Credential Manager, Aurex installing OpenCode with no Node,
+      # and chats on OpenCode and on an API key against a pretend AI on 127.0.0.1 (no real AI is called).
+      - name: The AI engines on Windows (Credential Manager, OpenCode, API keys)
+        if: ${{ !cancelled() && hashFiles('ui-app/engines.py') != '' }}
+        shell: pwsh
+        timeout-minutes: 20
+        run: |
+          python -I ui-app/tests/engines_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "the AI engines do not work on Windows"; exit 1 }
+
       - name: Extra check for this branch
         if: ${{ !cancelled() && inputs.extra != '' }}
         shell: pwsh

@@ -167,7 +167,7 @@ jobs:
           --include-module=aurex_departments --include-module=aurex_queue
           --include-module=clients --include-module=billing --include-module=analytics
           --include-module=assets --include-module=aurex_mail --include-module=aurex_gateway
-          --include-module=zbook
+          --include-module=zbook --include-module=engines
           --include-module=flow_host --include-module=commands --include-module=mcp.client.stdio
           --include-module=wave --include-module=winsound --include-module=secrets --include-module=struct
           --include-module=queue --include-module=difflib --include-module=zipfile --include-module=numpy
