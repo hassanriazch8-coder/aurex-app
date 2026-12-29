@@ -1,6 +1,6 @@
 # Aurex privacy policy
 
-Last updated 16 December 2026.
+Last updated 29 December 2026.
 
 The short version: Aurex runs on your computer. Nothing it does goes to us.
 
@@ -45,6 +45,12 @@ need a speech program and its model files on your machine. On Windows, pressing 
 them from GitHub and Hugging Face, and pressing Install ffmpeg downloads ffmpeg from gyan.dev. Ordinary
 downloads of public files, each checked against its publisher's checksum. Nothing about you goes with them.
 
+**To GitHub, at most once a day, to look for updates.** The copy you download from the Aurex release page
+asks GitHub's public release page whether a newer Aurex is out, at most once a day while it runs. It is one
+plain request with nothing about you in it: no key, no name, no machine code. You can switch it off on
+Settings, Updates. If you press Update, the new installer comes from the same page and is checked against the
+release signature before it runs. The Microsoft Store copy never asks: the Store updates it.
+
 **What you say never leaves your machine.** Flow and Ears listen on your own computer. The recording goes to
 a temporary file next to the model, the program on your machine reads it, and Aurex deletes the file. No
 audio is uploaded anywhere, by Aurex or by anybody else, and nothing about it is kept except the text you
@@ -64,6 +70,14 @@ Aurex keeps the last answer it saw and carries on, so this can never leave you l
 `CLAUDE_CODE_DISABLE_ARTIFACT=1`. So there is no telemetry, no feedback survey and nothing published to
 claude.ai.
 
+**The local model runner.** Aurex runs its small local models (the reply voice, the wake word check and
+picture search) with Microsoft's onnxruntime, and switches its telemetry off in code before a model loads
+(`ORT_DISABLE_TELEMETRY=1` and `disable_telemetry_events()`). On Windows, onnxruntime may log one start-up
+event to Windows' own event tracing in the moment before that setting applies. It says onnxruntime started
+and holds nothing of yours: no files, no audio, no text. Windows records it only when a trace session is
+collecting, and whether it ever reaches Microsoft is decided by your Windows diagnostic data settings, not
+by Aurex.
+
 ## Your licence key
 
 Your key holds the name it was cut for, your tier, its end date, a code for the computer it belongs to, and
@@ -78,8 +92,11 @@ Aurex is not for anyone under 18.
 
 ## Deleting everything
 
-Delete `~/.config/aurex-ui`, `~/.local/share/aurex`, `~/.venvs/aurex-ui` and your work folder. That is all
-of it. There is nothing of yours anywhere else to delete.
+On Linux, delete `~/.config/aurex-ui`, `~/.local/share/aurex`, `~/.local/state/aurex`, `~/.venvs/aurex-ui`
+and your work folder. On Windows, uninstall Aurex, then delete `.config\aurex-ui`, `.local\share\aurex` and
+`.local\state\aurex` in your user folder, `%LOCALAPPDATA%\Aurex`, `%LOCALAPPDATA%\aurex-ui` and your work
+folder. The Microsoft Store copy keeps its `%LOCALAPPDATA%` files inside its own package folder, and Windows
+deletes those when you uninstall it. That is all of it. There is nothing of yours anywhere else to delete.
 
 ## Changes
 

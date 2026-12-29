@@ -45,7 +45,15 @@ PAGES = {
         "Straight answers about Aurex: what it can reach, what it cannot, how to stop it, "
         "where your data goes, what the key costs, and what is not finished on Windows yet.",
     ),
+    "privacy": (
+        "Privacy",
+        "The Aurex privacy policy: what stays on your computer, the few things that leave it and where "
+        "they go, and how to delete everything. This is the page the Microsoft Store listing links to.",
+    ),
 }
+# A page whose text lives somewhere other than docs/<slug>.md. The privacy policy is the one that ships
+# inside the app (app-package/legal/PRIVACY.md in the Aurex repo), copied to the root as PRIVACY.md.
+SOURCES = {"privacy": ROOT / "PRIVACY.md"}
 
 
 def pandoc(md: Path) -> str:
@@ -129,7 +137,7 @@ def shell(slug: str, title: str, desc: str, body: str, toc: str) -> str:
     <a href="install-linux.html">Install on Linux</a>
     <a href="guide.html">The full guide</a>
     <a href="faq.html">FAQ</a>
-    <a href="../PRIVACY.md">Privacy</a>
+    <a href="privacy.html">Privacy</a>
     <a href="../LICENCE-AGREEMENT.md">Licence</a>
     <a href="../NOTICES.md">Notices</a>
     <a href="mailto:hassanriazch@gmail.com">hassanriazch@gmail.com</a>
@@ -149,7 +157,7 @@ def json_s(text: str) -> str:
 
 def build(slug: str) -> None:
     label, desc = PAGES[slug]
-    md = ROOT / "docs" / f"{slug}.md"
+    md = SOURCES.get(slug) or ROOT / "docs" / f"{slug}.md"
     body = pandoc(md)
 
     # pandoc leaves headings bare; give them the anchors the contents lists point at.
