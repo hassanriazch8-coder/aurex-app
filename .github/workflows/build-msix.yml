@@ -157,8 +157,9 @@ jobs:
           "PKG_LOC=$($p.InstallLocation)" >> $env:GITHUB_ENV
           "PKG_SIGNED=$signed" >> $env:GITHUB_ENV
           "ALIAS=$alias" >> $env:GITHUB_ENV
-          # The package's own AppData, where its new %LOCALAPPDATA% files land
-          "PKG_LOCAL=$(Join-Path $env:LOCALAPPDATA "Packages\$($p.PackageFamilyName)\LocalCache\Local")" >> $env:GITHUB_ENV
+          # A packaged Aurex moves LOCALAPPDATA here (aurex_paths.package_local), out of AppData's virtualization
+          "PKG_LOCAL=$(Join-Path $env:USERPROFILE ".local\share\aurex\local")" >> $env:GITHUB_ENV
+          "PKG_VIRT=$(Join-Path $env:LOCALAPPDATA "Packages\$($p.PackageFamilyName)\LocalCache")" >> $env:GITHUB_ENV
 
       # Started through the alias, Aurex has the package identity: --check must say so, say the Store updates
       # it, and still be hands, Eyes and the script runner, with its shims in the package's own AppData.
@@ -173,8 +174,11 @@ jobs:
             if ($out -notmatch [regex]::Escape($want)) { Write-Error "packaged --check did not say: $want"; exit 1 }
           }
           if ($out -match "package=none") { Write-Error "Aurex ran without its package identity"; exit 1 }
-          Write-Host "---- what the package wrote in its own AppData ----"
+          if ($out -notmatch [regex]::Escape("local=$env:PKG_LOCAL")) { Write-Error "LOCALAPPDATA was not moved out of AppData"; exit 1 }
+          Write-Host "---- Aurex's local folder ----"
           if (Test-Path $env:PKG_LOCAL) { Get-ChildItem -Recurse -Depth 2 $env:PKG_LOCAL | ForEach-Object { Write-Host " " $_.FullName } }
+          Write-Host "---- left in the package's virtual AppData ----"
+          if (Test-Path $env:PKG_VIRT) { Get-ChildItem -Recurse -Depth 3 $env:PKG_VIRT | ForEach-Object { Write-Host " " $_.FullName } }
 
       - name: The installed package opens its window
         shell: pwsh
@@ -206,6 +210,7 @@ jobs:
         timeout-minutes: 15
         run: |
           $env:AUREX_FLOW_RUN = Join-Path $env:RUNNER_TEMP "aurex-run"
+          $env:AUREX_SPEECH_DIR = Join-Path $env:RUNNER_TEMP "aurex-speech"
           python -I voice/flow_runner_check.py --exe $env:ALIAS
           if ($LASTEXITCODE -ne 0) { Write-Error "Aurex Flow from the package does not work end to end"; exit 1 }
 
@@ -252,11 +257,14 @@ jobs:
           foreach ($t in $r.SelectNodes("//TEST")) {
             $res = $t.RESULT.'#cdata-section'; if (-not $res) { $res = $t.RESULT.InnerText }
             if ($res -ne "PASS") {
-              Write-Host "$res : $($t.NAME)"
-              foreach ($m in $t.SelectNodes(".//MESSAGE")) { Write-Host "    $($m.TEXT.InnerText)$($m.InnerText)" }
+              Write-Host "$res : $($t.NAME) (optional: $($t.OPTIONAL))"
+              foreach ($m in $t.SelectNodes(".//MESSAGE")) { Write-Host "    $($m.TEXT)" }
             }
           }
-          if ($r.REPORT.OVERALL_RESULT -eq "FAIL") { Write-Error "the certification kit failed the package"; exit 1 }
+          # Optional tests only warn in the Store too. "Blocked executables" is optional and is what Aurex is
+          # for (it runs cmd and PowerShell for the person's tasks), so only a required test failing fails here.
+          $hard = $r.SelectNodes("//TEST") | Where-Object { $_.OPTIONAL -eq "FALSE" -and $_.RESULT.'#cdata-section' -eq "FAIL" }
+          if ($hard) { Write-Error "the certification kit failed a required test"; exit 1 }
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && inputs.wack }}
