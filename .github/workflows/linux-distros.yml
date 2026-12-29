@@ -1,4 +1,4 @@
-# The Linux package on many Linuxes: built once per processor on old glibc for Python 3.10 to 3.14 (one .run
+# The Linux package on many Linuxes: built once per processor on old glibc for Python 3.10 to 3.15 (one .run
 # for Ubuntu 22.04 and Debian 12 as well as Fedora, Arch and openSUSE), then installed as a normal user inside
 # clean containers of each distro, opened on a virtual screen with a session bus, and every part checked:
 # the page draws, the log has no tracebacks, aurex-check reports each part, the commands answer, speech and
@@ -55,7 +55,7 @@ jobs:
                   print("::add-mask::" + v)
           print(f"{len(words)} names masked")
           PY
-      - name: Build for Python 3.10 to 3.14 (scrubbed, leak-scanned, compiled)
+      - name: Build for Python 3.10 to 3.15 (scrubbed, leak-scanned, compiled)
         run: bash app-package/ci_build.sh "${{ inputs.version }}" 2>&1 | tee build.log; test "${PIPESTATUS[0]}" -eq 0
       - uses: actions/upload-artifact@v4
         with:
