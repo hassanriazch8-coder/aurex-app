@@ -15,6 +15,20 @@ on:
         description: "version number for the exe and the installer"
         required: true
         default: "0.9.2"
+      ref:
+        description: "branch of the private repo to build (main for a release)"
+        required: false
+        default: "main"
+  # build-msix.yml builds the exe through this same job, from the branch it is given
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      ref:
+        type: string
+        required: false
+        default: "main"
 
 permissions:
   contents: read
@@ -27,6 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: hassanriazch8-coder/aurex
+          ref: ${{ inputs.ref || 'main' }}
           ssh-key: ${{ secrets.AUREX_SRC_KEY }}
           persist-credentials: false
 

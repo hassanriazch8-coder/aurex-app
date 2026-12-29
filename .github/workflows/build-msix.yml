@@ -1,0 +1,269 @@
+# The Microsoft Store copy of Aurex: Aurex-X.Y.Z.msix, made from the same Aurex.exe build-windows.yml makes.
+# The Store signs an MSIX itself after certification, so the artifact Aurex-msix is unsigned, for Partner
+# Center. To prove it installs and runs, this job signs a second copy with a throwaway certificate made here,
+# trusts it on this runner only, installs it, and runs the exe checks inside the installed package. The
+# certificate and its key live in this job's temp folder and are deleted before the job ends; nothing of
+# them is uploaded or kept.
+#
+# Identity comes from Partner Center once the name is reserved: repo variables MSIX_IDENTITY_NAME,
+# MSIX_PUBLISHER ("CN=..."), MSIX_PUBLISHER_NAME, or the inputs below. Unset, it uses test placeholders.
+#
+#   gh workflow run build-msix.yml -R hassanriazch8-coder/aurex-app -f version=0.9.9 -f ref=qa/msix
+name: build-msix
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "version for the exe and the package (X.Y.Z; the package gets X.Y.Z.0)"
+        required: true
+        default: "0.9.9"
+      ref:
+        description: "branch of the private repo to build"
+        required: false
+        default: "main"
+      identity_name:
+        description: "Package/Identity/Name from Partner Center (blank: repo variable, else a test name)"
+        required: false
+        default: ""
+      publisher:
+        description: "Package/Identity/Publisher from Partner Center, CN=... (blank: repo variable, else test)"
+        required: false
+        default: ""
+      publisher_name:
+        description: "Package/Properties/PublisherDisplayName from Partner Center (blank: repo variable)"
+        required: false
+        default: ""
+      wack:
+        description: "run the Windows App Certification Kit too (slow)"
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  exe:
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: ${{ inputs.version }}
+      ref: ${{ inputs.ref }}
+    secrets: inherit
+
+  msix:
+    needs: exe
+    runs-on: windows-latest
+    timeout-minutes: 75
+    env:
+      MSIX_IDENTITY_NAME: ${{ inputs.identity_name || vars.MSIX_IDENTITY_NAME }}
+      MSIX_PUBLISHER: ${{ inputs.publisher || vars.MSIX_PUBLISHER }}
+      MSIX_PUBLISHER_NAME: ${{ inputs.publisher_name || vars.MSIX_PUBLISHER_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: hassanriazch8-coder/aurex
+          ref: ${{ inputs.ref || 'main' }}
+          ssh-key: ${{ secrets.AUREX_SRC_KEY }}
+          persist-credentials: false
+
+      - name: Mask private names in this log
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          words = {"Hassan", "Riaz"}
+          for ln in Path("learn/denylist.txt").read_text(encoding="utf-8").splitlines():
+              ln = ln.strip()
+              if ln and not ln.startswith("#") and len(ln) > 2:
+                  words.add(ln)
+          for w in sorted(words, key=len, reverse=True):
+              for v in {w, w.lower(), w.upper(), w.title()}:
+                  print("::add-mask::" + v)
+          print(f"{len(words)} names masked")
+          PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # pillow draws the logos; the rest is what Flow's end-to-end check imports from source
+      - name: Install
+        run: pip install numpy pillow mcp pywebview claude-agent-sdk
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Aurex-windows
+          path: dist
+
+      - name: Lay out and pack the msix
+        shell: pwsh
+        run: |
+          python app-package/windows/mkmsix.py --exe dist/Aurex.exe --version ${{ inputs.version }} --out build/msix --msix dist/Aurex-${{ inputs.version }}.msix
+          if ($LASTEXITCODE -ne 0) { Write-Error "makeappx did not make the msix"; exit 1 }
+          Get-Content build/msix/AppxManifest.xml | Write-Host
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aurex-msix
+          path: dist/Aurex-${{ inputs.version }}.msix
+          retention-days: 7
+
+      # A throwaway certificate whose subject is the manifest's Publisher, made in this job, trusted on this
+      # runner only, used once, and deleted. The upload above is the unsigned file; this signs a copy.
+      - name: Sign a test copy and install it
+        shell: pwsh
+        run: |
+          [xml]$m = Get-Content build/msix/AppxManifest.xml
+          $pub = $m.Package.Identity.Publisher
+          $name = $m.Package.Identity.Name
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $pub -KeyUsage DigitalSignature `
+            -FriendlyName "Aurex msix test, this job only" -CertStoreLocation "Cert:\CurrentUser\My" `
+            -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $plain = [guid]::NewGuid().ToString()
+          Write-Host "::add-mask::$plain"
+          $pw = ConvertTo-SecureString -String $plain -Force -AsPlainText
+          "TEST_CERT=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          $pfx = Join-Path $env:RUNNER_TEMP "msix-test.pfx"
+          $cer = Join-Path $env:RUNNER_TEMP "msix-test.cer"
+          Export-PfxCertificate -Cert $cert -FilePath $pfx -Password $pw | Out-Null
+          Export-Certificate -Cert $cert -FilePath $cer | Out-Null
+          Import-Certificate -FilePath $cer -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" | Out-Null
+          $signed = Join-Path $env:RUNNER_TEMP "Aurex-signed-test.msix"
+          Copy-Item dist/Aurex-${{ inputs.version }}.msix $signed
+          $tool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1).FullName
+          & $tool sign /fd SHA256 /f $pfx /p $plain $signed | Out-Null
+          $code = $LASTEXITCODE
+          Remove-Item $pfx -Force
+          Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -Force
+          if ($code -ne 0) { Write-Error "signtool could not sign the test copy, code $code"; exit 1 }
+          Add-AppxPackage -Path $signed
+          $p = Get-AppxPackage -Name $name
+          if (-not $p) { Write-Error "Add-AppxPackage left no package called $name"; exit 1 }
+          Write-Host "installed $($p.PackageFullName) at $($p.InstallLocation)"
+          $alias = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\aurex.exe"
+          if (-not (Test-Path $alias)) { Write-Error "the aurex.exe alias was not made"; exit 1 }
+          "PKG_NAME=$name" >> $env:GITHUB_ENV
+          "PKG_FAMILY=$($p.PackageFamilyName)" >> $env:GITHUB_ENV
+          "PKG_LOC=$($p.InstallLocation)" >> $env:GITHUB_ENV
+          "PKG_SIGNED=$signed" >> $env:GITHUB_ENV
+          "ALIAS=$alias" >> $env:GITHUB_ENV
+          # The package's own AppData, where its new %LOCALAPPDATA% files land
+          "PKG_LOCAL=$(Join-Path $env:LOCALAPPDATA "Packages\$($p.PackageFamilyName)\LocalCache\Local")" >> $env:GITHUB_ENV
+
+      # Started through the alias, Aurex has the package identity: --check must say so, say the Store updates
+      # it, and still be hands, Eyes and the script runner, with its shims in the package's own AppData.
+      - name: The installed package passes --check
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          $out = & $env:ALIAS --check 2>&1 | Out-String
+          Write-Host $out
+          if ($LASTEXITCODE -ne 0) { Write-Error "packaged Aurex --check failed, code $LASTEXITCODE"; exit 1 }
+          foreach ($want in "handlers built", "parts of Aurex", "tools: all", "text_utf8=ok", "updates=store") {
+            if ($out -notmatch [regex]::Escape($want)) { Write-Error "packaged --check did not say: $want"; exit 1 }
+          }
+          if ($out -match "package=none") { Write-Error "Aurex ran without its package identity"; exit 1 }
+          Write-Host "---- what the package wrote in its own AppData ----"
+          if (Test-Path $env:PKG_LOCAL) { Get-ChildItem -Recurse -Depth 2 $env:PKG_LOCAL | ForEach-Object { Write-Host " " $_.FullName } }
+
+      - name: The installed package opens its window
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          $out = & $env:ALIAS --smoke 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Host $out
+          Write-Host "---- the trail it left ----"
+          $log = Join-Path $env:PKG_LOCAL "Aurex\aurex-startup.log"
+          if (-not (Test-Path $log)) { $log = Join-Path $env:LOCALAPPDATA "Aurex\aurex-startup.log" }
+          if (Test-Path $log) { Get-Content $log | Write-Host } else { Write-Host "(no trail written)" }
+          if ($code -ne 0) { Write-Error "the packaged window did not come up, code $code"; exit 1 }
+          if ($out -notmatch "side buttons") { Write-Error "the packaged window said nothing useful"; exit 1 }
+          if ($out -notmatch "the browser window opened beside it") { Write-Error "the browser window did not open"; exit 1 }
+
+      - name: Every aurex command runs from the package
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          & $env:ALIAS --commands-check 2>&1 | Tee-Object -Variable out | Write-Host
+          if ($LASTEXITCODE -ne 0) { Write-Error "an aurex command does not run from the package"; exit 1 }
+          if (($out | Out-String) -notmatch "commands: ok aurex-leads") { Write-Error "the commands never ran"; exit 1 }
+
+      # Flow started as the packaged program. Its run folder is set outside AppData so this check, which is
+      # not in the package, reads the same files Flow writes.
+      - name: Aurex Flow from the package, end to end
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          $env:AUREX_FLOW_RUN = Join-Path $env:RUNNER_TEMP "aurex-run"
+          python -I voice/flow_runner_check.py --exe $env:ALIAS
+          if ($LASTEXITCODE -ne 0) { Write-Error "Aurex Flow from the package does not work end to end"; exit 1 }
+
+      # What Windows runs at sign-in: AurexStart.exe from the package, which must start Aurex hidden
+      # (--background) and inside the package.
+      - name: The sign-in start runs Aurex in the background
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          [xml]$m = Get-Content (Join-Path $env:PKG_LOC "AppxManifest.xml")
+          $ns = New-Object Xml.XmlNamespaceManager $m.NameTable
+          $ns.AddNamespace("d", "http://schemas.microsoft.com/appx/manifest/desktop/windows10")
+          $st = $m.SelectSingleNode("//d:Extension[@Category='windows.startupTask']", $ns)
+          if (-not $st -or $st.Executable -ne "AurexStart.exe") { Write-Error "no startup task for AurexStart.exe"; exit 1 }
+          Get-Process Aurex -ErrorAction SilentlyContinue | Stop-Process -Force
+          Invoke-CommandInDesktopPackage -PackageFamilyName $env:PKG_FAMILY -AppId Aurex -Command (Join-Path $env:PKG_LOC "AurexStart.exe")
+          $ok = $false
+          foreach ($i in 1..40) {
+            Start-Sleep -Seconds 3
+            $p = Get-CimInstance Win32_Process -Filter "Name = 'Aurex.exe'" | Where-Object { $_.CommandLine -match "--background" }
+            if ($p) { $ok = $true; break }
+          }
+          Get-CimInstance Win32_Process -Filter "Name = 'Aurex.exe'" | ForEach-Object { Write-Host "running:" $_.ProcessId $_.CommandLine }
+          $log = Join-Path $env:PKG_LOCAL "Aurex\aurex-startup.log"
+          if (Test-Path $log) { Get-Content $log | Select-Object -Last 15 | Write-Host }
+          Get-Process Aurex -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not $ok) { Write-Error "AurexStart.exe did not start Aurex.exe --background"; exit 1 }
+          Write-Host "ok: the startup task's program starts Aurex in the background"
+
+      - name: Windows App Certification Kit
+        if: ${{ !cancelled() && inputs.wack }}
+        shell: pwsh
+        timeout-minutes: 40
+        run: |
+          $ack = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\App Certification Kit\appcert.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $ack) { Write-Host "::warning::appcert.exe is not on this runner, so the certification kit did not run"; exit 0 }
+          Get-Process Aurex -ErrorAction SilentlyContinue | Stop-Process -Force
+          New-Item -ItemType Directory -Force wack | Out-Null
+          & $ack.FullName reset | Out-Null
+          & $ack.FullName test -appxpackagepath $env:PKG_SIGNED -reportoutputpath (Join-Path $PWD "wack\report.xml") 2>&1 | Write-Host
+          if (-not (Test-Path wack\report.xml)) { Write-Error "the certification kit wrote no report"; exit 1 }
+          [xml]$r = Get-Content wack\report.xml
+          Write-Host "overall:" $r.REPORT.OVERALL_RESULT
+          foreach ($t in $r.SelectNodes("//TEST")) {
+            $res = $t.RESULT.'#cdata-section'; if (-not $res) { $res = $t.RESULT.InnerText }
+            if ($res -ne "PASS") {
+              Write-Host "$res : $($t.NAME)"
+              foreach ($m in $t.SelectNodes(".//MESSAGE")) { Write-Host "    $($m.TEXT.InnerText)$($m.InnerText)" }
+            }
+          }
+          if ($r.REPORT.OVERALL_RESULT -eq "FAIL") { Write-Error "the certification kit failed the package"; exit 1 }
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && inputs.wack }}
+        with:
+          name: Aurex-msix-wack-report
+          path: wack/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Take the test install away again
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Process Aurex -ErrorAction SilentlyContinue | Stop-Process -Force
+          if ($env:PKG_NAME) { Get-AppxPackage -Name $env:PKG_NAME | Remove-AppxPackage }
+          if ($env:TEST_CERT) { Remove-Item "Cert:\LocalMachine\TrustedPeople\$env:TEST_CERT" -Force -ErrorAction SilentlyContinue }
+          Remove-Item (Join-Path $env:RUNNER_TEMP "msix-test.*") -Force -ErrorAction SilentlyContinue
+          if ($env:PKG_SIGNED) { Remove-Item $env:PKG_SIGNED -Force -ErrorAction SilentlyContinue }
+          Write-Host "test package and certificate removed"
