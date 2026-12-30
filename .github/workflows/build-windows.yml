@@ -384,6 +384,8 @@ jobs:
             if (-not (Test-Path "$desk\Sovaurex.lnk")) { $bad += "the desktop shortcut was not carried over as Sovaurex" }
           }
           Run-Setup $un[0].FullName @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART")
+          # the uninstaller hands over to a copy of itself in temp and returns at once, so wait for its work
+          foreach ($i in 1..30) { if (-not (Test-Path (Join-Path $app "Aurex.exe"))) { break }; Start-Sleep -Seconds 2 }
           Start-Sleep -Seconds 5
           if (Test-Path (Join-Path $app "Aurex.exe")) { $bad += "uninstalling after the upgrade left Aurex.exe behind" }
           if ($bad) { $bad | ForEach-Object { Write-Error $_ }; exit 1 }
