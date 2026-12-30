@@ -144,6 +144,67 @@ jobs:
           python -I ui-app/tests/engines_win_check.py
           if ($LASTEXITCODE -ne 0) { Write-Error "the AI engines do not work on Windows"; exit 1 }
 
+      # Hands on Windows the way the agent runs it: every verb through hands.py (library and command line),
+      # a real Notepad driven end to end, and the Ctrl+Alt+X stop key pressed for real.
+      - name: Hands, every verb through hands.py
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          python -I core/skills/desktop-control/scripts/hands_grammar_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "hands.py's grammar does not work on Windows"; exit 1 }
+
+      - name: Hands from the command line (look, ui, read, move, click, type, paste, key, scroll, stop)
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python -I core/skills/desktop-control/scripts/hands_cli_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "a hands command does not work on Windows"; exit 1 }
+
+      - name: Hands drives a real Notepad and saves a file
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          python -I core/skills/desktop-control/scripts/drive_notepad.py (Join-Path $env:RUNNER_TEMP "hands-proof.txt")
+          if ($LASTEXITCODE -ne 0) { Write-Error "Hands could not drive Notepad"; exit 1 }
+
+      - name: Ctrl+Alt+X stops Hands
+        if: ${{ !cancelled() && hashFiles('ui-app/tests/stopkey_win_check.py') != '' }}
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          python -I ui-app/tests/stopkey_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "Ctrl+Alt+X does not stop Hands"; exit 1 }
+
+      # Teach by doing (real Eyes on a real Notepad) and the app's own screen (Edge over CDP)
+      - name: Teach and the app's own screen
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python -I ui-app/tests/screen_teach_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "Teach or the app's own screen does not work on Windows"; exit 1 }
+          python -I ui-app/tests/test_screen_win.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "the screen tests failed on Windows"; exit 1 }
+
+      # Windows' own voices read a reply; the mic button and the live call hear a recorded sentence
+      - name: The chat's voice (speaker, mic button, live call)
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          python -I ui-app/tests/talk_win_check.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "the chat's voice does not work on Windows"; exit 1 }
+
+      - name: The Windows feature table covers every feature
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          python -I ui-app/tests/test_windows_state.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "ui-app/windows_state.py is missing a feature"; exit 1 }
+
       - name: Extra check for this branch
         if: ${{ !cancelled() && inputs.extra != '' }}
         shell: pwsh
