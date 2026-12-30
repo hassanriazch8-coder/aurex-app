@@ -1,4 +1,4 @@
-# Aurex FAQ
+# Sovaurex FAQ
 
 ## Cost and licensing
 
@@ -8,11 +8,11 @@ months, so $190, $590 and $1,490. Stop whenever you like. The free tier needs no
 stays free, with thirty answers a week.
 
 **Do I pay for the AI separately?**
-Yes, and directly to Anthropic, not to Aurex. You use your own Anthropic API key or your own Claude plan.
-Aurex takes no cut and adds no markup, and bills you at Anthropic's own prices.
+Yes, and directly to Anthropic, not to Sovaurex. You use your own Anthropic API key or your own Claude plan.
+Sovaurex takes no cut and adds no markup, and bills you at Anthropic's own prices.
 
 **Is there a free version?**
-Yes. With no licence key at all, Aurex runs as Free: chat and your files, thirty answers a week, reset every Monday. No
+Yes. With no licence key at all, Sovaurex runs as Free: chat and your files, thirty answers a week, reset every Monday. No
 card, no sign-up. You still need your own Anthropic key or Claude plan, the same as every other plan. It is enough to see what the app is and too capped to run a business on.
 
 **How do I buy it?**
@@ -27,7 +27,7 @@ get the extra keys for the same purchase.
 Send the new machine code and ask for a replacement key.
 
 **Does it phone home to check my licence?**
-No. The key is signed and is checked on your own machine. There is no licence server, so Aurex works with no
+No. The key is signed and is checked on your own machine. There is no licence server, so Sovaurex works with no
 internet except for the AI itself.
 
 ## Privacy and security
@@ -37,7 +37,7 @@ The text of your question, to Anthropic, under your own key. That is all. No tel
 analytics, no account.
 
 **Are my files uploaded?**
-No. Aurex reads and writes them on your machine. The contents of a file go to Anthropic only when that is
+No. Sovaurex reads and writes them on your machine. The contents of a file go to Anthropic only when that is
 what you asked about, the same as pasting it into Claude yourself.
 
 **Is my screen uploaded?**
@@ -59,14 +59,14 @@ Hands permissions are per app and start at Never. Nothing can be driven until yo
 On your machine, in your own user folder, and it is sent to nobody but Anthropic.
 
 **Is it open source?**
-No. Aurex is a paid product. This repository holds the release and the documentation. The open-source
+No. Sovaurex is a paid product. This repository holds the release and the documentation. The open-source
 components inside it keep their own licences and their full texts ship with the app.
 
 ## Running it
 
 **Windows says it protected my PC.**
 That is SmartScreen saying it has not seen this program often enough yet, not a virus warning. Click More
-info, then Run anyway. Aurex has no code signing certificate; they cost a few hundred dollars a year.
+info, then Run anyway. Sovaurex has no code signing certificate; they cost a few hundred dollars a year.
 Check the file on VirusTotal if you would rather be sure.
 
 **Does it need admin rights?**

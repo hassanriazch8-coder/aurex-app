@@ -1,9 +1,9 @@
 # Third-party notices
 
-Aurex stands on open-source work. This lists what it uses, under which licence, and how it is used. Nothing
-here is owned by Aurex.
+Sovaurex stands on open-source work. This lists what it uses, under which licence, and how it is used. Nothing
+here is owned by Sovaurex.
 
-## Shipped inside Aurex
+## Shipped inside Sovaurex
 
 | Component | Version | Licence | Used for |
 |---|---|---|---|
@@ -11,27 +11,27 @@ here is owned by Aurex.
 | xterm.js and addon-fit | 6.0.0 / 0.11.0 | MIT (The xterm.js authors) | The terminal pane |
 | Geist and Geist Mono | latest | SIL Open Font License 1.1 (Vercel) | The app's type |
 
-## Installed by the Aurex installer, on your machine, from their own publishers
+## Installed by the Sovaurex installer, on your machine, from their own publishers
 
 | Component | Licence | Used for |
 |---|---|---|
 | Claude Code (`@anthropic-ai/claude-code`) | Anthropic's own terms | Drives the AI. Shipped unmodified, with every sign-in method it comes with left working |
-| `claude-agent-sdk` (Python) | MIT (Anthropic) | How Aurex talks to Claude Code |
+| `claude-agent-sdk` (Python) | MIT (Anthropic) | How Sovaurex talks to Claude Code |
 | Node.js | MIT | Runs Claude Code |
-| Python 3.12 | Python Software Foundation License | Runs Aurex |
+| Python 3.12 | Python Software Foundation License | Runs Sovaurex |
 | PyGObject, GTK 3, GDK, GLib, Pango, Cairo | LGPL 2.1 or later | The window and its widgets |
-| WebKitGTK (`gir1.2-webkit2-4.1`) | LGPL 2.1 / BSD 2-clause | Draws Aurex's screens |
+| WebKitGTK (`gir1.2-webkit2-4.1`) | LGPL 2.1 / BSD 2-clause | Draws Sovaurex's screens |
 | `python-xlib` | LGPL 2.1 or later | Reads window and screen state on Linux |
 | `onnxruntime` | MIT (Microsoft) | Runs the small local models |
 | `xdotool` | BSD 3-clause | Mouse and keyboard control for Hands |
 
 The LGPL parts are used as shared libraries that your own system provides, through the normal dynamic
-linking they are designed for. None of them is statically bundled into Aurex, none is modified, and you are
+linking they are designed for. None of them is statically bundled into Sovaurex, none is modified, and you are
 free to replace any of them with your own build. Their source is available from your distribution and from
-each project. Ask whoever gave you Aurex if you want a pointer to a specific one.
+each project. Ask whoever gave you Sovaurex if you want a pointer to a specific one.
 
 MIT and the Open Font License require the copyright notice and the permission notice to travel with the
-software. The three components shipped inside Aurex carry their full licence text in `legal/third-party/`,
+software. The three components shipped inside Sovaurex carry their full licence text in `legal/third-party/`,
 beside this file:
 
 | File | Covers |
@@ -51,5 +51,5 @@ The parts your own machine installs keep their licences where their publisher pu
 - xdotool: github.com/jordansissel/xdotool
 - GTK, GLib, Pango, Cairo, WebKitGTK, PyGObject: gnome.org and webkit.org
 
-Stock photos, music and any other media Aurex fetches for you come from the service you fetched them from,
-under that service's own licence. Aurex does not grant you rights to anything it downloads.
+Stock photos, music and any other media Sovaurex fetches for you come from the service you fetched them from,
+under that service's own licence. Sovaurex does not grant you rights to anything it downloads.

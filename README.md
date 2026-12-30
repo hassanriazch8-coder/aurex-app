@@ -1,10 +1,10 @@
-# Aurex: a local AI assistant that can actually use your computer
+# Sovaurex: a local AI assistant that can actually use your computer
 
-Aurex is a desktop app that puts an AI agent on your own machine and gives it hands. It can read your
+Sovaurex is a desktop app that puts an AI agent on your own machine and gives it hands. It can read your
 screen, move your mouse, type, work in the apps you already use, run commands, edit files and keep notes
 about your work. It runs on your computer, with your own Anthropic API key, and it is built on Claude Code.
 
-Nothing is stored on anyone else's server. There is no Aurex account, no sign-up and no telemetry. The only
+Nothing is stored on anyone else's server. There is no Sovaurex account, no sign-up and no telemetry. The only
 thing that leaves your machine is the question you ask, which goes to Anthropic under your own key, the same
 way it would if you used Claude yourself.
 
@@ -22,7 +22,7 @@ Anthropic key or Claude plan, on every plan including Free.
 ## Why this exists
 
 Chat windows are good at answering and bad at doing. You still copy the answer out, open the app yourself,
-click the thing yourself and type it in yourself. Aurex closes that gap on the machine you already work on.
+click the thing yourself and type it in yourself. Sovaurex closes that gap on the machine you already work on.
 You ask for the outcome, and it does the steps where it can, at a human pace, in front of you, and stops the
 moment you touch the mouse.
 
@@ -49,7 +49,7 @@ download.
 
 ## Platform support
 
-This matters more than a feature list, so it is stated plainly. Aurex was built on Linux and the Windows
+This matters more than a feature list, so it is stated plainly. Sovaurex was built on Linux and the Windows
 build is new.
 
 | | Linux | Windows |
@@ -73,14 +73,14 @@ person has used it on a real PC.
 ## Getting started
 
 1. [Download the installer](https://github.com/hassanriazch8-coder/aurex-app/releases/latest),
-   the file that starts `Aurex-Setup`, and run it. It asks for nothing an administrator has to approve, shows you the
+   the file that starts `Sovaurex-Setup`, and run it. It asks for nothing an administrator has to approve, shows you the
    licence and the privacy policy, and installs for your account only. The single `Aurex.exe` is in the same
    release if you would rather run it from a folder with nothing installed.
 2. It opens on its Setup page.
-3. Press **Install Claude Code**. Aurex drives Claude Code, so without it Aurex cannot think. It is fetched
+3. Press **Install Claude Code**. Sovaurex drives Claude Code, so without it Sovaurex cannot think. It is fetched
    from Anthropic, about 317 MB, and checked against Anthropic's own checksum.
 4. Add your own Anthropic API key, or sign in to the Claude plan you already pay for.
-5. Choose the one folder Aurex is allowed to touch.
+5. Choose the one folder Sovaurex is allowed to touch.
 6. For Flow and Ears, press **Install speech** on the same page. About 350 MB: the speech program and its
    models, so that what you say is read on your own machine and never uploaded.
 7. Switch on what you want and read the six short lessons on that page.
@@ -98,12 +98,12 @@ A subscription, monthly or yearly. A year costs ten months. Free stays free, wit
 | **Pro** | $59 | 2 | Everything in Starter, plus Eyes, Ears, speaking, Automations, jobs, content, site checks, the backup brains and many chats at once. |
 | **Agency** | $149 | 5 | Everything in Pro, plus Hands, Clients, Leads, Departments, backups and the phone link. |
 
-The AI itself is billed to you by Anthropic, directly, under your own key. Aurex takes no cut and adds no
+The AI itself is billed to you by Anthropic, directly, under your own key. Sovaurex takes no cut and adds no
 markup, and bills you at Anthropic's own prices.
 
 A licence key is tied to one computer and is checked on your machine. Nothing of yours is uploaded to
-check it, so Aurex keeps working with no internet except for the AI itself. This version never contacts
-this website: there is a part of Aurex that can read one small public settings file saying what your
+check it, so Sovaurex keeps working with no internet except for the AI itself. This version never contacts
+this website: there is a part of Sovaurex that can read one small public settings file saying what your
 licence opens, and in the build you can download it is switched off and has no address to ask.
 
 **To buy:** email **hassanriazch@gmail.com** with the plan you want. Card checkout is being set up and this
@@ -111,7 +111,7 @@ page will carry the link when it is live.
 
 ## Your data
 
-- No Aurex account, no sign-up, no telemetry, no crash reports, no analytics.
+- No Sovaurex account, no sign-up, no telemetry, no crash reports, no analytics.
 - Your files, chats and notes stay in folders on your computer.
 - The only thing sent anywhere is the text of your question, to Anthropic, under your own key.
 - Eyes keeps what it sees in a local database that is never backed up, deletes it after seven days, and
@@ -125,7 +125,7 @@ internet.
 ## Frequently asked questions
 
 **Do I need to pay for Claude as well?**
-You need either an Anthropic API key or a Claude plan. Aurex uses yours. It does not resell AI.
+You need either an Anthropic API key or a Claude plan. Sovaurex uses yours. It does not resell AI.
 
 **Does it work offline?**
 The app, your files and the licence check work with no internet. The thinking does not, because that is
@@ -139,7 +139,7 @@ memory, not saved.
 Eyes refuses to look at those windows at all. Hands has a per-app permission list that starts at Never.
 
 **Is the source code here?**
-No. Aurex is a paid product and this repository holds the release and the documentation.
+No. Sovaurex is a paid product and this repository holds the release and the documentation.
 
 **What is it built on?**
 Claude Code, by Anthropic.
@@ -155,7 +155,7 @@ More in the **[FAQ](docs/faq.md)**.
 
 ## Licence
 
-Aurex is proprietary software. Using it means accepting the [licence agreement](LICENCE-AGREEMENT.md). The
+Sovaurex is proprietary software. Using it means accepting the [licence agreement](LICENCE-AGREEMENT.md). The
 open-source components inside it keep their own licences, and their full texts ship with the app.
 
 ---

@@ -1,6 +1,6 @@
-# The Aurex guide
+# The Sovaurex guide
 
-What each part of Aurex is for, and how to use it. Read the first two sections before anything else. The
+What each part of Sovaurex is for, and how to use it. Read the first two sections before anything else. The
 rest you can come back to.
 
 - [How to think about it](#how-to-think-about-it)
@@ -19,10 +19,10 @@ rest you can come back to.
 
 ## How to think about it
 
-Aurex is not a chat window with extras. The useful way to use it is to ask for an outcome and let it work
+Sovaurex is not a chat window with extras. The useful way to use it is to ask for an outcome and let it work
 out the steps.
 
-A chat window answer looks like "here is how to rename those files". Aurex renames them, tells you what it
+A chat window answer looks like "here is how to rename those files". Sovaurex renames them, tells you what it
 changed, and lets you undo it.
 
 Three habits make it much better:
@@ -37,7 +37,7 @@ Three habits make it much better:
 
 This is the first thing to learn, so it comes before the features.
 
-- **Move the mouse.** If Aurex is driving the screen, any real movement from you stops it dead. It will not
+- **Move the mouse.** If Sovaurex is driving the screen, any real movement from you stops it dead. It will not
   start again until you tell it to.
 - **Say or type stop.** It drops what it is doing.
 - There is a keyboard shortcut to mute the voice side, shown on the Settings page.
@@ -46,7 +46,7 @@ It is designed to be interrupted. You will not break anything by stopping it in 
 
 ## The work folder
 
-Aurex can read and write inside exactly one folder, which you choose on the Setup page, and nowhere else.
+Sovaurex can read and write inside exactly one folder, which you choose on the Setup page, and nowhere else.
 
 Choose a real project folder. Do not point it at your whole drive or your user folder. If it needs
 something from somewhere else, it will ask you to move it in.
@@ -70,17 +70,17 @@ What is worth knowing:
 ## Files and the editor
 
 A real file tree and the Monaco editor, the same editor as VS Code, inside the window. Open a file, change
-it, save it. Aurex sees the same files you do.
+it, save it. Sovaurex sees the same files you do.
 
 This is here so you do not have to leave the app to check what it did.
 
 ## Hands: mouse and keyboard
 
-Hands is real control of your mouse and keyboard, at human pace. It is how Aurex works in apps that have no
+Hands is real control of your mouse and keyboard, at human pace. It is how Sovaurex works in apps that have no
 API: a desktop program, a website you are signed in to, anything on your screen.
 
 **Permissions are per app and start at Never.** On the Hands page you set each app from Never to Full and
-set the pace. Aurex cannot change that page itself.
+set the pace. Sovaurex cannot change that page itself.
 
 **What it will not do, by design:**
 
@@ -96,7 +96,7 @@ Hands is on the Agency plan.
 
 ## Eyes: screen context
 
-Eyes gives Aurex context about what you are doing, so you do not have to explain it every time. You ask
+Eyes gives Sovaurex context about what you are doing, so you do not have to explain it every time. You ask
 "what is wrong with this" and it already knows which window you are looking at.
 
 How it works, and the limits, because this is the part people reasonably worry about:
@@ -118,7 +118,7 @@ Eyes is on the Pro plan.
 
 ## Memory
 
-What Aurex has learned about how you work: your preferences, the corrections you have given it, the ongoing
+What Sovaurex has learned about how you work: your preferences, the corrections you have given it, the ongoing
 state of projects.
 
 It is plain text and you can read and delete any of it on the Memory page. Nothing in there is hidden from
@@ -166,10 +166,10 @@ These are on the Agency plan.
 
 ## What it costs to run
 
-Aurex itself is a subscription, monthly or yearly. The AI is billed to you by Anthropic, under your own
-key, with no cut and no markup from Aurex.
+Sovaurex itself is a subscription, monthly or yearly. The AI is billed to you by Anthropic, under your own
+key, with no cut and no markup from Sovaurex.
 
-Aurex is built to keep that second bill down. From 60 per cent of your weekly allowance, hard jobs drop
+Sovaurex is built to keep that second bill down. From 60 per cent of your weekly allowance, hard jobs drop
 from Opus to Sonnet; from 85 per cent, everything goes to Haiku until the week turns over. Say "urgent" or
 pin a speed and it stays where you put it. Anthropic's list price for Opus 5.5 is $4 and $20 per million
 tokens in and out, and for Haiku 5.5 it is $0.10 and $0.50, so the bottom of the ladder is forty times

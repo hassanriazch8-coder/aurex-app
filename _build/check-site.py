@@ -44,7 +44,7 @@ def check(cond, what):
 try:
     import windows_state as W
 except ImportError:
-    print("FAIL cannot read " + str(AUREX / "ui-app/windows_state.py") + ": is the Aurex repo there?")
+    print("FAIL cannot read " + str(AUREX / "ui-app/windows_state.py") + ": is the Sovaurex repo there?")
     sys.exit(1)
 
 for label, feat in ROWS.items():

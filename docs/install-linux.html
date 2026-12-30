@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to install Aurex on
-Linux | Aurex</title>
-<meta name="description" content="Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its Setup page, switch on the screen features, and how to update or remove it.">
+<title>How to install Sovaurex on
+Linux | Sovaurex</title>
+<meta name="description" content="Step by step: download the Sovaurex installer for Zorin OS or Ubuntu, run it, set up Sovaurex on its Setup page, switch on the screen features, and how to update or remove it.">
 <link rel="canonical" href="https://hassanriazch8-coder.github.io/aurex-app/docs/install-linux.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1012">
 <meta name="author" content="Hassan Riaz">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Aurex">
+<meta property="og:site_name" content="Sovaurex">
 <meta property="og:url" content="https://hassanriazch8-coder.github.io/aurex-app/docs/install-linux.html">
-<meta property="og:title" content="How to install Aurex on
-Linux | Aurex">
-<meta property="og:description" content="Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its Setup page, switch on the screen features, and how to update or remove it.">
+<meta property="og:title" content="How to install Sovaurex on
+Linux | Sovaurex">
+<meta property="og:description" content="Step by step: download the Sovaurex installer for Zorin OS or Ubuntu, run it, set up Sovaurex on its Setup page, switch on the screen features, and how to update or remove it.">
 <meta property="og:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../assets/aurex.svg">
@@ -24,19 +24,19 @@ Linux | Aurex">
 <link rel="stylesheet" href="../assets/docs.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle",
- "headline":"How to install Aurex on\nLinux","description":"Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its Setup page, switch on the screen features, and how to update or remove it.",
+ "headline":"How to install Sovaurex on\nLinux","description":"Step by step: download the Sovaurex installer for Zorin OS or Ubuntu, run it, set up Sovaurex on its Setup page, switch on the screen features, and how to update or remove it.",
  "url":"https://hassanriazch8-coder.github.io/aurex-app/docs/install-linux.html",
  "author":{"@type":"Person","name":"Hassan Riaz"},
- "dateModified":"2026-12-29",
- "about":{"@type":"SoftwareApplication","name":"Aurex","operatingSystem":"Windows 10, Windows 11, Linux"},
- "isPartOf":{"@type":"WebSite","name":"Aurex","url":"https://hassanriazch8-coder.github.io/aurex-app/"}}
+ "dateModified":"2026-12-30",
+ "about":{"@type":"SoftwareApplication","name":"Sovaurex","operatingSystem":"Windows 10, Windows 11, Linux"},
+ "isPartOf":{"@type":"WebSite","name":"Sovaurex","url":"https://hassanriazch8-coder.github.io/aurex-app/"}}
 </script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
+    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Sovaurex</a>
     <nav>
       <a href="install-windows.html">Windows</a>
       <a class="here" href="install-linux.html">Linux</a>
@@ -50,9 +50,9 @@ Linux | Aurex">
 
 <main class="doc">
   <article>
-    <h1 id="how-to-install-aurex-on-linux">How to install Aurex on
+    <h1 id="how-to-install-sovaurex-on-linux">How to install Sovaurex on
     Linux</h1>
-    <p>One file, one command. The installer puts Aurex in your own home
+    <p>One file, one command. The installer puts Sovaurex in your own home
     folder, adds it to your app menu, and fetches the few system packages it
     needs. Nothing goes outside your home folder except those packages, and
     removing it is four commands.</p>
@@ -62,8 +62,8 @@ Linux | Aurex">
     <li>Zorin OS 18 or Ubuntu 24.04, 64-bit (Intel or AMD). Other
     Ubuntu-based systems with Python 3.12 should work too, but these two are
     the ones it is tested on.</li>
-    <li>About 1.5 GB of free space while it installs. Aurex itself is about
-    25 MB; Claude Code, Node.js and the app runtime are the rest.</li>
+    <li>About 1.5 GB of free space while it installs. Sovaurex itself is
+    about 25 MB; Claude Code, Node.js and the app runtime are the rest.</li>
     <li>Your normal user account with the right to use <code>sudo</code>. It
     asks for your password once, for the system packages.</li>
     <li>An internet connection, for the AI itself.</li>
@@ -76,11 +76,11 @@ Linux | Aurex">
     The number is the version, so it changes.</p>
     <p>To check the file is the one we built, compare its fingerprint with
     the one on the release page:</p>
-    <pre><code>sha256sum Aurex-*-linux.run</code></pre>
+    <pre><code>sha256sum Sovaurex-*-linux.run</code></pre>
     <h2 id="3-run-the-installer">3. Run the installer<a class="hash" href="#3-run-the-installer" aria-label="Link to this section">#</a></h2>
     <p>Open a terminal in the folder you saved it to (in Files, right click
     the empty space, <strong>Open in Terminal</strong>) and run:</p>
-    <pre><code>bash Aurex-*-linux.run</code></pre>
+    <pre><code>bash Sovaurex-*-linux.run</code></pre>
     <p>It goes through five steps and says what each one does:</p>
     <ol type="1">
     <li><strong>System packages.</strong> Python's GTK and WebKit parts,
@@ -89,22 +89,22 @@ Linux | Aurex">
     <li><strong>Node.js and Claude Code.</strong> Node.js 24 if you have
     nothing newer than 20, then Claude Code into your own home folder (not
     system wide).</li>
-    <li><strong>The Aurex files</strong> into
+    <li><strong>The Sovaurex files</strong> into
     <code>~/.local/share/aurex</code>.</li>
     <li><strong>The app runtime</strong>, a private Python environment in
     <code>~/.venvs/aurex-ui</code>.</li>
-    <li><strong>The menu entry</strong>, so Aurex shows up in your app menu
-    like any other app.</li>
+    <li><strong>The menu entry</strong>, so Sovaurex shows up in your app
+    menu like any other app.</li>
     </ol>
-    <p>It ends with "The Aurex app is installed".</p>
+    <p>It ends with "The Sovaurex app is installed".</p>
     <h2 id="4-open-it">4. Open it<a class="hash" href="#4-open-it" aria-label="Link to this section">#</a></h2>
-    <p>Open <strong>Aurex</strong> from your app menu, or type
+    <p>Open <strong>Sovaurex</strong> from your app menu, or type
     <code>aurex-ui</code> in a terminal. It opens on its Setup page and
     walks you through the rest:</p>
     <ul>
     <li>Your name and email, so your copy knows whose it is.</li>
-    <li>The one folder Aurex may read and write in. Everything outside it is
-    off limits.</li>
+    <li>The one folder Sovaurex may read and write in. Everything outside it
+    is off limits.</li>
     <li>Your own Anthropic credentials: an API key, or your Claude plan by
     signing in to Claude Code. Anthropic bills you directly for the AI.</li>
     <li>Which parts to switch on, and a short lesson on each.</li>
@@ -124,8 +124,8 @@ Linux | Aurex">
     <p>The Eyes watcher, Flow, voice and Ears run as background services on
     Linux and are not in this installer yet.</p>
     <h2 id="6-shortcuts">6. Shortcuts<a class="hash" href="#6-shortcuts" aria-label="Link to this section">#</a></h2>
-    <p>Aurex sets these up in your desktop's own keyboard settings the first
-    time it opens:</p>
+    <p>Sovaurex sets these up in your desktop's own keyboard settings the
+    first time it opens:</p>
     <table>
     <thead>
     <tr>
@@ -136,22 +136,22 @@ Linux | Aurex">
     <tbody>
     <tr>
     <td>Ctrl+Alt+O</td>
-    <td>Open the Aurex window</td>
+    <td>Open the Sovaurex window</td>
     </tr>
     <tr>
     <td>Ctrl+Alt+Space</td>
-    <td>The summon bar: ask Aurex about what is on your screen</td>
+    <td>The summon bar: ask Sovaurex about what is on your screen</td>
     </tr>
     </tbody>
     </table>
-    <p>Change any of them in Aurex: <strong>Settings</strong>,
+    <p>Change any of them in Sovaurex: <strong>Settings</strong>,
     <strong>Shortcuts</strong>, click the key, press the new one. If your
-    desktop already uses that key for something else, Aurex says so and
+    desktop already uses that key for something else, Sovaurex says so and
     keeps the old one.</p>
     <h2 id="7-free-and-the-licence-key">7. Free, and the licence key<a class="hash" href="#7-free-and-the-licence-key" aria-label="Link to this section">#</a></h2>
-    <p>Without a key Aurex runs free: chat and your files, thirty answers a
-    week. When the week's answers are used up, a box tells you so and how to
-    get a key. The first card on the Setup page shows a code like
+    <p>Without a key Sovaurex runs free: chat and your files, thirty answers
+    a week. When the week's answers are used up, a box tells you so and how
+    to get a key. The first card on the Setup page shows a code like
     <code>AX-4GQ7-K2M9</code>; send that code when you ask for a key. It
     names your computer and nothing else. Paste the key you get back into
     the same card.</p>
@@ -163,18 +163,18 @@ Linux | Aurex">
     rm -f ~/.local/bin/aurex-ui ~/.local/share/applications/aurex-app.desktop
     rm -f ~/.local/share/icons/hicolor/scalable/apps/aurex.svg
     rm -rf ~/.config/aurex-ui</code></pre>
-    <p>The last line removes your Aurex settings and chats too; leave it out
-    if you might come back. Claude Code stays in <code>~/.npm-global</code>;
-    remove it with
+    <p>The last line removes your Sovaurex settings and chats too; leave it
+    out if you might come back. Claude Code stays in
+    <code>~/.npm-global</code>; remove it with
     <code>npm uninstall -g --prefix ~/.npm-global @anthropic-ai/claude-code</code>
     if you do not use it on its own.</p>
     <h2 id="if-something-goes-wrong">If something goes wrong<a class="hash" href="#if-something-goes-wrong" aria-label="Link to this section">#</a></h2>
     <ul>
-    <li><strong>"Aurex needs Python 3.12"</strong>: you are on an older or
-    newer system than Zorin OS 18 or Ubuntu 24.04.</li>
-    <li><strong>"already holds a full Aurex"</strong>: there is a hand-made
-    Aurex in <code>~/.local/share/aurex</code>. The installer stops rather
-    than overwrite it.</li>
+    <li><strong>"Sovaurex needs Python 3.12"</strong>: you are on an older
+    or newer system than Zorin OS 18 or Ubuntu 24.04.</li>
+    <li><strong>"already holds a full Sovaurex"</strong>: there is a
+    hand-made Sovaurex in <code>~/.local/share/aurex</code>. The installer
+    stops rather than overwrite it.</li>
     <li><strong>The window does not open</strong>: run <code>aurex-ui</code>
     in a terminal and read what it prints. That text, and what <strong>Check
     everything</strong> on the Setup page says, is what to send when you ask

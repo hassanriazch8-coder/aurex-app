@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurex: Claude with hands on your computer</title>
-<meta name="description" content="Aurex gives Claude hands on your computer, memory of how you work and sight of your screen, and moves each job to the cheapest model that can do it.">
+<title>Sovaurex: Claude with hands on your computer</title>
+<meta name="description" content="Sovaurex gives Claude hands on your computer, memory of how you work and sight of your screen, and moves each job to the cheapest model that can do it.">
 <link rel="canonical" href="https://hassanriazch8-coder.github.io/aurex-app/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1012">
 <meta name="author" content="Hassan Riaz">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Aurex">
+<meta property="og:site_name" content="Sovaurex">
 <meta property="og:url" content="https://hassanriazch8-coder.github.io/aurex-app/">
-<meta property="og:title" content="Aurex: Claude with hands on your computer">
+<meta property="og:title" content="Sovaurex: Claude with hands on your computer">
 <meta property="og:description" content="An AI agent with hands on your own machine. It reads your screen, moves your mouse, types and works in your apps, and writes down every step so you can undo it. Your own key, nothing stored anywhere else.">
 <meta property="og:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Aurex window, with Eyes on and Hands stopped.">
+<meta property="og:image:alt" content="The Sovaurex window, with Eyes on and Hands stopped.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aurex: Claude with hands on your computer">
+<meta name="twitter:title" content="Sovaurex: Claude with hands on your computer">
 <meta name="twitter:description" content="An AI agent with hands on your own machine. Your own key, nothing stored anywhere else.">
 <meta name="twitter:image" content="https://hassanriazch8-coder.github.io/aurex-app/assets/aurex-og.png">
 
@@ -36,7 +36,7 @@
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "name": "Aurex",
+      "name": "Sovaurex",
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "AI assistant",
       "operatingSystem": "Windows 10, Windows 11, Linux",
@@ -67,25 +67,25 @@
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "Do I need to pay for Claude as well?",
-          "acceptedAnswer": { "@type": "Answer", "text": "You need either an Anthropic API key or a Claude plan. Aurex uses yours and takes no cut. It does not resell AI." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "You need either an Anthropic API key or a Claude plan. Sovaurex uses yours and takes no cut. It does not resell AI." } },
         { "@type": "Question", "name": "Is my screen being uploaded?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Eyes reads your screen on your machine and keeps what it finds on your machine. Pictures are held in memory and never saved." } },
         { "@type": "Question", "name": "What happens if it does the wrong thing?",
           "acceptedAnswer": { "@type": "Answer", "text": "Every file it reads, writes or runs is listed as it happens. Undo puts back the files it edited. A command that changed something without naming a file is marked as no undo, so you are never told a change can be reversed when it cannot. Esc stops it at any moment, and in Ask mode it waits for your OK before changing anything." } },
         { "@type": "Question", "name": "Does it work offline?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering. This version never contacts the Aurex website at all: the part that can read one small public settings file is switched off in the build you can download." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "The app, your files and the licence check work with no internet. The thinking does not, because that is Anthropic's model answering. This version never contacts the Sovaurex website at all: the part that can read one small public settings file is switched off in the build you can download." } },
         { "@type": "Question", "name": "Is it a subscription?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. $19, $59 or $149 a month, or ten months' price for a year. Stop whenever you like. A key is tied to your computers and checked on your machine, with no server involved, so the check still works with no internet. The free tier needs no card and no account at all, and stays free." } },
         { "@type": "Question", "name": "Does Flow work on Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, from 0.9.3. Turn on the Flow switch on the Automations page, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app. Flow is part of Aurex, and Aurex keeps running in the tray when you close its window, so Flow keeps working. It has passed end to end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed with a real microphone on a real PC." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, from 0.9.3. Turn on the Flow switch on the Automations page, then hold Right Ctrl and talk: the words are typed wherever your cursor is, in any app. Flow is part of Sovaurex, and Sovaurex keeps running in the tray when you close its window, so Flow keeps working. It has passed end to end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed with a real microphone on a real PC." } },
         { "@type": "Question", "name": "Does it run on Windows?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. Chat, files, the editor, memory, settings, Hands and Eyes are all tested on a real Windows desktop. The page lists exactly which parts have been tested on Windows and which are not ported yet." } }
       ]
     },
     {
       "@type": "HowTo",
-      "name": "How to set up Aurex on your computer",
-      "description": "Install Aurex, give it Claude Code and your own Anthropic key, pick the one folder it may touch, and switch on only the parts you want.",
+      "name": "How to set up Sovaurex on your computer",
+      "description": "Install Sovaurex, give it Claude Code and your own Anthropic key, pick the one folder it may touch, and switch on only the parts you want.",
       "totalTime": "PT10M",
       "tool": [{ "@type": "HowToTool", "name": "A Windows 10 or 11 PC, or a Linux desktop" },
                { "@type": "HowToTool", "name": "An Anthropic API key or a Claude plan" }],
@@ -93,11 +93,11 @@
         { "@type": "HowToStep", "name": "Install it, or just run it", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
           "text": "The installer asks for nothing an administrator has to approve and shows you the licence and the privacy policy first. Or take the single file and run it from a folder, with nothing installed." },
         { "@type": "HowToStep", "name": "Get Claude Code", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
-          "text": "One button on the Setup page. Aurex drives Claude Code, so without it Aurex cannot think. It comes from Anthropic and is checked against Anthropic's own checksum." },
+          "text": "One button on the Setup page. Sovaurex drives Claude Code, so without it Sovaurex cannot think. It comes from Anthropic and is checked against Anthropic's own checksum." },
         { "@type": "HowToStep", "name": "Add your key", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
-          "text": "Your own Anthropic API key, or sign in to the Claude plan you already pay for. Aurex never has a key of its own." },
+          "text": "Your own Anthropic API key, or sign in to the Claude plan you already pay for. Sovaurex never has a key of its own." },
         { "@type": "HowToStep", "name": "Choose the folder", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
-          "text": "The one folder Aurex is allowed to touch. Pick it, and nothing outside it is readable or writable." },
+          "text": "The one folder Sovaurex is allowed to touch. Pick it, and nothing outside it is readable or writable." },
         { "@type": "HowToStep", "name": "Switch on what you want", "url": "https://hassanriazch8-coder.github.io/aurex-app/#install",
           "text": "Everything is off until you turn it on. The Setup page has six short lessons that take a couple of minutes each." }
       ]
@@ -412,15 +412,15 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
 <div class="announce">
   <div class="wrap">
     <b>NEW</b>
-    <span class="long">0.9.9: Talk to Aurex.</span>
-    <span class="short">0.9.9: Talk to Aurex.</span>
+    <span class="long">0.9.9: Talk to Sovaurex.</span>
+    <span class="short">0.9.9: Talk to Sovaurex.</span>
     <a href="https://github.com/hassanriazch8-coder/aurex-app/releases/latest">What is new</a>
   </div>
 </div>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/aurex.svg" alt="" width="25" height="25">Aurex</a>
+    <a class="brand" href="./"><img src="assets/aurex.svg" alt="" width="25" height="25">Sovaurex</a>
     <nav>
       <a href="#does">What it does</a>
       <a href="#yours">Your machine</a>
@@ -436,9 +436,9 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
 
 <section class="hero">
   <div class="wrap">
-    <p class="lockup"><img src="assets/aurex.svg" alt="" width="30" height="30">Aurex</p>
+    <p class="lockup"><img src="assets/aurex.svg" alt="" width="30" height="30">Sovaurex</p>
     <h1>Hand Claude your computer, and your plan goes twenty times further.</h1>
-    <p class="lede">Aurex is a desktop app that gives Claude hands on your own machine, memory of how you
+    <p class="lede">Sovaurex is a desktop app that gives Claude hands on your own machine, memory of how you
       work, and sight of what is on your screen. You stop writing prompts, because it already has the context.
       And it moves each job onto the cheapest model that can do it, so the plan you already pay for lasts.</p>
     <div class="cta">
@@ -453,7 +453,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       <a href="docs/install-linux.html">One command to install. Here is how.</a></p>
     <p class="free"><b>Free to try.</b> Chat and your files, thirty answers a week. No card, no licence key
       and nothing to sign up for online. You bring your own Anthropic key or Claude plan, on every plan including Free.</p>
-    <p class="honest"><b>Linux is the finished one.</b> Every part of Aurex works there, and it now has its own
+    <p class="honest"><b>Linux is the finished one.</b> Every part of Sovaurex works there, and it now has its own
       installer for Zorin OS and Ubuntu: one file, one command. Windows has the installer and is missing a few parts.
       <a href="#where">The table below says exactly which.</a></p>
   </div>
@@ -462,7 +462,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
     <figure class="panel lit">
       <div class="inner">
         <img src="assets/aurex-workspace-chat-activity-proof.webp" width="1400" height="844" fetchpriority="high"
-             alt="Aurex part way through a task: it has read two files, and is holding a README it wants to write, asking Allow or Deny. The Activity panel on the right lists read prices.py done, read server.py done, write README.md waiting.">
+             alt="Sovaurex part way through a task: it has read two files, and is holding a README it wants to write, asking Allow or Deny. The Activity panel on the right lists read prices.py done, read server.py done, write README.md waiting.">
       </div>
     </figure>
     <p class="cap">A real task, stopped mid-way. It has read two files, and it will not write the third
@@ -482,7 +482,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       <div class="say-col">
         <h3>Your plan lasts, because it stops spending Opus on easy work</h3>
         <p class="badge plan">Pro plan and up</p>
-        <p class="body">Aurex watches how much of your week you have used. At 60 per cent, hard jobs drop from
+        <p class="body">Sovaurex watches how much of your week you have used. At 60 per cent, hard jobs drop from
           Opus to Sonnet. At 85 per cent, everything goes to Haiku until the week turns over. Say "urgent", or
           pin a speed yourself, and it stays where you put it.</p>
         <p class="body">That is not a trick. It is Anthropic's own price list, and the gap between the top and
@@ -496,7 +496,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
             <li><b>Sonnet 5.5</b> <span>$2 in</span> <span>$10 out</span> <em>from 60% of your week</em></li>
             <li class="low"><b>Haiku 5.5</b> <span>$0.10 in</span> <span>$0.50 out</span> <em>from 85%</em></li>
           </ul>
-          <p class="pfoot">Opus to Haiku is <b>forty times</b> the tokens for the same money. Aurex only
+          <p class="pfoot">Opus to Haiku is <b>forty times</b> the tokens for the same money. Sovaurex only
             claims twenty, because real work is a mix and the ladder only moves what can take it.</p>
         </div>
         <div class="dark">
@@ -516,7 +516,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       <div class="say-col">
         <h3>You stop writing prompts, because it already has the context</h3>
         <p class="body">A chat window starts from nothing every time, so you paste the file, describe the
-          folder, explain the client, and say it all again tomorrow. Aurex starts from your actual machine:
+          folder, explain the client, and say it all again tomorrow. Sovaurex starts from your actual machine:
           the folder you pointed it at, the window you were just looking at, and a memory of how you work that
           you can open and edit as plain text.</p>
         <p class="note">"fix the rounding in the invoice script"<br>is a whole prompt here, because it knows
@@ -532,7 +532,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
             <li>What it did last time, and why <b class="ok">Starter</b></li>
           </ul>
           <p class="pfoot">All of it on your disk, in files you can read, edit and delete. There is no hidden
-            profile and no Aurex account.</p>
+            profile and no Sovaurex account.</p>
         </div>
       </div>
     </div>
@@ -540,7 +540,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
     <div class="prod">
       <div class="say-col">
         <h3>You teach it by doing the work once</h3>
-        <p class="body">Start recording, do the job the way you do it, stop. Aurex turns what it watched into a
+        <p class="body">Start recording, do the job the way you do it, stop. Sovaurex turns what it watched into a
           draft it can run again, and you approve or throw away the draft. Nobody writes a specification, and
           nobody writes a prompt.</p>
         <p class="body">It is in the Windows build too, and nobody has recorded a real lesson with it on a
@@ -555,14 +555,14 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
             <li>On Windows <b>in it, not yet confirmed</b></li>
           </ul>
           <p class="pfoot">It used to need the system Python, which a Windows PC does not have. It now runs
-            inside the one Aurex program, the same way as Backups.</p>
+            inside the one Sovaurex program, the same way as Backups.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="ticker" aria-label="The kind of line Aurex writes down while it works">
+<div class="ticker" aria-label="The kind of line Sovaurex writes down while it works">
   <p>Everything it does arrives as a line you can read, stop, or undo.</p>
   <div class="lane">
     <span class="tick"><s></s>read prices.py</span>
@@ -604,7 +604,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
 
 <section class="say">
   <div class="wrap">
-    <p>Aurex is a desktop app that gives an AI hands on your own machine, <em>and never lets it use them
+    <p>Sovaurex is a desktop app that gives an AI hands on your own machine, <em>and never lets it use them
       quietly.</em></p>
   </div>
 </section>
@@ -636,12 +636,12 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
             <span class="rung">Ask when it matters</span>
             <span class="rung">Full</span>
           </div>
-          <p class="pfoot">Every app begins on <b>Never</b>. You move it up one app at a time, and Aurex cannot
+          <p class="pfoot">Every app begins on <b>Never</b>. You move it up one app at a time, and Sovaurex cannot
             move it for you: the rules file is the one file it is not allowed to edit.</p>
         </div>
         <figure class="shotcard">
           <img src="assets/aurex-asks-first.webp" width="426" height="256" decoding="async"
-               alt="A card in Aurex headed Write a file, needs your OK, showing the file it wants to write, with Allow, Deny, a box for why not, and Deny and stop.">
+               alt="A card in Sovaurex headed Write a file, needs your OK, showing the file it wants to write, with Allow, Deny, a box for why not, and Deny and stop.">
           <figcaption>Before it changes anything, it stops and asks, and tells you what it is about to do.</figcaption>
         </figure>
       </div>
@@ -673,7 +673,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
     <div class="prod">
       <div class="say-col">
         <h3>Files, the editor and the terminal</h3>
-        <p class="body">You pick the single folder Aurex is allowed to touch. It reads, writes and refactors
+        <p class="body">You pick the single folder Sovaurex is allowed to touch. It reads, writes and refactors
           inside it, and nowhere else. It runs the commands it needs in a shell in the same window and shows you
           the output. Every change is listed, and every change can be undone.</p>
         <p class="note">A command that changed something without naming a file<br>is marked <b>no undo</b>, so you
@@ -706,7 +706,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
       <div class="media">
         <div class="shotcard">
           <img src="assets/aurex-automations-switches.webp" width="1400" height="844" decoding="async"
-               alt="The Automations page in Aurex: a list of scheduled jobs, each with its own on and off switch, with the daily brief switched off and mail sorting switched on.">
+               alt="The Automations page in Sovaurex: a list of scheduled jobs, each with its own on and off switch, with the daily brief switched off and mail sorting switched on.">
         </div>
       </div>
     </div>
@@ -718,21 +718,21 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
   <div class="wrap">
     <p class="kicker">Your machine</p>
     <h2>Nothing moves until you move it.</h2>
-    <p class="sub">Everything Aurex runs on its own has one switch. Off stays off, also after a restart, until
+    <p class="sub">Everything Sovaurex runs on its own has one switch. Off stays off, also after a restart, until
       you turn it on here.</p>
 
     <div class="vows">
       <p><b>Your screen is not uploaded.</b> Eyes reads it locally and keeps what it finds in a local database
         that is never backed up and is cleared after seven days. Card numbers, ID numbers, one-time codes and
         keys are blanked out before anything is written down. Pictures are held in memory and never saved.</p>
-      <p><b>There is no Aurex account.</b> No sign-up, no telemetry, no crash reports and no analytics. The only
+      <p><b>There is no Sovaurex account.</b> No sign-up, no telemetry, no crash reports and no analytics. The only
         thing that leaves the machine is the text of your question, going to Anthropic under your own key, the
         same way it would if you used Claude yourself.</p>
       <p><b>The licence check is offline.</b> A key is tied to one computer and is checked on your machine. This
         version fetches nothing at all from the people who sold it to you.</p>
     </div>
 
-    <div class="status" aria-label="The status line along the bottom of the Aurex window">
+    <div class="status" aria-label="The status line along the bottom of the Sovaurex window">
       <span>Eyes <b class="on">on</b></span>
       <span>Hands <b class="off">stopped</b></span>
       <span>Voice <b>muted</b></span>
@@ -747,7 +747,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
   <div class="wrap">
     <p class="kicker">Windows and Linux</p>
     <h2>What is tested, and what is not.</h2>
-    <p class="sub">Aurex was built on Linux and the Windows build is newer. Anything that has not run on a real
+    <p class="sub">Sovaurex was built on Linux and the Windows build is newer. Anything that has not run on a real
       Windows machine is not called working here. The rest is being ported, in this order.</p>
 
     <table>
@@ -776,15 +776,15 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
             <td><span class="soon"><i></i>In it, not yet confirmed on a real PC</span></td><td><span class="yes"><i></i>Yes</span></td></tr>
       </tbody>
     </table>
-    <p class="foot flow-note"><b>Flow is back on Windows, inside Aurex.</b> On 16 December 2026 turning it
-      on froze the keyboard for every application on the machine, not just Aurex. The cause was ours: a
-      Windows low-level keyboard hook holds every keystroke on the machine until it hands it back, and Aurex
+    <p class="foot flow-note"><b>Flow is back on Windows, inside Sovaurex.</b> On 16 December 2026 turning it
+      on froze the keyboard for every application on the machine, not just Sovaurex. The cause was ours: a
+      Windows low-level keyboard hook holds every keystroke on the machine until it hands it back, and Sovaurex
       was doing too much work inside it. Flow no longer uses that hook. It reads the keyboard through Windows
       raw input, which only gets a copy of each key and never holds one back, and since 0.9.6 it runs inside
-      Aurex itself, so it keeps working with the window closed. On the build machine we froze Aurex on purpose while typing went on in
+      Sovaurex itself, so it keeps working with the window closed. On the build machine we froze Sovaurex on purpose while typing went on in
       Notepad, then held Right Ctrl, played a spoken sentence into it, and the words were typed into Notepad.
       That machine has no microphone, so it is not yet confirmed with a real one on a real PC.</p>
-    <p class="foot"><b>Why anything is Linux only:</b> Aurex was written on Linux as one GTK application.
+    <p class="foot"><b>Why anything is Linux only:</b> Sovaurex was written on Linux as one GTK application.
       Windows has no GTK, so the Windows build is a different window around the same Python. Everything that
       is plain Python came across for nothing. Everything that reached for a Linux thing, a GTK widget, a
       systemd service, PipeWire, or the system Python, has to be written a second time. That is the list
@@ -802,7 +802,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
     <p class="kicker">Price</p>
     <h2>A subscription, monthly or yearly.</h2>
     <p class="sub">Pay by the month and stop whenever you like, or pay for a year and get two months free.
-      The AI itself is billed to you by Anthropic under your own key, at their prices. Aurex takes no cut and
+      The AI itself is billed to you by Anthropic under your own key, at their prices. Sovaurex takes no cut and
       adds no markup, on every plan including Free.</p>
 
     <div class="prices">
@@ -829,7 +829,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           <li>Proof, undo and task lists</li>
           <li>Memory, logins and usage</li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Starter">Email to buy Starter</a>
+        <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Sovaurex%20Starter">Email to buy Starter</a>
       </div>
       <div class="price best">
         <p class="pick">Most people start here</p>
@@ -843,7 +843,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           <li>Content, site checks, many chats at once</li>
           <li class="later"><div>Jobs and Automations<em>Windows untested</em></div></li>
         </ul>
-        <a class="btn btn-go" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Pro">Email to buy Pro<i aria-hidden="true">&rarr;</i></a>
+        <a class="btn btn-go" href="mailto:hassanriazch@gmail.com?subject=Sovaurex%20Pro">Email to buy Pro<i aria-hidden="true">&rarr;</i></a>
       </div>
       <div class="price">
         <p class="tag">Agency</p>
@@ -855,7 +855,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           <li>Clients, Leads, Departments</li>
           <li class="later"><div>Backups and the phone link<em>Windows untested</em></div></li>
         </ul>
-        <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Aurex%20Agency">Email to buy Agency</a>
+        <a class="btn btn-ghost" href="mailto:hassanriazch@gmail.com?subject=Sovaurex%20Agency">Email to buy Agency</a>
       </div>
     </div>
 
@@ -878,13 +878,13 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
         <p>The installer asks for nothing an administrator has to approve and shows you the licence and the
           privacy policy first. Or take the single file and run it from a folder, with nothing installed.</p></li>
       <li><p class="n">02</p><h3>Get Claude Code</h3>
-        <p>One button on the Setup page. Aurex drives Claude Code, so without it Aurex cannot think. It comes
+        <p>One button on the Setup page. Sovaurex drives Claude Code, so without it Sovaurex cannot think. It comes
           from Anthropic and is checked against Anthropic's own checksum.</p></li>
       <li><p class="n">03</p><h3>Add your key</h3>
-        <p>Your own Anthropic API key, or sign in to the Claude plan you already pay for. Aurex never has a key
+        <p>Your own Anthropic API key, or sign in to the Claude plan you already pay for. Sovaurex never has a key
           of its own.</p></li>
       <li><p class="n">04</p><h3>Choose the folder</h3>
-        <p>The one folder Aurex is allowed to touch. Pick it, and nothing outside it is readable or
+        <p>The one folder Sovaurex is allowed to touch. Pick it, and nothing outside it is readable or
           writable.</p></li>
       <li><p class="n">05</p><h3>Switch on what you want</h3>
         <p>Everything is off until you turn it on. The Setup page has six short lessons that take a couple of
@@ -899,7 +899,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
     <h2>The things people ask first.</h2>
     <div class="faq">
       <details><summary>Do I need to pay for Claude as well?</summary>
-        <p>You need either an Anthropic API key or a Claude plan. Aurex uses yours and takes no cut. It does not
+        <p>You need either an Anthropic API key or a Claude plan. Sovaurex uses yours and takes no cut. It does not
           resell AI. A normal working day is cents, and you can see what you have spent on the Usage page.</p></details>
       <details><summary>Is my screen being uploaded?</summary>
         <p>No. Eyes reads your screen on your machine and keeps what it finds on your machine. Pictures are held
@@ -911,7 +911,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           OK before it changes anything.</p></details>
       <details><summary>Does it work offline?</summary>
         <p>The app, your files and the licence check work with no internet. The thinking does not, because that
-          is Anthropic's model answering. This version never contacts the Aurex website at all: the part that
+          is Anthropic's model answering. This version never contacts the Sovaurex website at all: the part that
           can read one small public settings file is switched off in the build you can download.</p></details>
       <details><summary>Is it a subscription?</summary>
         <p>Yes. $19, $59 or $149 a month, or ten months' price for a year. Stop whenever you like. A key is
@@ -919,7 +919,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
           works with no internet. The free tier needs no card and no account at all, and stays free.</p></details>
       <details><summary>Does Flow work on Windows?</summary>
         <p>Yes, from 0.9.3. Turn on the Flow switch on the Automations page, then hold Right Ctrl and talk:
-          the words are typed wherever your cursor is, in any app. Flow is part of Aurex, and Aurex keeps
+          the words are typed wherever your cursor is, in any app. Flow is part of Sovaurex, and Sovaurex keeps
           running in the tray when you close its window, so Flow keeps working. It has passed end to
           end on the build machine with a recorded sentence in place of a microphone, and is not yet confirmed
           with a real microphone on a real PC. The table above lists every other part.</p></details>
@@ -931,7 +931,7 @@ footer .made{width:100%;color:var(--dim);margin-top:6px}
   </div>
 </section>
 
-<section class="doors" aria-label="Get Aurex">
+<section class="doors" aria-label="Get Sovaurex">
   <div class="door">
     <p class="badge">Free, no card</p>
     <h2>For you <span>One folder, ten minutes</span></h2>

@@ -27,27 +27,27 @@ RELEASE = "https://github.com/hassanriazch8-coder/aurex-app/releases/latest"
 PAGES = {
     "install-windows": (
         "Windows",
-        "Step by step: download Aurex for Windows, what SmartScreen will say, "
+        "Step by step: download Sovaurex for Windows, what SmartScreen will say, "
         "what it asks for on first run, how long the one-time setup takes, and how to remove it.",
     ),
     "install-linux": (
         "Linux",
-        "Step by step: download the Aurex installer for Zorin OS or Ubuntu, run it, set up Aurex on its "
+        "Step by step: download the Sovaurex installer for Zorin OS or Ubuntu, run it, set up Sovaurex on its "
         "Setup page, switch on the screen features, and how to update or remove it.",
     ),
     "guide": (
         "Guide",
-        "What every part of Aurex is for and how to use it: chat, the work folder, Hands, "
+        "What every part of Sovaurex is for and how to use it: chat, the work folder, Hands, "
         "Eyes, memory, automations, voice, and what it costs to run on your own key.",
     ),
     "faq": (
         "FAQ",
-        "Straight answers about Aurex: what it can reach, what it cannot, how to stop it, "
+        "Straight answers about Sovaurex: what it can reach, what it cannot, how to stop it, "
         "where your data goes, what the key costs, and what is not finished on Windows yet.",
     ),
     "privacy": (
         "Privacy",
-        "The Aurex privacy policy: what stays on your computer, the few things that leave it and where "
+        "The Sovaurex privacy policy: what stays on your computer, the few things that leave it and where "
         "they go, and how to delete everything. This is the page the Microsoft Store listing links to.",
     ),
 }
@@ -86,16 +86,16 @@ def shell(slug: str, title: str, desc: str, body: str, toc: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} | Aurex</title>
+<title>{html.escape(title)} | Sovaurex</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{SITE}/docs/{slug}.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0a1012">
 <meta name="author" content="Hassan Riaz">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Aurex">
+<meta property="og:site_name" content="Sovaurex">
 <meta property="og:url" content="{SITE}/docs/{slug}.html">
-<meta property="og:title" content="{html.escape(title)} | Aurex">
+<meta property="og:title" content="{html.escape(title)} | Sovaurex">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}/assets/aurex-og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,15 +109,15 @@ def shell(slug: str, title: str, desc: str, body: str, toc: str) -> str:
  "url":"{SITE}/docs/{slug}.html",
  "author":{{"@type":"Person","name":"Hassan Riaz"}},
  "dateModified":"{date.today().isoformat()}",
- "about":{{"@type":"SoftwareApplication","name":"Aurex","operatingSystem":"Windows 10, Windows 11, Linux"}},
- "isPartOf":{{"@type":"WebSite","name":"Aurex","url":"{SITE}/"}}}}
+ "about":{{"@type":"SoftwareApplication","name":"Sovaurex","operatingSystem":"Windows 10, Windows 11, Linux"}},
+ "isPartOf":{{"@type":"WebSite","name":"Sovaurex","url":"{SITE}/"}}}}
 </script>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Aurex</a>
+    <a class="brand" href="../"><img src="../assets/aurex.svg" alt="" width="26" height="26">Sovaurex</a>
     <nav>
 {nav}      <a class="btn-go" href="{RELEASE}">Download</a>
     </nav>
