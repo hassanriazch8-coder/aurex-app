@@ -114,7 +114,7 @@ jobs:
         shell: bash
         run: |
           cd pkg && sha256sum -c SHA256SUMS && cd ..
-          bash app-package/test_distro.sh pkg/Aurex-*-linux-${{ matrix.arch }}.run ${{ matrix.flags }}
+          bash app-package/test_distro.sh pkg/*-linux-${{ matrix.arch }}.run ${{ matrix.flags }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:

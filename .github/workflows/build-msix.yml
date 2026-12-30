@@ -108,14 +108,14 @@ jobs:
       - name: Lay out and pack the msix
         shell: pwsh
         run: |
-          python app-package/windows/mkmsix.py --exe dist/Aurex.exe --version ${{ inputs.version }} --out build/msix --msix dist/Aurex-${{ inputs.version }}.msix
+          python app-package/windows/mkmsix.py --exe dist/Aurex.exe --version ${{ inputs.version }} --out build/msix
           if ($LASTEXITCODE -ne 0) { Write-Error "makeappx did not make the msix"; exit 1 }
           Get-Content build/msix/AppxManifest.xml | Write-Host
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Aurex-msix
-          path: dist/Aurex-${{ inputs.version }}.msix
+          name: Sovaurex-msix
+          path: dist/*.msix
           retention-days: 7
 
       # A throwaway certificate whose subject is the manifest's Publisher, made in this job, trusted on this
@@ -139,7 +139,7 @@ jobs:
           Export-Certificate -Cert $cert -FilePath $cer | Out-Null
           Import-Certificate -FilePath $cer -CertStoreLocation "Cert:\LocalMachine\TrustedPeople" | Out-Null
           $signed = Join-Path $env:RUNNER_TEMP "Aurex-signed-test.msix"
-          Copy-Item dist/Aurex-${{ inputs.version }}.msix $signed
+          Copy-Item dist/*.msix $signed
           $tool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1).FullName
           & $tool sign /fd SHA256 /f $pfx /p $plain $signed | Out-Null
           $code = $LASTEXITCODE
@@ -150,8 +150,11 @@ jobs:
           $p = Get-AppxPackage -Name $name
           if (-not $p) { Write-Error "Add-AppxPackage left no package called $name"; exit 1 }
           Write-Host "installed $($p.PackageFullName) at $($p.InstallLocation)"
-          $alias = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\aurex.exe"
-          if (-not (Test-Path $alias)) { Write-Error "the aurex.exe alias was not made"; exit 1 }
+          # sovaurex.exe from the Sovaurex rename on, with aurex.exe kept beside it; aurex.exe alone before
+          $alias = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\sovaurex.exe"
+          if (-not (Test-Path $alias)) { $alias = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\aurex.exe" }
+          if (-not (Test-Path $alias)) { Write-Error "the app alias was not made"; exit 1 }
+          Write-Host "alias: $alias"
           "PKG_NAME=$name" >> $env:GITHUB_ENV
           "PKG_FAMILY=$($p.PackageFamilyName)" >> $env:GITHUB_ENV
           "PKG_LOC=$($p.InstallLocation)" >> $env:GITHUB_ENV
@@ -170,7 +173,7 @@ jobs:
           $out = & $env:ALIAS --check 2>&1 | Out-String
           Write-Host $out
           if ($LASTEXITCODE -ne 0) { Write-Error "packaged Aurex --check failed, code $LASTEXITCODE"; exit 1 }
-          foreach ($want in "handlers built", "parts of Aurex", "tools: all", "text_utf8=ok", "updates=store") {
+          foreach ($want in "handlers built", "parts of ", "tools: all", "text_utf8=ok", "updates=store") {
             if ($out -notmatch [regex]::Escape($want)) { Write-Error "packaged --check did not say: $want"; exit 1 }
           }
           if ($out -match "package=none") { Write-Error "Aurex ran without its package identity"; exit 1 }
@@ -269,7 +272,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && inputs.wack }}
         with:
-          name: Aurex-msix-wack-report
+          name: Sovaurex-msix-wack-report
           path: wack/
           retention-days: 7
           if-no-files-found: ignore

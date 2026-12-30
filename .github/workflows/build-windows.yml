@@ -139,6 +139,8 @@ jobs:
           print("COMMAND_FILES=" + " ".join(f"--include-data-files=../{r}={r}" for r in rels))
           print(f"{len(rels)} command scripts go inside the exe", file=sys.stderr)
           PY
+          # the product name in the exe's file details: Sovaurex once the source is renamed, Aurex before
+          if grep -q 'AppName "Sovaurex"' ../app-package/windows/aurex.iss; then echo "PRODUCT=Sovaurex" >> "$GITHUB_ENV"; else echo "PRODUCT=Aurex" >> "$GITHUB_ENV"; fi
 
       # aurex_paths sits one folder up and every module reaches it with a sys.path.insert at runtime, so
       # Nuitka cannot see it and the exe died on `No module named 'aurex_paths'` after a clean compile.
@@ -172,7 +174,7 @@ jobs:
           --include-module=wave --include-module=winsound --include-module=secrets --include-module=struct
           --include-module=queue --include-module=difflib --include-module=zipfile --include-module=numpy
           --include-module=argparse --include-module=atexit --include-module=math --include-module=random --include-module=shlex --include-module=signal --include-module=socket --include-module=ctypes.wintypes --include-module=glob --include-module=datetime --include-module=collections
-          --company-name=Aurex --product-name=Aurex --file-version=${{ inputs.version }} --product-version=${{ inputs.version }}
+          --company-name=${{ env.PRODUCT }} --product-name=${{ env.PRODUCT }} --file-description=${{ env.PRODUCT }} --file-version=${{ inputs.version }} --product-version=${{ inputs.version }}
           --windows-icon-from-ico=icons/aurex.ico
           --include-data-dir=ui=ui
           --include-data-dir=vendor=ui/vendor
@@ -206,7 +208,7 @@ jobs:
           Write-Host $out
           if ($LASTEXITCODE -ne 0) { Write-Error "Aurex.exe --check failed, code $LASTEXITCODE"; exit 1 }
           if ($out -notmatch "handlers built") { Write-Error "Aurex.exe said nothing useful"; exit 1 }
-          if ($out -notmatch "parts of Aurex") { Write-Error "Aurex.exe did not account for its own parts"; exit 1 }
+          if ($out -notmatch "parts of (Sov)?aurex") { Write-Error "Aurex.exe did not account for its own parts"; exit 1 }
           # Aurex.exe is also hands, the Eyes watcher and the script runner; --check runs each of them for real
           if ($out -notmatch "tools: all") { Write-Error "Aurex.exe is not yet hands, Eyes and the script runner"; exit 1 }
           # In the machine's own code page, one Urdu dictation or one emoji raises where a file is written
@@ -304,7 +306,7 @@ jobs:
       - name: Does the installer actually install
         shell: pwsh
         run: |
-          $setup = (Get-ChildItem build/installer/Aurex-Setup-*.exe)[0].FullName
+          $setup = (Get-ChildItem build/installer/*-Setup-*.exe)[0].FullName
           Start-Process -FilePath $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
           $app = Join-Path $env:LOCALAPPDATA "Programs\Aurex"
           foreach ($f in @("Aurex.exe","legal\LICENCE-AGREEMENT.txt","legal\PRIVACY.txt","legal\NOTICES.txt")) {
@@ -317,6 +319,47 @@ jobs:
           Start-Sleep -Seconds 5
           if (Test-Path (Join-Path $app "Aurex.exe")) { Write-Error "uninstalling left Aurex.exe behind"; exit 1 }
           Write-Host "ok: it installs, it carries its legal texts, and it uninstalls"
+
+      # The upgrade a person gets: the latest release (Aurex 0.9.x until the first Sovaurex is out) installed
+      # with its shortcuts, then this installer silently over it, the way the in-app updater runs it. Same AppId
+      # and folder, so one install, one uninstaller, and only the new name in the Start menu and on the desktop.
+      - name: The released copy upgrades to this one in place
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $old = Join-Path $env:RUNNER_TEMP "released"
+          gh release download -R ${{ github.repository }} -p "*-Setup-*.exe" -D $old
+          if ($LASTEXITCODE -ne 0) { Write-Error "could not download the released installer"; exit 1 }
+          $oldSetup = (Get-ChildItem "$old\*-Setup-*.exe" | Sort-Object Name -Descending)[0].FullName
+          Write-Host "released installer: $oldSetup"
+          Start-Process -FilePath $oldSetup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/TASKS=desktopicon" -Wait
+          $progs = [Environment]::GetFolderPath("Programs"); $desk = [Environment]::GetFolderPath("Desktop")
+          $app = Join-Path $env:LOCALAPPDATA "Programs\Aurex"
+          Write-Host "before:"; Get-ChildItem -Recurse $progs -Filter *.lnk | Where-Object { $_.FullName -match "urex" } | ForEach-Object { Write-Host " " $_.FullName }
+          $setup = (Get-ChildItem build/installer/*-Setup-*.exe)[0]
+          Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Write-Host "after:"; Get-ChildItem -Recurse $progs -Filter *.lnk | Where-Object { $_.FullName -match "urex" } | ForEach-Object { Write-Host " " $_.FullName }
+          Get-ChildItem $desk -Filter *.lnk | ForEach-Object { Write-Host "  desktop:" $_.Name }
+          $bad = @()
+          if (-not (Test-Path (Join-Path $app "Aurex.exe"))) { $bad += "Aurex.exe is not in $app" }
+          $un = @(Get-ChildItem (Join-Path $app "unins*.exe"))
+          if ($un.Count -ne 1) { $bad += "$($un.Count) uninstallers, not one: it installed beside the old copy" }
+          $key = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{8F3C2A41-5D6E-4B9A-9C17-AE2B5F0D7E33}_is1" -ErrorAction SilentlyContinue
+          if (-not $key) { $bad += "no uninstall entry under the AppId" } else { Write-Host "uninstall entry:" $key.DisplayName $key.DisplayVersion }
+          if ($setup.Name -like "Sovaurex-*") {
+            if ($key -and $key.DisplayName -ne "Sovaurex") { $bad += "the uninstall entry says $($key.DisplayName)" }
+            if (-not (Test-Path "$progs\Sovaurex\Sovaurex.lnk")) { $bad += "no Sovaurex Start menu shortcut" }
+            if (Test-Path "$progs\Aurex\Aurex.lnk") { $bad += "the old Aurex Start menu shortcut is still there" }
+            if (Test-Path "$progs\Aurex") { $bad += "the old Aurex Start menu folder is still there" }
+            if (Test-Path "$desk\Aurex.lnk") { $bad += "the old Aurex desktop shortcut is still there" }
+            if (-not (Test-Path "$desk\Sovaurex.lnk")) { $bad += "the desktop shortcut was not carried over as Sovaurex" }
+          }
+          Start-Process -FilePath $un[0].FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep -Seconds 5
+          if (Test-Path (Join-Path $app "Aurex.exe")) { $bad += "uninstalling after the upgrade left Aurex.exe behind" }
+          if ($bad) { $bad | ForEach-Object { Write-Error $_ }; exit 1 }
+          Write-Host "ok: the released copy upgrades in place, under one uninstaller, with only the new shortcuts"
 
       # Not a scan of the finished installer: Inno compresses its payload, so a string search through it
       # finds nothing and passes whatever is inside. The exe was scanned above, before it went in. The only
@@ -336,5 +379,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Aurex-windows-installer
-          path: build/installer/Aurex-Setup-*.exe
+          path: build/installer/*-Setup-*.exe
           retention-days: 1

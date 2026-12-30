@@ -82,16 +82,17 @@ jobs:
           test "${PIPESTATUS[0]}" -eq 0
           ls -la out
           f=$(ls out/aurex-app_v*.run | head -1)
-          mv "$f" "out/Aurex-${{ inputs.version }}-linux.run"
+          name=Aurex; grep -q 'Name=Sovaurex' app-package/install.sh && name=Sovaurex   # the name the source carries
+          mv "$f" "out/$name-${{ inputs.version }}-linux.run"
           sha256sum out/*.run
 
       # A real install on a machine that has never seen Aurex: real apt, Claude Code from the pinned SDK,
       # the real venv. The runner's sudo needs no password, which is the only thing a person does differently.
       - name: Install it for real on a clean Ubuntu 24.04
         run: |
-          bash out/Aurex-${{ inputs.version }}-linux.run --deps 2>&1 | tee install.log
+          bash out/*-${{ inputs.version }}-linux.run --deps 2>&1 | tee install.log
           test "${PIPESTATUS[0]}" -eq 0
-          grep -q "The Aurex app is installed" install.log
+          grep -qE "The (Sov)?aurex app is installed|The Aurex app is installed" install.log
           test -x "$HOME/.local/bin/aurex-ui"
           test -f "$HOME/.local/share/applications/aurex-app.desktop"
           "$HOME"/.venvs/aurex-ui/lib/python3*/site-packages/claude_agent_sdk/_bundled/claude --version
