@@ -343,20 +343,30 @@ jobs:
       # and folder, so one install, one uninstaller, and only the new name in the Start menu and on the desktop.
       - name: The released copy upgrades to this one in place
         shell: pwsh
+        timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # an installer that never ends says what it is waiting on, instead of eating the job's 90 minutes
+          function Run-Setup($exe, $argList) {
+            $p = Start-Process -FilePath $exe -ArgumentList $argList -PassThru
+            if (-not $p.WaitForExit(300000)) {
+              Write-Host "still running after 5 minutes: $exe"
+              Get-CimInstance Win32_Process | Where-Object { $_.Name -match "urex|Setup|unins|\.tmp" } | ForEach-Object { Write-Host "  " $_.ProcessId $_.ParentProcessId $_.Name $_.CommandLine }
+              Write-Error "the installer hung: $exe"; exit 1
+            }
+          }
           $old = Join-Path $env:RUNNER_TEMP "released"
           gh release download -R ${{ github.repository }} -p "*-Setup-*.exe" -D $old
           if ($LASTEXITCODE -ne 0) { Write-Error "could not download the released installer"; exit 1 }
           $oldSetup = (Get-ChildItem "$old\*-Setup-*.exe" | Sort-Object Name -Descending)[0].FullName
           Write-Host "released installer: $oldSetup"
-          Start-Process -FilePath $oldSetup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/TASKS=desktopicon" -Wait
+          Run-Setup $oldSetup @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/TASKS=desktopicon")
           $progs = [Environment]::GetFolderPath("Programs"); $desk = [Environment]::GetFolderPath("Desktop")
           $app = Join-Path $env:LOCALAPPDATA "Programs\Aurex"
           Write-Host "before:"; Get-ChildItem -Recurse $progs -Filter *.lnk | Where-Object { $_.FullName -match "urex" } | ForEach-Object { Write-Host " " $_.FullName }
           $setup = (Get-ChildItem build/installer/*-Setup-*.exe)[0]
-          Start-Process -FilePath $setup.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Run-Setup $setup.FullName @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART")
           Write-Host "after:"; Get-ChildItem -Recurse $progs -Filter *.lnk | Where-Object { $_.FullName -match "urex" } | ForEach-Object { Write-Host " " $_.FullName }
           Get-ChildItem $desk -Filter *.lnk | ForEach-Object { Write-Host "  desktop:" $_.Name }
           $bad = @()
@@ -373,7 +383,7 @@ jobs:
             if (Test-Path "$desk\Aurex.lnk") { $bad += "the old Aurex desktop shortcut is still there" }
             if (-not (Test-Path "$desk\Sovaurex.lnk")) { $bad += "the desktop shortcut was not carried over as Sovaurex" }
           }
-          Start-Process -FilePath $un[0].FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Run-Setup $un[0].FullName @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART")
           Start-Sleep -Seconds 5
           if (Test-Path (Join-Path $app "Aurex.exe")) { $bad += "uninstalling after the upgrade left Aurex.exe behind" }
           if ($bad) { $bad | ForEach-Object { Write-Error $_ }; exit 1 }
