@@ -108,8 +108,14 @@ jobs:
       - name: Lay out and pack the msix
         shell: pwsh
         run: |
+          python app-package/windows/mkmsix.py --check
+          if ($LASTEXITCODE -ne 0) { Write-Error "the manifest mkmsix writes is wrong"; exit 1 }
           python app-package/windows/mkmsix.py --exe dist/Aurex.exe --version ${{ inputs.version }} --out build/msix
           if ($LASTEXITCODE -ne 0) { Write-Error "makeappx did not make the msix"; exit 1 }
+          # Partner Center gets Sovaurex-X.Y.Z.msix once the source is renamed (STORE.md)
+          if (Select-String -Quiet -Path app-package/windows/mkmsix.py -Pattern 'def msix_name') {
+            if (-not (Test-Path "dist/Sovaurex-${{ inputs.version }}.msix")) { Write-Error "the package is not called Sovaurex-${{ inputs.version }}.msix"; exit 1 }
+          }
           Get-Content build/msix/AppxManifest.xml | Write-Host
 
       - uses: actions/upload-artifact@v4
@@ -228,6 +234,9 @@ jobs:
           $ns.AddNamespace("d", "http://schemas.microsoft.com/appx/manifest/desktop/windows10")
           $st = $m.SelectSingleNode("//d:Extension[@Category='windows.startupTask']", $ns)
           if (-not $st -or $st.Executable -ne "AurexStart.exe") { Write-Error "no startup task for AurexStart.exe"; exit 1 }
+          $task = $st.SelectSingleNode("d:StartupTask", $ns)
+          Write-Host "startup task shows as:" $task.DisplayName
+          if ($m.Package.Properties.DisplayName -eq "Sovaurex" -and $task.DisplayName -ne "Sovaurex") { Write-Error "the startup task shows as $($task.DisplayName) in Settings and Task Manager"; exit 1 }
           Get-Process Aurex -ErrorAction SilentlyContinue | Stop-Process -Force
           Invoke-CommandInDesktopPackage -PackageFamilyName $env:PKG_FAMILY -AppId Aurex -Command (Join-Path $env:PKG_LOC "AurexStart.exe")
           $ok = $false
